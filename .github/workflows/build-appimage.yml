@@ -1,0 +1,47 @@
+name: Build Linux AppImage
+
+on:
+  push:
+    branches:
+      - master
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build-appimage:
+    runs-on: ubuntu-latest
+    # Debian 12: its glibc is old enough for most current distributions
+    container: debian:bookworm
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (includes a self-check with the bundled Python)
+        run: SRC="$GITHUB_WORKSPACE" OUT="$GITHUB_WORKSPACE/dist" sh appimage/build-in-container.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-appimage-run-${{ github.run_number }}-commit-${{ github.sha }}
+          path: dist/*.AppImage
+          if-no-files-found: error
+
+  # When a release is published, attach the AppImage to it.
+  attach-to-release:
+    if: github.event_name == 'release'
+    needs: build-appimage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-appimage-run-${{ github.run_number }}-commit-${{ github.sha }}
+          path: dist
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.AppImage --repo "${{ github.repository }}" --clobber
