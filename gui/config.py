@@ -43,9 +43,24 @@ def parseVersion(text):
 # SET CONFIG FOLDER
 # -----------------
 
+# default configuration and libraries shipped with mMassX: the configs
+# folder next to gui/ (source checkout, Windows build, AppImage, Debian
+# package) or, for a pip install, share/mmassx/configs under the prefix
+def _findDefaultConfdir():
+    candidates = (
+        os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), 'configs'),
+        os.path.join(sys.prefix, 'share', 'mmassx', 'configs'),
+    )
+    for path in candidates:
+        if os.path.isdir(path):
+            return path
+    return candidates[0]
+
+defaultConfdir = _findDefaultConfdir()
+
 # set config folder for MAC OS X
 if sys.platform == 'darwin':
-    confdir = 'configs'
+    confdir = defaultConfdir
     support = os.path.expanduser("~/Library/Application Support/")
     userconf = os.path.join(support,'mMass')
     if os.path.exists(support) and not os.path.exists(userconf):
@@ -56,7 +71,7 @@ if sys.platform == 'darwin':
 
 # set config folder for Linux
 elif sys.platform.startswith('linux') or sys.platform.startswith('freebsd'):
-    confdir = 'configs'
+    confdir = defaultConfdir
     home = os.path.expanduser("~")
     userconf = os.path.join(home,'.mmass')
     if os.path.exists(home) and not os.path.exists(userconf):

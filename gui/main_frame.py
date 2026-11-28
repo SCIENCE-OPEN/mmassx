@@ -3353,14 +3353,12 @@ class mainFrame(wx.Frame):
         """Open User's Guide PDF."""
         
         # get path
+        # shipped next to the default configs folder: the application
+        # folder, or share/mmassx for a pip install
         if sys.platform == 'darwin':
             path = ''
         else:
-            path = os.path.sep
-            for folder in os.path.dirname(os.path.realpath(__file__)).split(os.path.sep)[:-1]:
-                tmp = os.path.join(path, folder)
-                if os.path.isdir(tmp):
-                    path = tmp
+            path = os.path.dirname(config.defaultConfdir)
         
         path = os.path.join(path, "User Guide.pdf")
         
