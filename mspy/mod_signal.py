@@ -542,8 +542,8 @@ def savgol(signal, window, cycles=1, order=3):
     # coeficients
     orderRange = range(order+1)
     halfWindow = (window-1) // 2
-    b = numpy.mat([[k**i for i in orderRange] for k in range(-halfWindow, halfWindow+1)])
-    m = numpy.linalg.pinv(b).A[0]
+    b = numpy.array([[k**i for i in orderRange] for k in range(-halfWindow, halfWindow+1)], dtype=float)
+    m = numpy.linalg.pinv(b)[0]
     window = len(m)
     halfWindow = (window-1) // 2
     
