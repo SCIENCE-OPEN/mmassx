@@ -28,8 +28,8 @@ import subprocess
 import re
 import random
 import mspy
-import socket
-import http.client
+import json
+import urllib.request
 import webbrowser
 import tempfile
 import wx
@@ -3408,7 +3408,7 @@ class mainFrame(wx.Frame):
                 title = 'Different stable version of mMass is available.'
                 message = "Version %s is the latest stable version available for download.\nYou are currently using test version %s (%s)." % (config.main['updatesAvailable'], config.version, config.nightbuild)
             else:
-                title = 'A newer version of mMass is available from mMass.org'
+                title = 'A newer version of mMassX is available'
                 message = "Version %s is now available for download.\nYou are currently using version %s." % (config.main['updatesAvailable'], config.version)
             buttons = [(ID_helpWhatsNew, "What's New", -1, False, 15), (wx.ID_CANCEL, "Ask Again Later", -1, False, 15), (ID_helpDownload, "Upgrade Now", -1, True, 0)]
             dlg = mwx.dlgMessage(self, title, message, buttons)
@@ -4201,33 +4201,28 @@ class mainFrame(wx.Frame):
     
     
     def getAvailableUpdates(self):
-        """Check for available updates."""
+        """Check GitHub for the latest mMassX release."""
         
-        # get latest version available
-        socket.setdefaulttimeout(5)
-        conn = http.client.HTTPConnection('www.mmass.org')
+        # the old mmass.org update service is gone (the domain is parked),
+        # so ask the GitHub releases API; nothing about this machine is sent
+        request = urllib.request.Request(config.links['mMassLatestRelease'], headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'mMassX'})
         try:
-            conn.connect()
-            url = '/update.php?version=%s&platform=%s' % (config.version, platform.platform())
-            conn.request('GET', url)
-            response = conn.getresponse()
-        except:
+            with urllib.request.urlopen(request, timeout=5) as response:
+                data = json.loads(response.read().decode('utf-8'))
+            available = config.parseVersion(data['tag_name'])
+        except Exception:
             return False
         
-        if response.status == 200:
-            data = response.read()
-            conn.close()
-        else:
-            conn.close()
+        if available is None:
             return False
         
-        # check version
-        if re.match(r'^([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{1,2})$', data):
-            config.main['updatesAvailable'] = data
-            config.main['updatesChecked'] = time.strftime("%Y%m%d", time.localtime())
-            return True
+        # only report a release newer than this one
+        if available > config.parseVersion(config.version):
+            config.main['updatesAvailable'] = '.'.join(str(x) for x in available)
         else:
-            return False
+            config.main['updatesAvailable'] = config.version
+        config.main['updatesChecked'] = time.strftime("%Y%m%d", time.localtime())
+        return True
     # ----
     
     
@@ -4343,7 +4338,7 @@ class mainFrame(wx.Frame):
         
         # updates are available
         elif config.main['updatesEnabled'] and config.main['updatesAvailable'] and config.main['updatesAvailable'] != config.version:
-            title = 'A newer version of mMass is available from mMass.org'
+            title = 'A newer version of mMassX is available'
             message = "Version %s is now available for download.\nYou are currently using version %s." % (config.main['updatesAvailable'], config.version)
             buttons = [(ID_helpWhatsNew, "What's New", -1, False, 15), (wx.ID_CANCEL, "Ask Again Later", -1, False, 15), (ID_helpDownload, "Upgrade Now", -1, True, 0)]
             dlg = mwx.dlgMessage(self, title, message, buttons)
