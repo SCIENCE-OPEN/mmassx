@@ -225,14 +225,14 @@ class parseMZDATA():
             intPrecision = 'd'
         
         # convert from binary
-        count = len(mzData) / struct.calcsize(mzEndian + mzPrecision)
+        count = len(mzData) // struct.calcsize(mzEndian + mzPrecision)
         mzData = struct.unpack(mzEndian + mzPrecision * count, mzData[0:len(mzData)])
-        count = len(intData) / struct.calcsize(intEndian + intPrecision)
+        count = len(intData) // struct.calcsize(intEndian + intPrecision)
         intData = struct.unpack(intEndian + intPrecision * count, intData[0:len(intData)])
         
         # format
         if scanData['spectrumType'] == 'discrete':
-            data = map(list, zip(mzData, intData))
+            data = list(map(list, zip(mzData, intData)))
         else:
             mzData = numpy.array(mzData)
             mzData.shape = (-1,1)

@@ -223,12 +223,12 @@ class parseMZXML():
             data = zlib.decompress(data)
         
         # convert from binary
-        count = len(data) / struct.calcsize(endian + precision)
+        count = len(data) // struct.calcsize(endian + precision)
         data = struct.unpack(endian + precision * count, data[0:len(data)])
         
         # format
         if scanData['spectrumType'] == 'discrete':
-            data = map(list, zip(data[::2], data[1::2]))
+            data = list(map(list, zip(data[::2], data[1::2])))
         else:
             data = numpy.array(data)
             data.shape = (-1,2)

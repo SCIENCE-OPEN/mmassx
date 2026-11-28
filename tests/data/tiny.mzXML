@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<mzXML xmlns="http://sashimi.sourceforge.net/schema_revision/mzXML_3.2">
+  <msRun scanCount="1">
+    <dataProcessing centroided="1"><software type="conversion" name="hand" version="1"/></dataProcessing>
+    <scan num="1" msLevel="1" peaksCount="3" polarity="+" retentionTime="PT30S" lowMz="1046.5" highMz="1048.6">
+      <peaks precision="64" byteOrder="network" pairOrder="m/z-int">QJBaKs2eg+RAWQAAAAAAAECQXi3F1jiGQE4AAAAAAABAkGIwIMSbpkA0AAAAAAAA</peaks>
+    </scan>
+  </msRun>
+</mzXML>
