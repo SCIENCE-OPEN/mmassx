@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77", "numpy"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmassx"
+dynamic = ["version"]
+description = "Open source mass spectrometry tool, a continuation of mMass"
+readme = "readme.md"
+license = "GPL-3.0-or-later"
+license-files = ["license.txt"]
+requires-python = ">=3.9"
+authors = [
+    { name = "Martin Strohalm" },
+    { name = "Lukáš Drahník" },
+    { name = "mMassX contributors" },
+]
+dependencies = [
+    "numpy",
+    "wxPython>=4.1",
+    "pandas",
+    "joblib",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Environment :: X11 Applications :: GTK",
+    "Intended Audience :: Science/Research",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/SCIENCE-OPEN/mmassx"
+Issues = "https://github.com/SCIENCE-OPEN/mmassx/issues"
+
+# `mmassx` starts the program
+[project.gui-scripts]
+mmassx = "mmass:main"
+
+# `mmassx-precompute-ions --home` fills the Compounds Search ion cache
+[project.scripts]
+mmassx-precompute-ions = "precompute_ions_cache:main"
+
+[tool.setuptools]
+packages = ["gui", "mspy"]
+py-modules = ["mmass", "precompute_ions_cache"]
+# the calculations C extension is declared in setup.py
+
+[tool.setuptools.dynamic]
+version = { attr = "gui.config.version" }
+
+# default libraries and the User Guide; gui/config.py finds them under
+# <prefix>/share/mmassx when mMassX is installed this way
+[tool.setuptools.data-files]
+"share/mmassx/configs" = ["configs/*.xml"]
+"share/mmassx" = ["User Guide.pdf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -7,10 +7,14 @@ from pathlib import Path
 from xml.dom.minidom import parse
 from multiprocessing import Pool, cpu_count
 from mspy.obj_compound import compound as Compound
+from gui import config
 from gui.panel_compounds_search import FORMULAS, CurrentCompound
 
 # ---------- Configuration ----------
-COMPOUND_XML = os.path.join("configs", "compounds.xml")
+# the compound library the program itself searches: ~/.mmass/compounds.xml
+# on Linux, the mMass support folder on macOS, configs/ next to the program
+# on Windows (gui.libs puts the shipped library there on first use)
+COMPOUND_XML = os.path.join(config.confdir, "compounds.xml")
 MASS_TYPE = 0  # 0 = monoisotopic, 1 = average
 ADDUCTS = [name for name in FORMULAS if not name.startswith('(')]
 ISOTOPES = [iso for iso in FORMULAS if iso.startswith("(")]
@@ -34,6 +38,7 @@ def build_parser():
     parser = argparse.ArgumentParser(description="Precompute ion configurations for compounds.")
     parser.add_argument('--home', action='store_true', help="Use ~/.mmass/cache as output directory")
     parser.add_argument('--group-name', type=str, default=None, help="Optional: limit to a specific group name in compounds.xml")
+    parser.add_argument('--compounds', type=str, default=COMPOUND_XML, help="Compound library to read (default: %(default)s)")
     return parser
 
 def get_safe_cpu_count(reserve=2):
@@ -159,7 +164,7 @@ def main(argv=None):
     configure_output_root(output_root)
 
     print("Reading compounds from XML...")
-    compounds = get_all_compounds(COMPOUND_XML, args.group_name)
+    compounds = get_all_compounds(args.compounds, args.group_name)
     if not compounds:
         sys.exit(1)
 
