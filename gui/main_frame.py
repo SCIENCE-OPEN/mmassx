@@ -3744,7 +3744,7 @@ class mainFrame(wx.Frame):
     def runDocumentXYParser(self, rawData, dataType='profile'):
         """Parse XY data and make new document."""
         
-        pattern = re.compile('^([-0-9\.eE+]+)[ \t]*(;|,)?[ \t]*([-0-9\.eE+]*)$')
+        pattern = re.compile('^([-0-9\\.eE+]+)[ \t]*(;|,)?[ \t]*([-0-9\\.eE+]*)$')
         
         # read lines
         data = []
@@ -4222,7 +4222,7 @@ class mainFrame(wx.Frame):
             return False
         
         # check version
-        if re.match('^([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{1,2})$', data):
+        if re.match(r'^([0-9]{1,2})\.([0-9]{1,2})\.([0-9]{1,2})$', data):
             config.main['updatesAvailable'] = data
             config.main['updatesChecked'] = time.strftime("%Y%m%d", time.localtime())
             return True

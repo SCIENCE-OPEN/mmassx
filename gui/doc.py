@@ -527,7 +527,7 @@ class document():
         """converts annotations to DataFrame"""
         import pandas as pd
         if isinstance(self.annotations, type(None)):
-            return NULL
+            return None
 
         basePeak = self.spectrum.peaklist.basepeak
         if basePeak:
@@ -1444,7 +1444,7 @@ class parseMSD():
         """Add monomer to library."""
         
         # check data
-        if not abbr or not formula or not re.match('^[A-Za-z0-9\-_]*$', abbr):
+        if not abbr or not formula or not re.match(r'^[A-Za-z0-9\-_]*$', abbr):
             return False
         
         # add new monomer
