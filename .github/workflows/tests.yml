@@ -13,8 +13,9 @@ jobs:
       matrix:
         include:
           # The stack in environment.yml (what the Windows build uses).
+          # This wxPython 4.1.1 build links libtiff.so.5, i.e. libtiff < 4.5.
           - name: py3.9 numpy1 wx4.1
-            packages: python=3.9 numpy=1.20 pandas=1.3 wxpython=4.1.1
+            packages: python=3.9 numpy=1.20 pandas=1.3 wxpython=4.1.1 libtiff=4.4
           # Current releases.
           - name: py3.13 current
             packages: python=3.13 numpy pandas wxpython
