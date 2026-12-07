@@ -527,7 +527,7 @@ class document():
         """converts annotations to DataFrame"""
         import pandas as pd
         if isinstance(self.annotations, type(None)):
-            return NULL
+            return None
 
         basePeak = self.spectrum.peaklist.basepeak
         if basePeak:
@@ -573,8 +573,8 @@ class document():
         intArray = zlib.compress(intArray)
         
         # convert to ascii by base64
-        mzArray = base64.b64encode(mzArray)
-        intArray = base64.b64encode(intArray)
+        mzArray = base64.b64encode(mzArray).decode('ascii')
+        intArray = base64.b64encode(intArray).decode('ascii')
         
         return mzArray, intArray
     # ----
@@ -1380,6 +1380,13 @@ class parseMSD():
         
         try:
             
+            # files saved by earlier Python 3 versions of mMassX wrote the
+            # bytes repr, b'...', around the base64 text; the data inside
+            # is intact, so strip the wrapper and read it
+            data = data.strip()
+            if data[:2] in ("b'", 'b"') and data[-1:] == data[1]:
+                data = data[2:-1]
+            
             # convert from base64
             data = base64.b64decode(data)
             
@@ -1388,7 +1395,7 @@ class parseMSD():
                 data = zlib.decompress(data)
             
             # convert form binary
-            count = len(data) / struct.calcsize(endian + precision)
+            count = len(data) // struct.calcsize(endian + precision)
             data = struct.unpack(endian + precision * int(count), data[0:len(data)])
             
             return data
@@ -1437,7 +1444,7 @@ class parseMSD():
         """Add monomer to library."""
         
         # check data
-        if not abbr or not formula or not re.match('^[A-Za-z0-9\-_]*$', abbr):
+        if not abbr or not formula or not re.match(r'^[A-Za-z0-9\-_]*$', abbr):
             return False
         
         # add new monomer

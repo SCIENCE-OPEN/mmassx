@@ -17,6 +17,7 @@
 
 # load libs
 import datetime
+import random
 import wx
 
 # load modules

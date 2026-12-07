@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=mMassX
+GenericName=Mass Spectrometry Data Viewer
+Comment=View, process and analyze mass spectrometry data
+Exec=mmassx %F
+Icon=mmassx
+StartupWMClass=mmassx
+Terminal=false
+Type=Application
+Categories=Science;Chemistry;
+Keywords=mass spectrometry;MS;MALDI;proteomics;peptide;mzML;mzXML;spectrum;
+MimeType=text/x-mmass-msd;

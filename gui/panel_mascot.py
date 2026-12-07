@@ -981,7 +981,7 @@ class panelMascot(wx.MiniFrame):
             'INSTRUMENT':['Default'],
             'QUANTITATION':['None'],
         }
-        pattSection = re.compile('^\[([a-zA-Z_]*)\]$')
+        pattSection = re.compile(r'^\[([a-zA-Z_]*)\]$')
         for line in data.split('\n'):
             line = line.strip()
             if not line:

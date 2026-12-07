@@ -1,0 +1,66 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash -el {0}
+
+jobs:
+  # Current releases, set up exactly as environment.yml describes, so the
+  # developer instructions there keep working.
+  pytest-current:
+    name: pytest (environment.yml, current releases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create environment from environment.yml
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          environment-file: environment.yml
+          activate-environment: mmassx
+          conda-remove-defaults: "true"
+
+      - name: Install mMassX (builds the C extension)
+        run: pip install --no-build-isolation --no-deps -e .
+
+      - name: Run tests
+        run: python -m pytest -v
+
+      - name: Check the commands are installed
+        run: |
+          command -v mmassx
+          mmassx-precompute-ions --help
+
+  # The older stack the Windows release is built with (build-mmassx.bat).
+  pytest-oldest:
+    name: pytest (Python 3.9, numpy 1.20, wxPython 4.1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up conda-forge environment
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          activate-environment: mmassx-oldest
+          channels: conda-forge
+          conda-remove-defaults: "true"
+
+      # this wxPython 4.1.1 build links libtiff.so.5, i.e. libtiff < 4.5
+      - name: Install dependencies
+        run: conda install -y python=3.9 numpy=1.20 pandas=1.3 wxpython=4.1.1 libtiff=4.4 joblib pytest setuptools c-compiler
+
+      - name: Build the calculations C extension
+        run: |
+          cd mspy
+          python setup.py build_ext --inplace
+          python -c "import calculations"
+
+      - name: Run tests
+        run: python -m pytest -v
