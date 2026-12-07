@@ -48,6 +48,17 @@ for p in $pkgs; do
     done
 done
 
+# Debian reaches libblas.so.3 and liblapack.so.3 (needed by numpy) through
+# update-alternatives symlinks, which dpkg -L does not list, so the copy
+# above only has the real files in blas/ and lapack/, where the loader never
+# looks. Link them where it does, or numpy fails to import on any host
+# without its own BLAS.
+lib=lib/x86_64-linux-gnu
+for l in blas/libblas.so.3 lapack/liblapack.so.3; do
+    test -e "$USR/$lib/$l"
+    ln -sf "$l" "$USR/$lib/$(basename "$l")"
+done
+
 # The application itself: /usr/lib/mmassx, as in the Debian package.
 mkdir -p "$USR/lib/mmassx"
 cp -a mmass.py precompute_ions_cache.py mspy gui configs readme.md changelog.md license.txt "User Guide.pdf" "$USR/lib/mmassx/"
@@ -56,14 +67,22 @@ rm -rf "$USR/lib/mmassx/gui/images/msw" "$USR/lib/mmassx/gui/images/mac"
 
 # Generated data the packages normally build in postinst/triggers.
 glib-compile-schemas "$USR/share/glib-2.0/schemas"
+# Without the compiled MIME database GTK cannot tell its theme's SVG assets
+# are SVG ("Could not load a pixbuf from .../check-symbolic.svg").
+update-mime-database "$USR/share/mime"
 # The loader cache is written by a package trigger, so dpkg -L misses it.
 # It keeps /usr/ paths; AppRun rewrites them to the mount point at runtime.
 pixbuf=lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0
 cp /usr/$pixbuf/loaders.cache "$USR/$pixbuf/loaders.cache"
 
-# Libraries the host is expected to provide (AppImage community exclude list).
+# Libraries the host is expected to provide (AppImage community exclude list),
+# except libharfbuzz: we bundle Debian 12's pango, which needs harfbuzz 4.0
+# or newer, and hosts such as Ubuntu 22.04 (harfbuzz 2.7) fail with
+# "libpango-1.0.so.0: undefined symbol:
+# hb_ot_layout_get_horizontal_baseline_tag_for_script". The exclude list
+# itself documents that error next to its pango entry.
 curl -fsSL https://raw.githubusercontent.com/AppImageCommunity/pkg2appimage/master/excludelist \
-    | sed 's/#.*//' | awk 'NF{print $1}' > /build/excludelist
+    | sed 's/#.*//' | awk 'NF{print $1}' | grep -v '^libharfbuzz\.so\.0$' > /build/excludelist
 while read -r lib; do
     find "$USR/lib" -name "$lib" -print -delete
 done < /build/excludelist | sed 's/^/excluded: /'

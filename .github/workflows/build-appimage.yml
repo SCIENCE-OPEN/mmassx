@@ -27,10 +27,30 @@ jobs:
           path: dist/*.AppImage
           if-no-files-found: error
 
+  # Start it on an older distribution than the build (older harfbuzz and
+  # glibc), which catches libraries wrongly left to the host.
+  smoke-test:
+    needs: build-appimage
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-appimage-run-${{ github.run_number }}-commit-${{ github.sha }}
+          path: dist
+
+      - name: Start mMassX under Xvfb on Ubuntu 22.04
+        run: |
+          chmod +x dist/*.AppImage
+          sh appimage/smoke-test.sh dist/*.AppImage
+
   # When a release is published, attach the AppImage to it.
   attach-to-release:
     if: github.event_name == 'release'
-    needs: build-appimage
+    needs: [build-appimage, smoke-test]
     runs-on: ubuntu-latest
     permissions:
       contents: write
