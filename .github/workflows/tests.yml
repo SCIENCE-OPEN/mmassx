@@ -29,8 +29,9 @@ jobs:
       - name: Install mMassX (builds the C extension)
         run: pip install --no-build-isolation --no-deps -e .
 
+      # a virtual display, so the spectrum canvas drawing tests run too
       - name: Run tests
-        run: python -m pytest -v
+        run: xvfb-run -a python -m pytest -v
 
       - name: Check the commands are installed
         run: |
@@ -62,5 +63,6 @@ jobs:
           python setup.py build_ext --inplace
           python -c "import calculations"
 
+      # a virtual display, so the spectrum canvas drawing tests run too
       - name: Run tests
-        run: python -m pytest -v
+        run: xvfb-run -a python -m pytest -v
