@@ -1,0 +1,31 @@
+\chapter{Peak Differences}
+
+Interpretation of mass spectra typically involves a seemingly never-ending check of the differences between all peaks in a spectrum. However, \mmname{Peak Differences} tool is able to simply generate a table of all the differences between the peaks in the peak list. This table can then be used to automatically compare, within a specified tolerance, each difference with the respective masses of all amino acids, calculated dipeptides or specified m/z value. \mmname{Peak Differences} tool therefore provides a useful utility for \mmname{de novo} peptide sequencing or PTM search.
+
+\mmfigure{0.94}{figures/p070-1}
+\mmfigure{0.52}{figures/p070-2}
+\mmcaption{Peak Differences tool.}
+
+\begin{itemize}
+\item \mmname{Difference} - user defined m/z difference to searched.
+
+\item \mmname{Amino acids} - all available amino acids will be searched.
+
+\item \mmname{Dipeptides} - all calculated dipeptides will be searched.
+
+\item \mmname{Mass} - mass type to be used for amino acids and dipeptides calculation.
+
+\item \mmname{Tolerance} - mass tolerance for searching.
+
+\item \mmname{Hide umatched} - if checked, only the matched peaks will be shown.
+
+\end{itemize}
+\mmtask{To show peak differences tool:}
+\begin{mmtaskbody}Press \mmicon{i038a1083c7} button from the main toolbar or choose \mmmenu{Tools \mmto Peak Differences} from the main menu.\end{mmtaskbody}
+
+\mmtask{To search:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Search} button from the panel toolbar. Click on any highlighted differences to see corresponding matches.\end{mmtaskbody}
+
+\begin{mmtip}If the specified mass is matched, corresponding difference turns green. If at least one amino acid is matched, corresponding difference turns dark blue. If at least one dipeptide is matched, corresponding difference turns light blue.\end{mmtip}
+
+% ---- page 71 ----

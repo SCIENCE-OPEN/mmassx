@@ -1,0 +1,60 @@
+\chapter{Preface}
+
+\mmname{mMass} is the fruit of years of study and development. While I’ve put a lot of energy into making this program as stable and reliable as possible, \mmname{mMass} comes with no warranty of any kind. You are however welcome to read the code, modify it and send me any suggestions or patches. \mmname{mMass} development still continues, so any ideas, function requests or bug reports are more than welcome. Feel free to contact me through the \mmname{mMass’s} web page \mmlink{http://www.mmass.org} or join the forum at \mmlink{http://forum.mmass.org}.
+
+\section{Motivation}
+
+While tools for the automated analysis of MS and LC-MS/ MS data are continuously improving, it is still often the case that at the end of an experiment, the mass spectrometrists will spend time carefully examining individual spectra. Current software support is mostly provided only by the instrument vendors, and the available software tools are often instrument-dependent. Such software can only be used to analyze data from a specific instrument, and this causes serious problems for laboratories that use more than one instrument. This tight software-instrument relationship also causes problems for laboratories that do not possess their own instruments, and have to obtain mass spectra from other, collaborating, laboratories. To provide a solution to these limitations I have started to develop \mmname{mMass} - open source multi-platform tool for precise mass spectrometric data analysis and interpretation.
+
+\section{Authors}
+
+\textbf{\textit{Martin Strohalm:} Laboratory of Molecular Structure Characterization} \mmname{Institute of Microbiology, Prague} \mmname{Academy of Sciences of the Czech Republic} \mmlink{http://ms.biomed.cas.cz} \mmlink{http://www.mmass.org}
+
+I wish to express my thanks to all the people involved in the excellent \mmname{Python} language, \mmname{wxPython} and \mmname{NumPy} libraries, and namely to the people helping me to make \mmname{mMass} still better:
+
+\textbf{\textit{Daniel Kavan:}} C programing \mmname{Laboratory of Molecular Structure Characterization} \mmname{Institute of Microbiology, Prague} \mmname{Academy of Sciences of the Czech Republic} \mmlink{http://ms.biomed.cas.cz}
+
+\textbf{\textit{Timo Niedermeyer:}} Custom-type sequence handling and fragmentation design \mmname{Institute of Pharmaceutical Biology,} \mmname{EMA-University Greifswald, Germany} \mmname{Cyano Biotech GmbH, Germany}
+
+\textbf{\textit{Sebastian Gibb:}} OpenSUSE packages \mmname{Universität Leipzig, Germany}
+
+\textbf{\textit{Filippo Rusconi:}} Debian packages \mmname{Laboratoire de Biophysique - INSERM - CNRS - MNHN, France} \mmlink{http://www.massxpert.org}
+
+\textbf{\textit{Petr Novák:}} \textbf{\textit{Petr Man:}} \textbf{\textit{Michael Volný: }}Mass spectrometry consultations \mmname{Laboratory of Molecular Structure Characterization} \mmname{Institute of Microbiology, Prague} \mmname{Academy of Sciences of the Czech Republic} \mmlink{http://ms.biomed.cas.cz}
+
+% ---- page 6 ----
+\section{Publications to Cite}
+
+\begin{itemize}
+\item Niedermeyer THJ and Strohalm M mMass as a Software Tool for the Annotation of Cyclic Peptide Tandem Mass Spectra \mmname{PLoS ONE} \textbf{7} (9), e44913 (2012) \mmlink{DOI:10.1371/journal.pone.0044913}
+
+\item Strohalm M, Kavan D, Novák P, Volný M, Havlíček V: mMass 3: A Cross-Platform Software Environment for Precise Analysis of Mass Spectrometric Data. \mmname{Anal Chem} \textbf{82} (11), 4648-51 (2010) \mmlink{DOI:10.1021/ac100818g}
+
+\item Strohalm M, Hassman M, Košata B, Kodíček M mMass Data Miner: an Open Source Alternative for Mass Spectrometric Data Analysis. \mmname{Rapid Commun Mass Spec} \textbf{22} (6), 905-908 (2008) \mmlink{DOI:10.1002/rcm.3444}
+
+\end{itemize}
+\section{Technicalities}
+
+At the very beginning, \mmname{mMass} started as a simple \mmname{PHP}-based tool to compare peak differences within mass spectrum. Fortunately, \mmname{PHP} wasn’t powerful enough for calculations and I stated to learn \mmname{Python}...
+
+Current version of \mmname{mMass} is written mostly in \mmname{Python} programing language (\mmlink{http://www.python.org}) and uses \mmname{wxPython} libraries (\mmlink{http://www.wxpython.org}) for graphical user interface (GUI) and \mmname{NumPy} module (\mmlink{http://www.numpy.org}) for faster computing of mathematical tasks.
+
+Since resolution of modern mass spectrometers grows up, resulting data sets become very large. Even \mmname{Python} powered by \mmname{NumPy }is not powerful enough for some calculations, therefore a piece of code written in \mmname{C} has been added into \mmname{mMass }to speed-up some processing functions.
+
+\section{Typographical Conventions}
+
+Following typographical conventions are used throughout this document:
+
+\mmname{Names of mMass’s components and modules, names of dialog values etc.}
+
+\mmmenu{Menu items and buttons.}
+
+\begin{mmcodeblock}
+Terminal commands, scripts and other pieces of code.
+\end{mmcodeblock}
+
+\begin{mmtip}Advanced tips and hints.\end{mmtip}
+
+\begin{mmnote}Important notes and warnings.\end{mmnote}
+
+% ---- page 7 ----

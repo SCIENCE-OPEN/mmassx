@@ -1,0 +1,297 @@
+\chapter{Sequence Tools}
+
+\mmname{mMass} provides an internal \mmname{Sequence Editor}, which can be used to make any protein or peptide sequence available for other tools. Any modification can be applied either as fixed or variable. \mmname{Protein Digest} tool can be used to generate a list of peptides resulting from \mmname{in silico} enzymatic or chemical digestion of specified protein sequence. Similarly, \mmname{Peptide Fragmentation} tool generates a list of common peptide fragments. In both cases, all possible combinations of variable modifications are calculated and results can be easily compared with measured data. In addition, sequence can be searched for a sub-peptide mass by \mmname{Mass Search} tool to identify any non-specific or semi-specific cleavages.
+
+\mmtask{To add new sequence:}
+\begin{mmtaskbody}Press \mmicon{i44699408b4} button from the \mmname{Documents Panel} bottom toolbar and select \mmmenu{New Sequence} or choose \mmmenu{Sequence \mmto New }from the main menu. \mmname{Sequence Editor} shows up. Type your sequence manually or use copy/paste.\end{mmtaskbody}
+
+\mmtask{To import sequence:}
+\begin{mmtaskbody}Choose \mmmenu{Sequence \mmto Import }from the main menu and select your sequence file. If more than one sequence are available in the file, a selection dialog shows up. Select one or more sequence and press \mmmenu{Import} button. \mmname{mMass} and \mmname{FASTA} documents are currently supported.\end{mmtaskbody}
+
+\mmtask{To edit sequence:}
+\begin{mmtaskbody}Double-click on the sequence title in \mmname{Documents Panel }and \mmname{Sequence Editor} shows up.\end{mmtaskbody}
+
+\mmtask{To delete sequence:}
+\begin{mmtaskbody}Click on the sequence title in \mmname{Documents Panel }and press \mmmenu{Command+Backspace} or \mmmenu{Delete}, or press \mmicon{i092feb0e2f} button from the \mmname{Documents Panel} bottom toolbar and choose \mmmenu{Delete Sequence}.\end{mmtaskbody}
+
+\mmtask{To generate isotopic pattern of sequence:}
+\begin{mmtaskbody}In \mmname{Sequence Editor} press \mmmenu{Pattern} button.\end{mmtaskbody}
+
+\begin{mmtip}If you are using some of the sequences frequently, you can make a personal sequence library by saving the sequences into a single \mmname{mMass’s} document.\end{mmtip}
+
+\begin{mmnote}Please note that only the valid sequences are shown in the import dialog.\end{mmnote}
+
+\section{Sequence Editor}
+
+Internal \mmname{Sequence Editor} provides a tool to define protein or peptide sequence to be available for other tools. While typical protein sequence consists of regular proteinogenic amino acids, with some optional modifications, this is not the case for amount of naturally occurring peptides, where various building blocks (monomers) are used as well. For this reason, \mmname{mMass} provides two different sequence editors, which can be switched by the \mmname{Sequence type} combo box. In addition, sequence structure can be set as linear or cyclic.
+
+\begin{mmnote}Please note that some tools are not available for custom-type or cyclic sequences.\end{mmnote}
+
+\subsection*{Standard Sequence Editor}
+
+Using the standard sequence editor, a sequence can be manually typed, pasted from clipboard or imported from any \mmname{mMass} or \mmname{FASTA} document. Every input is automatically checked to contain regular amino acids only. If any modification is set using \mmname{Modifications} panel, modified amino acids are shown in red.
+
+% ---- page 58 ----
+\mmfigure{0.74}{figures/p058-1}
+\mmfigure{0.59}{figures/p058-2}
+\mmcaption{Standard Sequence Editor.}
+
+\begin{mmtip}If a sequence is pasted from the clipboard all white spaces and numbers are removed automatically. This can be very useful if you copy/paste a sequence from web sites.\end{mmtip}
+
+\subsection*{Custom-Type Sequence Editor}
+
+Using the custom-type sequence editor, any non-standard peptide sequence consisting of up to 20 user- definable monomers can be created. Sequence monomers can be manually typed into corresponding fields or dropped from \mmname{Monomer Library} panel.
+
+\mmfigure{0.74}{figures/p058-3}
+\mmfigure{0.59}{figures/p058-4}
+\mmcaption{Custom Sequence Editor}
+
+\mmtask{To show available monomers:}
+\begin{mmtaskbody}Press \mmicon{i60eab4982f} button from the \mmname{Sequence Editor} toolbar to show up \mmname{Monomer Library} panel.\end{mmtaskbody}
+
+\mmtask{To compose custom sequence:}
+\begin{mmtaskbody}Drag and drop any monomer from \mmname{Monomer Library} panel or type particular abbreviation manually.\end{mmtaskbody}
+
+\mmtask{To add / edit monomer definition:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Monomers} from the main menu to show up \mmname{Monomers Library }editor. See \mmname{Libraries} chapter for more information.\end{mmtaskbody}
+
+\begin{mmtip}Use the search field of \mmname{Monomer Library} panel to quickly find a monomer you are looking for.\end{mmtip}
+
+% ---- page 59 ----
+\begin{mmnote}Please note that each sequence is automatically checked to contain defined monomers only. If any error or gap is found in the sequence, the remaining part is ignored.\end{mmnote}
+
+\section{Modifications}
+
+In \mmname{Sequence Modifications} panel any post-translational modification can be set to sequence terminus, a single amino acid or to selected type. Beside a position, for each modification you can specify whether it should be \mmname{Fixed} or \mmname{Variable} and all possible variants are then calculated in the sequence related tools. In order to avoid permanent assignment of the same modification set you can define your own presets and use it frequently.
+
+\mmfigure{0.71}{figures/p059-1}
+\mmcaption{Sequence Modifications.}
+
+\begin{itemize}
+\item \mmname{Show specific modifications only} - show modifications specific for selected amino acid.
+
+\item \mmname{Position} - amino acid type and position.
+
+\item \mmname{Modification} - modification name and type.
+
+\end{itemize}
+\mmtask{To add modification:}
+\begin{mmtaskbody}Press \mmicon{iee7990d519} button from the \mmname{Sequence} panel toolbar to show up \mmname{Sequence Modifications}. Select amino acid type, position, modification and modification type and press \mmmenu{Add} button.\end{mmtaskbody}
+
+\mmtask{To remove modification:}
+\begin{mmtaskbody}Press \mmicon{iee7990d519} button from the \mmname{Sequence }panel toolbar to show up \mmname{Sequence Modifications}. Select desired modification in the list and press \mmmenu{Remove} button.\end{mmtaskbody}
+
+\mmtask{To add / edit modification definition:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Modifications} from the main menu to show up \mmname{Modifications Library }editor. See \mmname{Libraries} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To save current global modifications as presets:}
+\begin{mmtaskbody}Press \mmicon{i040510cf81} button from the panel toolbar and choose \mmmenu{Save as Presets}. In the dialog type the presets name and press \mmmenu{Save} button.\end{mmtaskbody}
+
+\mmtask{To use saved presets:}
+\begin{mmtaskbody}Press \mmicon{i040510cf81} button from the panel toolbar and choose any of your presets from the pup-up menu.\end{mmtaskbody}
+
+\mmtask{To delete saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to delete and press \mmmenu{Delete} button.\end{mmtaskbody}
+
+\mmtask{To rename saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to rename, type the new name and press \mmmenu{Rename} button.\end{mmtaskbody}
+
+% ---- page 60 ----
+\begin{mmnote}Please note that multiple modifications on a single residue are not allowed.\end{mmnote}
+
+\begin{mmnote}Please note that terminal modification are removed upon cyclization.\end{mmnote}
+
+\begin{mmnote}Please note that global and terminal modifications can only be stored in presets.\end{mmnote}
+
+\begin{mmnote}Please note that modifications are not available for custom-type sequences.\end{mmnote}
+
+\section{Protein Digest}
+
+Many experiments, involving detection of modifications, protein validation etc., apply the specific enzymatic digestion of a protein with a known sequence. \mmname{Protein Digest} panel provides a tool which can be used to generate a list of peptides resulting from \mmname{in silico} digestion of a sequence. Masses of these peptides can then be compared with current peak list within a specified tolerance to see any matches. In addition, theoretical isotopic patterns can be generated and overlaid with the data to validate matches.
+
+\mmfigure{0.85}{figures/p060-1}
+\mmfigure{0.69}{figures/p060-2}
+\mmcaption{Protein Digest tool.}
+
+\begin{itemize}
+\item \mmname{Mass} - mass type to be used for calculations.
+
+\item \mmname{Max charge} - maximum charge to be calculated.
+
+\item \mmname{Enzyme} - enzyme to be used to simulate digestion.
+
+\item \mmname{Miscl.} - maximum number of enzyme miss cleavages.
+
+\item \mmname{Mass range} - m/z range for peptides to be calculated.
+
+\item \mmname{Ignore mods} - ignore modifications in cleavage site.
+
+\item \mmname{Coverage} - matched / theoretical sequence coverage.
+
+\end{itemize}
+\mmtask{To digest protein:}
+\begin{mmtaskbody}Double-click on the sequence title in \mmname{Documents Panel }to show up \mmname{Sequence} tools and press \mmicon{i0bf222065e} button for \mmname{Protein Digest} tool. Specify all the parameters and press \mmmenu{Digest} button.\end{mmtaskbody}
+
+\mmtask{To highlight peptide mass in spectrum viewer:}
+\begin{mmtaskbody}Click on the peptide and spectrum moves to theoretical m/z value. Small red arrow shows up on m/z axis of the spectrum. Current zoom range remains the same.\end{mmtaskbody}
+
+% ---- page 61 ----
+\mmtask{To show isotopic pattern of peptide:}
+\begin{mmtaskbody}Double-click on the peptide to show up \mmname{Mass Calculator} panel. Peptide formula appears in \mmname{Formula} field and corresponding ion type is selected. See \mmname{Mass Calculator} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To match peptides to peak list:}
+\begin{mmtaskbody}Generate theoretical peptides and press \mmmenu{Match} button in the panel toolbar to show up \mmname{Match Peptides} panel. Matched peptides shows green and bold in the list. See \mmname{Data Matching} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To annotate peaks by matched peptides:}
+\begin{mmtaskbody}Press \mmmenu{Annotate} button in the panel toolbar. All the matched items show up in \mmname{Documents Panel} under current sequence.\end{mmtaskbody}
+
+\mmtask{To copy peptide sequence into clipboard:}
+\begin{mmtaskbody}Right-click on any peptide and choose \mmname{Copy Selected Sequence} from pop-up menu.\end{mmtaskbody}
+
+\mmtask{To copy peptides into clipboard:}
+\begin{mmtaskbody}Click into the list and press \mmmenu{Command+C} (\mmmenu{Ctrl+C} on MS Windows and Linux) or use pop-up menu.\end{mmtaskbody}
+
+\mmtask{To see matched/unmatched peptides only:}
+\begin{mmtaskbody}Right-click into the list and select view option from pop-up menu.\end{mmtaskbody}
+
+\mmtask{To add / edit enzyme definition:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Enzymes} from the main menu to show up \mmname{Enzymes Library }editor. See \mmname{Libraries} chapter for more information.\end{mmtaskbody}
+
+\begin{mmtip}Use theoretical sequence coverage to select the right enzyme for particular protein and mass range.\end{mmtip}
+
+\begin{mmnote}Please note that this tool is not available for custom-type and cyclic sequences.\end{mmnote}
+
+\section{Peptide Fragmentation}
+
+Different types of fragmentation techniques can be used for peptide sequence validation, as well as for the detection, localization and characterization of post-translational modifications. For these types of experiments, common fragments of a peptide sequence can be generated \mmname{in silico} using \mmname{Peptide } \mmname{Fragmentation} tool. Depending on a fragmentation technique used, different fragments can be generated. Some of the peptide fragments are theoretical only and can be removed using \mmname{Remove filtered} check box.
+
+\mmfigure{0.87}{figures/p061-1}
+\mmfigure{0.71}{figures/p061-2}
+\mmcaption{Peptide Fragmentation tool.}
+
+% ---- page 62 ----
+\begin{itemize}
+\item \mmname{Mass} - mass type to be used for calculations.
+
+\item \mmname{Max charge} - maximum charge to be calculated.
+
+\end{itemize}
+\mmtask{To fragment peptide:}
+\begin{mmtaskbody}Double-click on the sequence title in \mmname{Documents Panel }to show up \mmname{Sequence} tools and press \mmicon{i0bf222065e} button for \mmname{Peptide Fragmentation} tool. Specify all the parameters and press \mmmenu{Fragment} button.\end{mmtaskbody}
+
+\mmtask{To highlight fragment mass in spectrum viewer:}
+\begin{mmtaskbody}Click on the fragment and spectrum moves to theoretical m/z value. Small red arrow shows up on m/ z axis of the spectrum. Current zoom range remains the same.\end{mmtaskbody}
+
+\mmtask{To show isotopic pattern of fragment:}
+\begin{mmtaskbody}Double-click on the fragment to show up \mmname{Mass Calculator} panel. Fragment formula appears in \mmname{Formula} field and corresponding ion type is selected. See \mmname{Mass Calculator} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To match fragments to peak list:}
+\begin{mmtaskbody}Generate theoretical fragments and press \mmmenu{Match} button in the panel toolbar to show up \mmname{Match } \mmname{Fragments} panel. Matched fragments shows green and bold in the list. See \mmname{Data Matching} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To annotate peaks by matched fragments:}
+\begin{mmtaskbody}Press \mmmenu{Annotate} button in the panel toolbar. All the matched items show up in \mmname{Documents Panel} under current sequence.\end{mmtaskbody}
+
+\mmtask{To copy fragments into clipboard:}
+\begin{mmtaskbody}Click into the list and press \mmmenu{Command+C} (\mmmenu{Ctrl+C} on MS Windows and Linux) or use pop-up menu.\end{mmtaskbody}
+
+\mmtask{To see matched/unmatched fragments only:}
+\begin{mmtaskbody}Right-click into the list and select view option from pop-up menu.\end{mmtaskbody}
+
+\mmtask{To save fragments settings as presets:}
+\begin{mmtaskbody}Press \mmicon{i040510cf81} button from the panel toolbar and choose \mmmenu{Save as Presets}. In the dialog type the presets name and press \mmmenu{Save} button.\end{mmtaskbody}
+
+\mmtask{To use saved presets:}
+\begin{mmtaskbody}Press \mmicon{i040510cf81} button from the panel toolbar and choose any of your presets from the pup-up menu.\end{mmtaskbody}
+
+\mmtask{To delete saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to delete and press \mmmenu{Delete} button.\end{mmtaskbody}
+
+\mmtask{To rename saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to rename, type the new name and press \mmmenu{Rename} button.\end{mmtaskbody}
+
+\begin{mmtip}To decrease number of false-positive matches, be sure to calculate only the relevant fragmentation pathways for particular fragmentation technique used.\end{mmtip}
+
+\section{Data Matching}
+
+Both, theoretical peptides and fragments lists can be compared with the peak list of current document by pressing \mmmenu{Match} button in corresponding tool. If some of the peptides or fragments are matched successfully you can use them for annotations or data recalibration.
+
+% ---- page 63 ----
+\mmfigure{0.68}{figures/p063-1}
+\mmcaption{Match tool.}
+
+\mmfigure{0.68}{figures/p063-2}
+\mmcaption{Match summary.}
+
+\begin{itemize}
+\item \mmname{Tolerance} - mass tolerance for data matching.
+
+\item \mmname{Da, ppm} - units for tolerance value.
+
+\item \mmname{Ignore charge} - ignore peak charge while data matching.
+
+\item \mmname{Annotated} - don’t use peaks with user’s annotation.
+
+\item \mmname{Matched} - don’t use peaks matched to sequence peptide or fragment.
+
+\item \mmname{Unselected} - use only peaks selected in the \mmname{Peaklist Panel}.
+
+\item \mmname{Isotopes} - don’t use isotopes.
+
+\item \mmname{Unknown} - don’t use peaks with no isotope number or charge assigned.
+
+\end{itemize}
+\mmtask{To match peptides to peak list:}
+\begin{mmtaskbody}Generate theoretical peptides in \mmname{Protein Digest} tool and press \mmmenu{Match} button in the panel toolbar to show up \mmname{Match Peptides} panel. Specify the parameters and press \mmmenu{Match} button.\end{mmtaskbody}
+
+\mmtask{To match fragments to peak list:}
+\begin{mmtaskbody}Generate theoretical fragments in \mmname{Peptide Fragmentation} tool and press \mmmenu{Match} button in the panel toolbar to show up \mmname{Match Fragments} panel. Specify the parameters and press \mmmenu{Match} button.\end{mmtaskbody}
+
+\mmtask{To ignore peak charge and use only m/z value while data matching:}
+\begin{mmtaskbody}Check \mmname{Ignore charge} checkbox.\end{mmtaskbody}
+
+\mmtask{To re-calibrate data using matches:}
+\begin{mmtaskbody}Press \mmmenu{Calibrate} button in the panel toolbar to send matched items into \mmname{Calibration} tool. See \mmname{Calibration} chapter for more information.\end{mmtaskbody}
+
+\begin{mmtip}Use the same spectrum manipulation conventions in the error plot as in the main \mmname{Spectrum Viewer}.\end{mmtip}
+
+% ---- page 64 ----
+\section{Mass Search}
+
+Using sequence \mmname{Mass Search} tool you can search a sequence for any peptide of specified m/z. This tool can be very useful for identification of the peaks resulting from non-specific or semi-specific cleavage of a protein.
+
+\mmfigure{0.72}{figures/p064-1}
+\mmfigure{0.56}{figures/p064-2}
+\mmcaption{Mass Search tool.}
+
+\begin{itemize}
+\item \mmname{Mass} - peptide mass to be searched.
+
+\item \mmname{Mo, Av} - mass type to be searched.
+
+\item \mmname{Max charge} - maximum charge to be calculated for peptides.
+
+\item \mmname{Enzyme} - enzyme to use for peptide “caps” (e.g. H and OH) and semi-specificity.
+
+\item \mmname{Tolerance} - mass tolerance for searching.
+
+\item \mmname{Da, ppm} - units for tolerance value.
+
+\item \mmname{Semi-specific enzyme} - only the peptides resulted from partially specific digest are searched (otherwise the non-specific peptides are searched).
+
+\end{itemize}
+\mmtask{To search sequence:}
+\begin{mmtaskbody}Double-click on the sequence title in \mmname{Documents Panel }to show up \mmname{Sequence} tools and press \mmicon{ib50f9c9bff} button for \mmname{Mass Search} tool. Specify all the parameters and press \mmmenu{Search} button. List of matched peptides will be shown.\end{mmtaskbody}
+
+\mmtask{To highlight peptide mass in spectrum viewer:}
+\begin{mmtaskbody}Click on the peptide and spectrum moves to theoretical m/z value. Small red arrow shows up on m/z axis of the spectrum. Current zoom range remains the same.\end{mmtaskbody}
+
+\mmtask{To show isotopic pattern of peptide:}
+\begin{mmtaskbody}Double-click on the peptide to show up \mmname{Mass Calculator} panel. Peptide formula appears in \mmname{Formula} field and corresponding ion type is selected. See \mmname{Mass Calculator} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To copy peptide sequence into clipboard:}
+\begin{mmtaskbody}Right-click on any peptide and choose \mmname{Copy Selected Sequence} from pop-up menu.\end{mmtaskbody}
+
+\mmtask{To copy peptides into clipboard:}
+\begin{mmtaskbody}Click into the list and press \mmmenu{Command+C} (\mmmenu{Ctrl+C} on MS Windows and Linux) or use pop-up menu.\end{mmtaskbody}
+
+% ---- page 65 ----

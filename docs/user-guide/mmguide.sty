@@ -1,0 +1,96 @@
+% Styles for the mMassX User's Guide.
+%
+% The conventions follow the mMass 5.5.0 User's Guide (Martin Strohalm,
+% 2013), section 1.5: component and dialog names in italics, menu items and
+% buttons in grey sans serif, code in grey monospace, tips and notes marked
+% by an icon in the margin.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mmguide}[2026/12/14 mMassX User's Guide styles]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{textcomp}
+\RequirePackage{tgtermes}
+\RequirePackage[scale=0.92]{tgheros}
+\RequirePackage{tgcursor}
+
+\RequirePackage[a4paper,left=30mm,right=27mm,top=27mm,bottom=27mm,headsep=8mm]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{tocloft}
+\RequirePackage{caption}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{xurl}
+
+\graphicspath{{./}}
+
+\definecolor{mmgrey}{HTML}{797979}
+\definecolor{mmnote}{HTML}{E55340}
+\definecolor{mmtask}{HTML}{00BCF2}
+\definecolor{mmlink}{HTML}{021EAA}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.0}
+\setlist[itemize]{label=\textbullet, leftmargin=20pt, itemsep=1pt, topsep=2pt}
+
+% headings: "1. Preface", "1.1. Motivation"
+\renewcommand{\thechapter}{\arabic{chapter}.}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}.}
+\titleformat{\chapter}[hang]{\fontsize{24}{28}\selectfont}{\thechapter}{0.4em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\fontsize{12}{14}\selectfont\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+\renewcommand{\cftchapaftersnum}{}
+\renewcommand{\cftsecaftersnum}{}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+% page header and footer, as in the original
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\mmguidetitle}
+\fancyfoot[L]{\scriptsize\mmguidecopyright}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{}
+
+\newcommand{\mmguidetitle}{mMassX User's Guide}
+\newcommand{\mmguidecopyright}{}
+
+% inline conventions
+\newcommand{\mmname}[1]{\textit{#1}}
+\newcommand{\mmmenu}[1]{{\sffamily\color{mmgrey}#1}}
+\newcommand{\mmto}{\,$\rightarrow$\,}
+\newcommand{\mmcode}[1]{{\ttfamily\color{mmgrey}#1}}
+\newcommand{\mmlink}[1]{{\color{mmlink}#1}}
+\newcommand{\mmicon}[1]{\raisebox{-1.5pt}{\includegraphics[height=9pt]{icons/#1}}}
+
+% block conventions: icon in the left gutter, text indented
+\newlength{\mmindent}
+\setlength{\mmindent}{20pt}
+\newcommand{\mmgutter}[1]{\makebox[0pt][r]{\raisebox{-1.5pt}{\includegraphics[height=10pt]{icons/#1}}\hspace{9pt}}}
+\newenvironment{mmtip}{\par\leftskip=\mmindent\noindent\mmgutter{tip}\ignorespaces}{\par}
+\newenvironment{mmnote}{\par\vspace{2pt}{\color{mmnote}\hrule height 0.4pt}\vspace{4pt}%
+  \leftskip=\mmindent\noindent\mmgutter{note}\itshape\color{mmnote}\ignorespaces}%
+  {\par\vspace{4pt}{\color{mmnote}\hrule height 0.4pt}\vspace{2pt}}
+\newenvironment{mmcodeblock}{\par\leftskip=\mmindent\noindent\mmgutter{code}\obeylines\ttfamily\small\color{mmgrey}\ignorespaces}{\par}
+\newcommand{\mmmark}[1]{\par\noindent\includegraphics[height=10pt]{icons/#1}\par}
+
+% "To do something:" task with an arrow; its text follows, indented
+\newenvironment{mmtaskbody}{\par\leftskip=\mmindent}{\par}
+\newcommand{\mmtask}[1]{\par\vspace{3pt}\noindent\makebox[\mmindent][l]{\color{mmtask}\ding{225}}%
+  {\color{mmtask}\bfseries #1}\par\nobreak\vspace{-4pt}}
+\RequirePackage{pifont}
+
+% figures: a screenshot (with its callouts) and its caption, centred
+\newcommand{\mmfigure}[2]{\par\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}\par}
+\newcommand{\mmcaption}[1]{\par\vspace{-8pt}\begin{center}{\sffamily\itshape\small #1}\end{center}\par}
+
+\endinput

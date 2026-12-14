@@ -1,0 +1,53 @@
+\chapter{Mass Filter}
+
+In many mass spectra, common contaminant masses are observed and can have a negative effect on data interpretation. Keratin and trypsin autolysis peptides are the most know examples in protein identification experiments. Using \mmname{Mass Filter} tool, such contaminants can be easily annotated or removed completely from a peak list. In addition, matched peaks can be used as an internal standard for data re-calibration.
+
+\mmfigure{0.64}{figures/p065-1}
+\mmcaption{Mass Filter tool.}
+
+\mmfigure{0.68}{figures/p065-2}
+\mmcaption{Match References tool.}
+
+\begin{itemize}
+\item \mmname{Tolerance} - mass tolerance for data matching.
+
+\item \mmname{Da, ppm} - units for tolerance value.
+
+\item \mmname{Ignore charge} - ignore peak charge while data matching.
+
+\item \mmname{Annotated} - don’t use peaks with user’s annotation.
+
+\item \mmname{Matched} - don’t use peaks matched to sequence peptide or fragment.
+
+\item \mmname{Unselected} - use only peaks selected in the \mmname{Peaklist Panel}.
+
+\item \mmname{Isotopes} - don’t use isotopes.
+
+\item \mmname{Unknown} - don’t use peaks with no isotope number or charge assigned.
+
+\end{itemize}
+\mmtask{To filter contaminant masses:}
+\begin{mmtaskbody}Press \mmicon{i192010c047} button from the main toolbar or choose \mmmenu{Tools \mmto Mass Filter} from the main menu.. Select \mmname{References} list name and press \mmmenu{Match} button to show up \mmname{Match References} tool.\end{mmtaskbody}
+
+\mmtask{To annotate matched peaks:}
+\begin{mmtaskbody}When the mass list is matched to your data press \mmmenu{Annotate} button in the \mmname{Mass Filter }panel toolbar.\end{mmtaskbody}
+
+% ---- page 66 ----
+All the matched items show up in \mmname{Documents Panel} under \mmname{Annotations}. If you want to exclude any matched item just double-click the item in \mmname{Mass Filter} list.
+
+\mmtask{To remove matched peaks:}
+\begin{mmtaskbody}When the mass list is matched to your data press \mmmenu{Remove} button in the \mmname{Mass Filter }panel toolbar. All the matched peak will be removed from the peak list. If you want to exclude any matched item just double-click the item in \mmname{Mass Filter} list.\end{mmtaskbody}
+
+\mmtask{To re-calibrate data using matches:}
+\begin{mmtaskbody}Press \mmmenu{Calibrate} button in the \mmname{Match References }panel toolbar to send matched items into \mmname{Calibration} tool. See \mmname{Calibration} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To define a new list of reference masses:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Reference Masses} from the main menu to show up \mmname{Reference Masses Library } editor. See \mmname{Libraries} chapter for more information.\end{mmtaskbody}
+
+\begin{mmtip}Use the same spectrum manipulation conventions in the error plot as in the main \mmname{Spectrum Viewer}.\end{mmtip}
+
+\begin{mmtip}See match summary panel for more information about current match.\end{mmtip}
+
+\begin{mmnote}Please note that since the reference masses don’t have the charge value defined, the Ignore charge switch doesn’t have any effect in this tool.\end{mmnote}
+
+% ---- page 67 ----

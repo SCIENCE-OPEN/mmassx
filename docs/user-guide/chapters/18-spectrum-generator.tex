@@ -1,0 +1,39 @@
+\chapter{Spectrum Generator}
+
+In various cases, such as identification of peak overlaps or validation of different algorithms, it might be useful to generate an artificial mass spectrum to compare with acquired data or to test an algorithm capability. Using \mmname{Spectrum Generator} tool you can model each peak of the peak list of selected document as either symmetric (Gaussian) or asymmetric (half-Gaussian, half-Lorentzian) curve with corresponding intensity, specified width (FWHM) and number of points per peak. All the peaks are combined together to make final profile spectrum, which can be overlaid with \mmname{Spectrum Viewer} content or saved to selected document. To add more realistic look you can apply some random noise of specified width.
+
+\mmfigure{0.94}{figures/p072-1}
+\mmfigure{0.8}{figures/p072-2}
+\mmcaption{Spectrum Generator tool.}
+
+\begin{itemize}
+\item \mmname{Peak shape} - symmetric (Gaussian) or asymmetric (half-Gaussian, half-Lorentzian) peak shape.
+
+\item \mmname{Default FWHM} - default FWHM value used if peak’s own value is unknown.
+
+\item \mmname{Force} - use default FWHM value even if peak’s own value is known.
+
+\item \mmname{Points/peak} - approximated number of points to draw each peak.
+
+\item \mmname{Noise width} - width of randomly generated noise.
+
+\item \mmname{Show peaks} - show individual peak shapes in generated spectrum.
+
+\item \mmname{Show overlay} - show generated profile in the main spectrum viewer.
+
+\item \mmname{Flip overlay} - show overlaid profile flipped in the main spectrum viewer.
+
+\item \mmname{Generate} - generate spectrum according to current parameters.
+
+\item \mmname{Apply} - apply generated profile spectrum to current document.
+
+\end{itemize}
+\mmtask{To model artificial mass spectrum:}
+\begin{mmtaskbody}Make a new blank document by choosing \mmmenu{File \mmto New }from the main menu. Press \mmicon{i57e33175b0} button from the \mmname{Peaklist Panel }bottom toolbar to show peak editor and define a peak list you’d like to model. Press \mmicon{i2f3957623f} button from the main toolbar or choose \mmmenu{Tools \mmto Spectrum Generator }from the main menu to show \mmname{Spectrum Generator} tool. Specify all the parameters and press \mmmenu{Generate} button.\end{mmtaskbody}
+
+\mmtask{To save generated spectrum to current document}
+\begin{mmtaskbody}Generate artificial spectrum and press \mmmenu{Apply} button. Current document’s spectrum will be replaced by the newly generated. This operation can be undone.\end{mmtaskbody}
+
+\begin{mmtip}Use asymmetrical peak shape to model TOF instrument spectra.\end{mmtip}
+
+% ---- page 73 ----
