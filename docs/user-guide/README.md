@@ -11,7 +11,7 @@ all associated documentation, is free software").
 ## Build
 
 Needs pdfLaTeX with the TeX Gyre fonts (on Debian and Ubuntu:
-`texlive-latex-recommended texlive-latex-extra tex-gyre`).
+`texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended tex-gyre`).
 
     make
 
