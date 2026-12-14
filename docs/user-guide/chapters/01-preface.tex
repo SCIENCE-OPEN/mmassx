@@ -42,8 +42,32 @@ I wish to express my thanks to all the people involved in the excellent \mmname{
   \mmname{\mmlink{http://ms.biomed.cas.cz}}}
 \end{mmpeople}
 
+\mmname{mMassX} continues \mmname{mMass} under the GNU GPL. It builds on the fork by \mmname{gyellen} (\mmlink{https://github.com/gyellen/mMass}), which is based on the original \mmname{mMass} 5.5.0 (\mmlink{https://github.com/xxao/mMass}). The people who have worked on \mmname{mMassX} so far:
+
+\begin{mmpeople}
+\mmperson{Lukáš Drahník:}{Maintainer of \mmname{mMassX}; Python 3 port, ion cache, compound datasets\newline
+  \mmname{SCIENCE-OPEN}\newline
+  \mmname{\mmlink{https://github.com/SCIENCE-OPEN/mmassx}}}
+\mmpersononly{František Malinka:}
+\mmpersononly{Marta Kaliaeva:}
+\mmperson{Lukáš Kučera:}{Compound search extensions, Python 3 port and compound datasets\newline
+  (see \mmname{Version History})}
+\mmperson{David Sandquist:}{Python 3 and Linux fixes, tests, Linux AppImage and Debian/Ubuntu packages, this edition of the User’s Guide\newline
+  \mmname{Katalyst Nord}\newline
+  \mmname{\mmlink{https://katalystnord.com}}}
+\end{mmpeople}
+
+
 % ---- page 6 ----
 \section{Publications to Cite}
+
+If you use \mmname{mMassX} in your research, please cite:
+
+\begin{itemize}
+\item Drahník L and mMassX contributors: mMassX: A continuation of the mMass project for mass spectrometric data analysis. \mmlink{https://github.com/SCIENCE-OPEN/mmassx}
+\end{itemize}
+
+and the publications on \mmname{mMass}:
 
 \begin{itemize}
 \item Niedermeyer THJ and Strohalm M mMass as a Software Tool for the Annotation of Cyclic Peptide Tandem Mass Spectra \mmname{PLoS ONE} \textbf{7} (9), e44913 (2012) \mmlink{DOI:10.1371/journal.pone.0044913}
@@ -76,3 +100,18 @@ Following typographical conventions are used throughout this document:
 \begin{mmnote}Important notes and warnings.\end{mmnote}
 
 % ---- page 7 ----
+
+\section{About This Edition}
+
+This guide was written by Martin Strohalm for \mmname{mMass} 5.5.0 in 2013. This edition is revised for \mmname{mMassX} by Lukáš Drahník and David Sandquist. In line with the guide’s licence (see the \mmname{License} chapter), the changes are marked here:
+
+\begin{itemize}
+\item The guide has been rebuilt in LaTeX from the published PDF, so that it can be maintained together with the program (\mmcode{docs/user-guide} in the \mmname{mMassX} repository). The original was made in Apple Pages, whose source file was never published.
+\item Title page, authors (\mmname{Authors}), publications to cite and this section are new.
+\item \mmname{Version History} lists the \mmname{mMassX} releases first.
+\item \mmname{Installation} describes how to install and run \mmname{mMassX}.
+\item \mmname{Compounds Search} describes the additions in \mmname{mMassX} 6.0, including the ion cache.
+\end{itemize}
+
+The rest of the guide is Martin Strohalm’s text as published. It still says \mmname{mMass} for the program, and its screenshots show \mmname{mMass} 5.5 on Mac OS X; most of it applies to \mmname{mMassX} unchanged. The web site \mmlink{http://www.mmass.org} and its forum are no longer online: \mmname{mMassX} is developed at \mmlink{https://github.com/SCIENCE-OPEN/mmassx}, where questions and bug reports go to the issue tracker.
+

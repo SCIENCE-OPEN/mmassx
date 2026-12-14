@@ -1,5 +1,26 @@
 \chapter{Version History}
 
+\mmversion{mMassX 6.0.1}{released May 25, 2025}
+\begin{mmchanges}
+\item [\mmlabel{fixed}] Issues arising from the upgrade of the project to Python 3.
+\item [\mmlabel{added}] Precomputed cache for ions in \mmname{Compounds Search} (\mmcode{precompute\_ions\_cache.py}).
+\item [\mmlabel{added}] Instructions and scripts to download the latest compounds from the KEGG and HMDB databases and prepare them for the compound library (\mmcode{datasets/}).
+\end{mmchanges}
+
+\mmversion{mMassX 6.0.0}{released April 29, 2025}
+\begin{mmchanges}
+\item [\mmlabel{changed}] \mmname{Adduct} column in \mmname{Compounds Search} shows the ion, for example [M+H]+ or [M+Na]+.
+\item [\mmlabel{added}] Buttons in \mmname{Compounds Search} to annotate 13C and 15N isotope variants, or both.
+\item [\mmlabel{added}] \mmname{Isotope} column in \mmname{Compounds Search}.
+\item [\mmlabel{changed}] \mmname{m/z} column in \mmname{Compounds Search} renamed to \mmname{m/z database}: the theoretical value computed from the formula in the library.
+\item [\mmlabel{added}] \mmname{m/z measured} column in \mmname{Compounds Search}, with the mass error in ppm after matching.
+\item [\mmlabel{added}] New ions: [M-CH3]-, [M-C3H10N]- and [M-C5H12N]- in negative mode, 2M ions in both modes, and the main ions after FMP-10 and AMPP derivatization.
+\item [\mmlabel{added}] \mmname{Cubic} calibration method in \mmname{Calibration}.
+\item [\mmlabel{added}] HMDB v5 in \mmname{Libraries} \mmto \mmname{Compounds}, split by the provider’s annotations into Quantified, Detected, Expected and Predicted, plus Detected+Quantified.
+\item [\mmlabel{improved}] Sorting in \mmname{Compounds Search} by m/z (ascending or descending) and by name.
+\item [\mmlabel{improved}] Minor formatting: decimal places, table and column sizes, text.
+\end{mmchanges}
+
 \mmversion{Version 5.5.0}{released July 1, 2013}
 
 \begin{mmchanges}

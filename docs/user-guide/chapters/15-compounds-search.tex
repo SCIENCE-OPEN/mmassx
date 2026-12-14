@@ -83,3 +83,26 @@ Using \mmname{Compounds Search} tool you can search for any user-specified compo
 \begin{mmtip}See match summary panel for more information about current match.\end{mmtip}
 
 % ---- page 70 ----
+
+\section{Additions in mMassX}
+
+\mmname{mMassX} 6.0 extends \mmname{Compounds Search} (see also \mmname{Version History}):
+
+\begin{itemize}
+\item \mmname{Adduct} shows the ion, for example [M+H]+ or [M+Na]+.
+\item \mmname{m/z database} is the theoretical value computed from the formula in the library, and \mmname{m/z measured} is the matched peak, with the mass error in ppm.
+\item Buttons in the panel annotate 13C and 15N isotope variants, or both; the \mmname{Isotope} column shows the variant.
+\item More ions: [M-CH3]-, [M-C3H10N]- and [M-C5H12N]- in negative mode, 2M ions in both modes, and the main ions after FMP-10 and AMPP derivatization.
+\item Results can be sorted by m/z (ascending or descending) and by name.
+\end{itemize}
+
+\subsection*{Ion Cache}
+
+Generating the ions of a large compound list with many adducts takes time. \mmname{mMassX} therefore stores generated ions in a cache, in the \mmname{“.mmass/cache/ions”} folder of your home folder, and reuses them the next time the same combination is used. The cache can be switched off by setting \mmcode{saveCache} to 0 in the \mmcode{compoundsSearch} section of \mmname{“config.xml”}.
+
+The ions of all combinations can also be computed in advance, from the \mmname{mMassX} main folder:
+
+\begin{mmcodeblock}python3 precompute\_ions\_cache.py --home\end{mmcodeblock}
+
+\mmcode{--home} writes the cache where \mmname{mMassX} looks for it; without it, the cache is written to \mmname{“cache/ions”} in the current folder. \mmcode{--group-name} limits the computation to one group of the compound library, for example \mmcode{--group-name "HMDB v5\_Detected\_Test"}. The script needs the \mmname{joblib} library.
+

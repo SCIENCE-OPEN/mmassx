@@ -1,76 +1,52 @@
 \chapter{Installation}
 
-\section{Mac OS X}
-
-As usually, there is no special installation procedure for Mac OS X. \mmname{mMass} is available as a regular disk image containing the \mmname{“mMass.app”} application. This is a standalone package containing all the necessary modules and libraries. To install \mmname{mMass} just open the disk image and drag the \mmname{mMass.app} to your application folder. After first run \mmname{mMass} creates the specific folder \mmname{“\textasciitilde{}/Library/Application Support/} \mmname{mMass/”} to store all your presets and objects libraries. Current version of \mmname{mMass} was successfully tested on the Intel based computers with Mac OS X 10.5 and 10.6.
-
-\mmfigure{0.48}{figures/p014-1}
-\mmcaption{mMass’s installation disk image for Mac OS X.}
+\mmname{mMassX} is distributed from its project page, \mmlink{https://github.com/SCIENCE-OPEN/mmassx}. There you will find the releases, the source code and the issue tracker.
 
 \section{MS Windows}
 
-In most cases, installation on MS Windows is very easy. \mmname{mMass} is available as regular ZIP archive containing the \mmname{“mMass”} application folder. There are no installation steps needed to run \mmname{mMass} under MS Windows. This means that you can run the program directly after unpacking downloaded archive. Simply run the \mmname{“mmass.exe”}. Current version of \mmname{mMass} was successfully tested on XP SP3, Vista and Windows7.
+Download the \mmname{“mmassx-<version>.exe”} file of the latest release from the releases page, \mmlink{https://github.com/SCIENCE-OPEN/mmassx/releases}, and run it. No installation is needed.
 
-\begin{mmnote}Please note that you must have the privileges for writing to the “mMass” folder, otherwise you will not be able to store any program presets such as startup defaults, modifications etc.\end{mmnote}
+\begin{mmtip}Every change to the program also builds a test executable. It can be downloaded from the \mmname{Build Windows executable} workflow in the \mmname{Actions} tab of the project page. Such builds may be unstable.\end{mmtip}
 
-For older versions of MS Windows, \mmname{mMass} sometimes doesn’t want to start up showing the following message instead: \textbf{\textit{The application failed to start because the application configuration is incorrect. }} \textbf{\textit{Reinstalling the application may fix this problem.}} In such a case you’ll need to download and install the runtime components of Visual C++ Libraries from Microsoft's website.
+\section{Linux and Mac OS X}
 
-\mmlink{http://www.microsoft.com/downloads/details.aspx?} \mmlink{familyid=9B2DA534-3E03-4391-8A4D-074B9F2BC1BF\&displaylang=en}
-
-% ---- page 15 ----
-\section{Linux}
-
-I have to say that I’m not very familiar with Linux platform and therefore there is no special build of \mmname{mMass} available for Linux. Nevertheless, I am always testing and debugging \mmname{mMass} on my virtual version of \mmname{Debian} distribution to make it work properly and to retain application native look. If you want to run \mmname{mMass} on Linux see the following chapter to run it from the source code.
+On Linux and Mac OS X, run \mmname{mMassX} from its source code, as described in the next section.
 
 \section{Running from Source}
 
-\mmname{mMass} belongs to the wide family of open source software so why not to modify it? All you need to do is download and unpack the \mmname{mMass’s} source ZIP archive and then do what you can. There are some additional modules and libraries needed to run \mmname{mMass}, however, all of them are available for free and easy to install.
+\mmname{mMassX} is written in Python 3. The project page lists the exact versions of the libraries the program is tested with.
 
 \subsection*{Dependencies}
 
-\textbf{Python} \mmlink{(http://www.python.org}) \mmname{“Python is a programming language that lets you work more quickly } \mmname{and integrate your systems more effectively. You can learn to use Python and see almost immediate gains } \mmname{in productivity and lower maintenance costs.”}
+\textbf{Python} (\mmlink{https://www.python.org}), \textbf{wxPython} (\mmlink{https://www.wxpython.org}) for the graphical user interface, and \textbf{NumPy} (\mmlink{https://numpy.org}) for faster computing of mathematical tasks. Optional: \textbf{pandas}, \textbf{joblib} for the ion cache (see the \mmname{Compounds Search} chapter) and, on Linux, \textbf{distro}.
 
-\textbf{wxPython} (\mmlink{http://www.wxpython.org}) \mmname{“wxPython is a GUI toolkit for the Python programming } \mmname{language. It allows Python programmers to create programs with a robust, highly functional graphical } \mmname{user interface, simply and easily. It is implemented as a Python extension module (native code) that wraps } \mmname{the popular wxWidgets cross platform GUI library, which is written in C++.”}
+The easiest way to get all of them is \mmname{conda}. Get the source code (download it from the project page, or use \mmname{git}), then create the environment from the \mmname{“environment.yml”} file in the source folder:
 
-\textbf{NumPy} (\mmlink{http://www.numpy.org}) \mmname{“NumPy is the fundamental package needed for scientific computing } \mmname{with Python. It contains among other things: a powerful N-dimensional array object, sophisticated } \mmname{(broadcasting) functions, tools for integrating C/C++ and Fortran code, useful linear algebra, Fourier } \mmname{transform, and random number capabilities.”}
-
-\begin{mmnote}Please note that current version of mMass was developed and tested using Python 2.7, wxPython 2.8.12.1 and NumPy 1.5. I cannot guarantee that mMass will work with different version of particular libraries.\end{mmnote}
+\begin{mmcodeblock}git clone https://github.com/SCIENCE-OPEN/mmassx.git\\
+cd mmassx\\
+conda env create --prefix .mmass\_env -f environment.yml\\
+conda activate .mmass\_env/\end{mmcodeblock}
 
 \subsection*{Compiling C-code}
 
-In addition to installing all of the above libraries and modules you’ll need to compile a piece of \mmname{C }code used to speed up data processing. It can be done very easily with the \mmname{“setup.py”} script located in the \mmname{“mspy”} folder.
+A piece of \mmname{mMassX} is written in C to speed up some processing functions. Compile it once, in the \mmname{“mspy”} folder:
 
-On Mac OS X go to the \mmname{“mspy”} folder and run compilation command in \mmname{Terminal}, then locate resulted \mmname{“calculations.so”} file in the build folder and move it to \mmname{“mspy”}. The compilation command should be like:
+\begin{mmcodeblock}cd mspy\\
+rm -rf build\\
+python3 setup.py build\_ext --inplace\end{mmcodeblock}
 
-\begin{mmcodeblock}python setup.py build\end{mmcodeblock}
+\begin{mmnote}On Linux, compiling the C part needs a C compiler and the “-dev” package of Python.\end{mmnote}
 
-On MS Windows go to the \mmname{“mspy”} folder and run compilation command in \mmname{Command Prompt}, then locate resulted \mmname{“calculations.pyd”} file in the build folder and move it to \mmname{“mspy”}. If you are using \mmname{MinGW} (\mmlink{http://www.mingw.org}) the compilation command should be like:
+\subsection*{Default Configuration}
 
-\begin{mmcodeblock}python setup.py build --compiler=mingw32\end{mmcodeblock}
+The libraries and settings shipped with \mmname{mMassX} are in the \mmname{“configs”} folder. On first start, \mmname{mMassX} creates your own configuration folder: \mmname{“\textasciitilde/.mmass”} on Linux, \mmname{“\textasciitilde/Library/Application Support/mMass”} on Mac OS X. Copy the shipped files into it, for example on Linux:
 
-On Linux go to the \mmname{“mspy”} folder and run compilation command in \mmname{Terminal}, then locate resulted \mmname{“calculations.so”} file in the build folder and move it to \mmname{“mspy”}. The compilation command should be like this:
+\begin{mmcodeblock}cp -r configs/* \textasciitilde/.mmass/\end{mmcodeblock}
 
-% ---- page 16 ----
-\begin{mmcodeblock}python setup.py build\end{mmcodeblock}
-
-\begin{mmnote}Please note that in order to compile the C part of mMass on Linux, you need to have the “-dev” package of Python installed.\end{mmnote}
+On MS Windows, the \mmname{“configs”} folder next to the program is used directly.
 
 \subsection*{Running Application}
 
-To start up \mmname{mMass} go to \mmname{mMass’s} main folder and simply run the following command:
+From the \mmname{mMassX} main folder, with the environment active, run:
 
-\begin{mmcodeblock}python mmass.py\end{mmcodeblock}
-
-\subsection*{Making Application Bundle}
-
-If you want to make your own application bundle for Mac OS X or MS Windows you need to have \mmname{py2app} (\mmlink{http://pypi.python.org/pypi/py2app}) or \mmname{py2exe} (\mmlink{http://pypi.python.org/pypi/py2exe}) respectively. After installing the corresponding utility you can make the bundle simply by using \mmname{“setup.py”} script located in \mmname{mMass’s} main folder. Just go to the folder and run the following command:
-
-On Mac OS X
-
-\begin{mmcodeblock}python setup.py py2app\end{mmcodeblock}
-
-On MS Windows
-
-\begin{mmcodeblock}python setup.py py2exe\end{mmcodeblock}
-
-% ---- page 17 ----
+\begin{mmcodeblock}python3 mmass.py\end{mmcodeblock}
