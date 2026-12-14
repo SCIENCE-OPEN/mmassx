@@ -62,6 +62,12 @@
 \renewcommand{\footrulewidth}{0.4pt}
 \fancypagestyle{plain}{}
 
+% Version of mMassX the guide describes; the Makefile sets these from
+% changelog.md. The defaults are for building without make.
+\providecommand{\mmguideversion}{}
+\providecommand{\mmguidereleased}{}
+\providecommand{\mmguidecommit}{}
+\newcommand{\mmguideversiontext}{mMassX\ifx\mmguideversion\empty\else\ \mmguideversion\fi}
 \newcommand{\mmguidetitle}{mMassX User's Guide}
 \newcommand{\mmguidecopyright}{}
 

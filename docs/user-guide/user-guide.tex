@@ -6,8 +6,15 @@
 \documentclass[10pt,oneside]{report}
 \usepackage{mmguide}
 
-\renewcommand{\mmguidetitle}{mMassX User’s Guide}
+\renewcommand{\mmguidetitle}{\mmguideversiontext\ User’s Guide}
 \renewcommand{\mmguidecopyright}{© 2005-2013 Martin Strohalm; © 2025-2026 Lukáš Drahník, David Sandquist and mMassX contributors}
+
+\hypersetup{
+  pdftitle={\mmguideversiontext\ User's Guide},
+  pdfauthor={Martin Strohalm, Lukáš Drahník, David Sandquist},
+  pdfsubject={User's Guide for \mmguideversiontext},
+  pdfkeywords={mMassX, mMass, mass spectrometry},
+}
 
 \begin{document}
 
@@ -20,11 +27,13 @@
   \hrule
   \vspace{4mm}
   \begin{flushright}
-    {\fontsize{28}{32}\selectfont\bfseries mMassX \textcolor{gray}{User’s Guide}}\\[6pt]
+    {\fontsize{28}{32}\selectfont\bfseries \mmguideversiontext\ \textcolor{gray}{User’s Guide}}\\[6pt]
     {\fontsize{14}{16}\selectfont\bfseries \textcolor{gray}{by} Martin Strohalm}\\[2pt]
     {\small\itshape original mMass 5.5.0 User’s Guide, © 2005-2013}\\[6pt]
     {\fontsize{12}{14}\selectfont\bfseries \textcolor{gray}{revised for mMassX by} Lukáš Drahník \textcolor{gray}{and} David Sandquist}\\[2pt]
-    {\small\itshape © 2025-2026}
+    {\small\itshape © 2025-2026}\\[14pt]
+    {\small\itshape \mmguideversiontext\ifx\mmguidereleased\empty\else\ released \mmguidereleased\fi}
+    \ifx\mmguidecommit\empty\else\\[2pt]{\scriptsize\color{gray} built from commit \mmguidecommit, \today}\fi
   \end{flushright}
   \vspace{2mm}
   \hrule

@@ -13,7 +13,8 @@ all associated documentation, is free software").
 Needs pdfLaTeX with the TeX Gyre fonts (on Debian and Ubuntu:
 `texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended tex-gyre`).
 
-    make
+    make                 # version from changelog.md
+    make VERSION=6.1.0   # or set it by hand
 
 This writes `user-guide.pdf`.
 
