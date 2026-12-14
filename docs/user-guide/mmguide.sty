@@ -40,7 +40,7 @@
 \renewcommand{\thechapter}{\arabic{chapter}.}
 \renewcommand{\thesection}{\arabic{chapter}.\arabic{section}.}
 \titleformat{\chapter}[hang]{\fontsize{24}{28}\selectfont}{\thechapter}{0.4em}{}
-\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titlespacing*{\chapter}{0pt}{-24pt}{18pt}
 \titleformat{\section}{\fontsize{14}{17}\selectfont\bfseries}{\thesection}{0.6em}{}
 \titlespacing*{\section}{0pt}{14pt}{6pt}
 \titleformat{\subsection}{\fontsize{12}{14}\selectfont\bfseries\itshape}{}{0pt}{}
@@ -71,6 +71,17 @@
 \newcommand{\mmcode}[1]{{\ttfamily\color{mmgrey}#1}}
 \newcommand{\mmlink}[1]{{\color{mmlink}#1}}
 \newcommand{\mmicon}[1]{\raisebox{-1.5pt}{\includegraphics[height=9pt]{icons/#1}}}
+
+% Version History labels
+\definecolor{mmadded}{rgb}{0.22,0.71,0.29}
+\definecolor{mmfixed}{rgb}{0.74,0.12,0.18}
+\definecolor{mmimproved}{rgb}{0.11,0.46,0.74}
+\definecolor{mmchanged}{rgb}{0.98,0.69,0.25}
+\newcommand{\mmlabel}[1]{{\setlength{\fboxsep}{0pt}\colorbox{mm#1}{\makebox[34pt][c]{\rule[-1.6pt]{0pt}{9pt}%
+  {\sffamily\bfseries\fontsize{5.8}{6}\selectfont\color{white}\MakeUppercase{#1}}}}}}
+\newenvironment{mmchanges}{\begin{itemize}[leftmargin=40pt,labelsep=4pt,itemsep=1.5pt,parsep=0pt,topsep=4pt,
+  before=\setlength{\parskip}{0pt}]}{\end{itemize}}
+\newcommand{\mmversion}[2]{\par\vspace{8pt}\noindent{\fontsize{12}{14}\selectfont\bfseries\itshape #1}\ {\small(#2)}\par\nobreak}
 
 % block conventions: icon in the left gutter, text indented
 \newlength{\mmindent}

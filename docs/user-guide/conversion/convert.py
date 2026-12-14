@@ -192,6 +192,18 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
         else:
             marks.append((r.y0, ('mark', name, r)))
 
+    # Version History labels (ADDED, FIXED, ...): vector boxes, by fill colour
+    LABELS = {(0.22, 0.71, 0.29): 'added', (0.74, 0.12, 0.18): 'fixed',
+              (0.11, 0.46, 0.74): 'improved', (0.98, 0.69, 0.25): 'changed'}
+    for dr in page.get_drawings():
+        rr = pymupdf.Rect(dr['rect'])
+        kind = LABELS.get(tuple(round(x, 2) for x in dr.get('fill') or ()))
+        if kind and 20 < rr.width < 45 and 5 < rr.height < 12:
+            for lb, sp in lines:
+                if lb.y0 - 3 <= (rr.y0 + rr.y1) / 2 <= lb.y1 + 3:
+                    sp.append(('label', kind, rr))
+                    break
+
     # group lines (and inline icons) into visual rows, left to right
     rows = []
     for lb, sp in sorted(lines, key=lambda x: x[0].y0):
@@ -205,10 +217,14 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
             rows.append({'cy': cy, 'bbox': pymupdf.Rect(lb), 'spans': list(sp)})
     for row in rows:
         row['spans'].sort(key=lambda s: s[2].x0)
-        row['kinds'] = {k for k, _, _ in row['spans'] if k not in ('icon', 'arrow')}
+        row['kinds'] = {k for k, _, _ in row['spans'] if k not in ('icon', 'arrow', 'label')}
         row['arrow'] = any(k == 'arrow' for k, _, _ in row['spans'])
         row['bullet'] = row['spans'][0][1].strip() == '\u2022'
         if row['bullet']:
+            row['spans'] = row['spans'][1:]
+        row['label'] = None
+        if row['spans'] and row['spans'][0][0] == 'label':
+            row['label'] = row['spans'][0][1]
             row['spans'] = row['spans'][1:]
         row['x'] = min((s[2].x0 for s in row['spans'] if s[0] != 'arrow'), default=row['bbox'].x0)
 
@@ -268,7 +284,7 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
         if it[0] == 'figure':
             flush()
             if in_list:
-                tex.append('\\end{itemize}'); in_list = False
+                tex.append(f'\\end{{{in_list}}}'); in_list = False
             tex.append(f'\\mmfigure{{{it[2]}}}{{figures/{it[1]}}}')
             last_y = it[3].y1
             continue
@@ -290,17 +306,19 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
         elif 'section' in k:
             heading = f'\\section{{{re.sub(r"^[0-9.]+ *", "", text)}}}'
         elif 'subsection' in k:
-            heading = f'\\subsection*{{{text}}}'
+            m = re.match(r'^(Version [0-9.]+) *\((.*)\)$', text)
+            heading = (f'\\mmversion{{{m.group(1)}}}{{{m.group(2)}}}' if m
+                       else f'\\subsection*{{{text}}}')
         if heading:
             flush()
             if in_list:
-                tex.append('\\end{itemize}'); in_list = False
+                tex.append(f'\\end{{{in_list}}}'); in_list = False
             tex.append(heading); tex.append('')
             continue
         if r['arrow'] or 'task' in k:
             flush()
             if in_list:
-                tex.append('\\end{itemize}'); in_list = False
+                tex.append(f'\\end{{{in_list}}}'); in_list = False
             tex.append(f'\\mmtask{{{text}}}')
             block = 'taskbody'
             continue
@@ -321,12 +339,15 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
                 flush(); block = 'code'
             para.append(re.sub(r'\\mmcode\{(.*)\}', r'\1', text))
             continue
-        if r['bullet']:
+        if r['bullet'] or r['label']:
             flush()
+            want = 'mmchanges' if r['label'] else 'itemize'
+            if in_list and in_list != want:
+                tex.append(f'\\end{{{in_list}}}'); in_list = False
             if not in_list:
-                tex.append('\\begin{itemize}'); in_list = True
+                tex.append(f'\\begin{{{want}}}'); in_list = want
             block = 'item'
-            para.append(text)
+            para.append(f'[\\mmlabel{{{r["label"]}}}] ' + text if r['label'] else text)
             continue
         # continuation or new paragraph
         if block == 'taskbody' and r['x'] > 95 and gap < 8:
@@ -337,12 +358,12 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
             para.append(text); continue
         flush()
         if in_list and r['x'] < 95:
-            tex.append('\\end{itemize}'); in_list = False
+            tex.append(f'\\end{{{in_list}}}'); in_list = False
         block = 'taskbody' if r['x'] > 95 and tex and tex[-1].startswith('\\mmtask') else 'p'
         para.append(text)
     flush()
     if in_list:
-        tex.append('\\end{itemize}')
+        tex.append(f'\\end{{{in_list}}}')
     open(os.path.join(OUT, 'chapters', f'p{n:03d}.tex'), 'w').write('\n'.join(tex) + '\n')
     report.write(f'page {n}: {len(lines)} lines, {len(figs)} figures, {len(icons)} icons, {len(marks)} marks\n')
 
