@@ -23,6 +23,7 @@
 \RequirePackage{caption}
 \RequirePackage[hidelinks]{hyperref}
 \RequirePackage{xurl}
+\urlstyle{same}
 
 \graphicspath{{./}}
 
@@ -82,6 +83,14 @@
 \newenvironment{mmchanges}{\begin{itemize}[leftmargin=40pt,labelsep=4pt,itemsep=1.5pt,parsep=0pt,topsep=4pt,
   before=\setlength{\parskip}{0pt}]}{\end{itemize}}
 \newcommand{\mmversion}[2]{\par\vspace{8pt}\noindent{\fontsize{12}{14}\selectfont\bfseries\itshape #1}\ {\small(#2)}\par\nobreak}
+
+% people (Preface, Authors): name right-aligned, details beside it
+\newenvironment{mmpeople}{\par\vspace{2pt}}{\par\vspace{2pt}}
+\newcommand{\mmpersonrow}[2]{\par\noindent\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{38mm}@{\hspace{10pt}}p{100mm}@{}}%
+  \textbf{\textit{#1}} & #2\end{tabular}\par}
+\newcommand{\mmperson}[2]{\mmpersonrow{#1}{#2}\vspace{4pt}}
+\newcommand{\mmpersononly}[1]{\mmpersonrow{#1}{}\vspace{-6pt}}
+\RequirePackage{array}
 
 % block conventions: icon in the left gutter, text indented
 \newlength{\mmindent}
