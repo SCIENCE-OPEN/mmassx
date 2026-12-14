@@ -130,14 +130,20 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
     drawings = [pymupdf.Rect(dr['rect']) for dr in page.get_drawings()]
     fig_items = []
     # one figure may be made of several images that touch (title bar, panel)
-    groups = []
-    for r, xref in sorted(figs, key=lambda f: f[0].y0):
-        for g in groups:
-            if g.intersects(r + (-6, -6, 6, 6)):
-                g |= r
+    groups = [pymupdf.Rect(r) for r, _ in figs]
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                if groups[i].intersects(groups[j] + (-6, -6, 6, 6)):
+                    groups[i] = groups[i] | groups[j]
+                    del groups[j]
+                    merged = True
+                    break
+            if merged:
                 break
-        else:
-            groups.append(pymupdf.Rect(r))
+    groups.sort(key=lambda g: g.y0)
     for k, r in enumerate(groups, 1):
         clip = pymupdf.Rect(r)
         grown = True
@@ -171,7 +177,7 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
         fname = f'p{n:03d}-{k}'
         out.subset_fonts()
         out.save(os.path.join(OUT, 'figures', fname + '.pdf'), garbage=4, deflate=True, clean=True)
-        width_frac = min(1.0, clip.width / 455.0)
+        width_frac = min(1.0, clip.width / 428.0)
         fig_items.append((clip.y0, ('figure', fname, round(width_frac, 2), clip)))
 
     # drop text lines that sit inside a figure crop (callout labels)
@@ -272,7 +278,7 @@ for pno in range(4, doc.page_count):      # pages 1-4: title and contents
         elif block in ('note', 'tip'):
             tex.append(f'\\begin{{mm{block}}}{text}\\end{{mm{block}}}')
         elif block == 'code':
-            tex.append('\\begin{mmcodeblock}\n' + '\n'.join(para) + '\n\\end{mmcodeblock}')
+            tex.append('\\begin{mmcodeblock}' + '\\\\\n'.join(para) + '\\end{mmcodeblock}')
         else:
             tex.append(text)
         tex.append('')

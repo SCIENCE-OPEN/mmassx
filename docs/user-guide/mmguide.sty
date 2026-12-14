@@ -91,7 +91,9 @@
 \newenvironment{mmnote}{\par\vspace{2pt}{\color{mmnote}\hrule height 0.4pt}\vspace{4pt}%
   \leftskip=\mmindent\noindent\mmgutter{note}\itshape\color{mmnote}\ignorespaces}%
   {\par\vspace{4pt}{\color{mmnote}\hrule height 0.4pt}\vspace{2pt}}
-\newenvironment{mmcodeblock}{\par\leftskip=\mmindent\noindent\mmgutter{code}\obeylines\ttfamily\small\color{mmgrey}\ignorespaces}{\par}
+\newenvironment{mmcodeblock}{\par\vspace{2pt}{\color{mmgrey!60}\hrule height 0.4pt}\vspace{4pt}%
+  \leftskip=\mmindent\noindent\mmgutter{code}\ttfamily\small\color{mmgrey}\ignorespaces}%
+  {\par\vspace{4pt}{\color{mmgrey!60}\hrule height 0.4pt}\vspace{2pt}}
 \newcommand{\mmmark}[1]{\par\noindent\includegraphics[height=10pt]{icons/#1}\par}
 
 % "To do something:" task with an arrow; its text follows, indented

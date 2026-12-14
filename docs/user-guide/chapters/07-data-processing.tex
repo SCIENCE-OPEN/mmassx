@@ -26,7 +26,7 @@
 
 Simple math operations are available to normalize, combine, subtract overlay or multiply documents. Most of the operations can be applied to spectrum points only while a peak list is removed.
 
-\mmfigure{0.51}{figures/p039-1}
+\mmfigure{0.54}{figures/p039-1}
 \mmcaption{Math Operations tool.}
 
 % ---- page 40 ----
@@ -76,7 +76,7 @@ Simple math operations are available to normalize, combine, subtract overlay or 
 
 This function simply discards all the spectrum data points, labeled peaks, annotations and sequence matches which are out of the m/z range specified by \mmname{Low mass} and \mmname{High mass} parameters.
 
-\mmfigure{0.55}{figures/p041-1}
+\mmfigure{0.58}{figures/p041-1}
 \mmcaption{Crop tool.}
 
 \begin{itemize}
@@ -97,7 +97,7 @@ This function simply discards all the spectrum data points, labeled peaks, annot
 
 Especially for MALDI-TOF mass spectra of proteins a strong baseline distortion is common problem which needs to be corrected quite often. Using \mmname{Baseline Correction} tool, this processing step can be done very easily. Baseline is calculated from the spectrum noise as a median of all data points. Using \mmname{Precision} slider, baseline can be set to trace a spectrum shape precisely. In addition, you can specify \mmname{Relative offset} to move calculated baseline down a bit. You can see calculated baseline while changing the parameters and when ready a preview can be generated. Specified baseline settings is also used for automatic \mmname{Peak } \mmname{Picking} tool to calculate baseline for each labeled peak.
 
-\mmfigure{0.55}{figures/p041-2}
+\mmfigure{0.58}{figures/p041-2}
 \mmcaption{Baseline Correction tool.}
 
 \begin{itemize}
@@ -124,7 +124,7 @@ Especially for MALDI-TOF mass spectra of proteins a strong baseline distortion i
 
 You can use this function to smooth the noise which distorts peak shape. There are three different smoothing \mmname{Methods} available - \mmname{Moving Average}, \mmname{Gaussian} and \mmname{Savitzky-Golay}. In general, \mmname{Moving } \mmname{Average} and \mmname{Gaussian} are much faster but causes significant intensity loss for sharp peaks. These methods should be preferentially used to smooth high-mass spectra where peaks are broader. On the other hand, \mmname{Savitzky-Golay} filter is very slow but intensity loss is much lower. This method should be preferentially used to smooth low-mass spectra where peaks are sharp. After setting all the parameters you can see a preview before processing your data.
 
-\mmfigure{0.55}{figures/p042-1}
+\mmfigure{0.58}{figures/p042-1}
 \mmcaption{Smoothing tool.}
 
 \begin{itemize}
@@ -173,7 +173,7 @@ As mentioned earlier in \mmname{Spectrum Viewer} chapter, there are specific too
 \item \mmname{Deisotoping} - if enabled, deisotoping is applied to remove isotopes and calculate peak charges.
 
 \end{itemize}
-\mmfigure{0.55}{figures/p043-1}
+\mmfigure{0.58}{figures/p043-1}
 \mmcaption{Peak Picking tool.}
 
 \begin{itemize}
@@ -224,7 +224,7 @@ The main purpose of this tool is to remove unwanted peak isotopes after peak pic
 Starting from specified \mmname{Maximum charge}, for every peak its isotopes are searched using corresponding isotopic mass difference \mmname{(1.00287/abs(z)) \textpm{} Isotope mass tolerance}. If at least one isotope is found, parent peak is set as the monoisotopic with current charge state. If no isotope is found, current charge state is decreased \mmname{(abs(z) - 1)} and search cycle starts again for the same peak. Because of possible peak overlaps, theoretical isotopic pattern needs to be taken into account. Intensity of every isotope is compared with its theoretical value. If the intensity is matching theoretical value \mmname{\textpm{} Isotope intensity tolerance}, corresponding isotope is discarded from any subsequent search cycle. If the difference is over tolerance, corresponding isotope will be used as possible parent (monoisotopic) peak in subsequent search cycle. Since \mmname{mMass} is mostly used for proteomic data interpretation, \mmname{the averagine (C4.9384 N1.3577 O1.4773 } \mmname{S0.0417 H7.7583)} is used to approximate theoretical isotopic patterns (Senko \mmname{et al.} 1995 AJMS).
 
 % ---- page 45 ----
-\mmfigure{0.55}{figures/p045-1}
+\mmfigure{0.58}{figures/p045-1}
 \mmcaption{Deisotoping tool.}
 
 \begin{itemize}
@@ -275,7 +275,7 @@ Starting from specified \mmname{Maximum charge}, for every peak its isotopes are
 
 ESI mass spectra typically contain same species in the form of different charge states, which can complicate data interpretation. Therefore a simple process called \mmname{deconvolution} is often used to recalculate all the multiply-charged species into singly-charged form. In addition, related peaks, originated from the same species but with different charge state, can be grouped together using either known peak’s FWHM value or default m/z window. By applying \mmname{Deconvolution}, copy of current document is made with deconvoluted peak list.
 
-\mmfigure{0.55}{figures/p046-1}
+\mmfigure{0.58}{figures/p046-1}
 \mmcaption{Deconvolution tool.}
 
 \begin{itemize}
@@ -305,7 +305,7 @@ ESI mass spectra typically contain same species in the form of different charge 
 In order to save time, you can apply same processing steps to multiple documents at once using \mmname{Batch } \mmname{Processing} tool.
 
 % ---- page 47 ----
-\mmfigure{0.55}{figures/p047-1}
+\mmfigure{0.58}{figures/p047-1}
 \mmcaption{Batch Processing tool.}
 
 \mmtask{To open batch processing tool:}

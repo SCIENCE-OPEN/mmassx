@@ -4,7 +4,7 @@
 
 As usually, there is no special installation procedure for Mac OS X. \mmname{mMass} is available as a regular disk image containing the \mmname{“mMass.app”} application. This is a standalone package containing all the necessary modules and libraries. To install \mmname{mMass} just open the disk image and drag the \mmname{mMass.app} to your application folder. After first run \mmname{mMass} creates the specific folder \mmname{“\textasciitilde{}/Library/Application Support/} \mmname{mMass/”} to store all your presets and objects libraries. Current version of \mmname{mMass} was successfully tested on the Intel based computers with Mac OS X 10.5 and 10.6.
 
-\mmfigure{0.45}{figures/p014-1}
+\mmfigure{0.48}{figures/p014-1}
 \mmcaption{mMass’s installation disk image for Mac OS X.}
 
 \section{MS Windows}
@@ -42,22 +42,16 @@ In addition to installing all of the above libraries and modules you’ll need t
 
 On Mac OS X go to the \mmname{“mspy”} folder and run compilation command in \mmname{Terminal}, then locate resulted \mmname{“calculations.so”} file in the build folder and move it to \mmname{“mspy”}. The compilation command should be like:
 
-\begin{mmcodeblock}
-python setup.py build
-\end{mmcodeblock}
+\begin{mmcodeblock}python setup.py build\end{mmcodeblock}
 
 On MS Windows go to the \mmname{“mspy”} folder and run compilation command in \mmname{Command Prompt}, then locate resulted \mmname{“calculations.pyd”} file in the build folder and move it to \mmname{“mspy”}. If you are using \mmname{MinGW} (\mmlink{http://www.mingw.org}) the compilation command should be like:
 
-\begin{mmcodeblock}
-python setup.py build --compiler=mingw32
-\end{mmcodeblock}
+\begin{mmcodeblock}python setup.py build --compiler=mingw32\end{mmcodeblock}
 
 On Linux go to the \mmname{“mspy”} folder and run compilation command in \mmname{Terminal}, then locate resulted \mmname{“calculations.so”} file in the build folder and move it to \mmname{“mspy”}. The compilation command should be like this:
 
 % ---- page 16 ----
-\begin{mmcodeblock}
-python setup.py build
-\end{mmcodeblock}
+\begin{mmcodeblock}python setup.py build\end{mmcodeblock}
 
 \begin{mmnote}Please note that in order to compile the C part of mMass on Linux, you need to have the “-dev” package of Python installed.\end{mmnote}
 
@@ -65,9 +59,7 @@ python setup.py build
 
 To start up \mmname{mMass} go to \mmname{mMass’s} main folder and simply run the following command:
 
-\begin{mmcodeblock}
-python mmass.py
-\end{mmcodeblock}
+\begin{mmcodeblock}python mmass.py\end{mmcodeblock}
 
 \subsection*{Making Application Bundle}
 
@@ -75,14 +67,10 @@ If you want to make your own application bundle for Mac OS X or MS Windows you n
 
 On Mac OS X
 
-\begin{mmcodeblock}
-python setup.py py2app
-\end{mmcodeblock}
+\begin{mmcodeblock}python setup.py py2app\end{mmcodeblock}
 
 On MS Windows
 
-\begin{mmcodeblock}
-python setup.py py2exe
-\end{mmcodeblock}
+\begin{mmcodeblock}python setup.py py2exe\end{mmcodeblock}
 
 % ---- page 17 ----
