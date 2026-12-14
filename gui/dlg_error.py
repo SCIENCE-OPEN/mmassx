@@ -53,11 +53,15 @@ class dlgError(wx.Dialog):
         self.exception += '\nMac: %s' % str(platform.mac_ver())
         self.exception += '\nMSW: %s' % str(platform.win32_ver())
         if platform.system() == "Linux":
+            # never let collecting this break the error report itself
+            # (in the AppImage, distro's call to the host's uname failed)
             try:
                 import distro
-                linux_info = '\nLinux: %s' % str(distro.linux_distribution())
+                linux_info = '\nLinux: %s' % distro.name(pretty=True)
             except ImportError:
                 linux_info = '\nLinux: (distro package not installed)'
+            except Exception as e:
+                linux_info = '\nLinux: (unknown: %s)' % e
             self.exception += linux_info
         self.exception += '\n-------------------------\n'
         self.exception += 'Add your comments:\n'
