@@ -589,7 +589,7 @@ def saveMonomers(path=os.path.join(blocksdir, 'monomers.xml')):
     abbrs = sorted(monomers.keys())
     for abbr in abbrs:
         if monomers[abbr].category != '_InternalAA':
-            buff += '  <monomer abbr="%s" name="%s" formula="%s" category="%s" losses="%s" />\n' % (monomers[abbr].abbr, monomers[abbr].name, monomers[abbr].formula, monomers[abbr].category, ';'.join(monomers[abbr].losses))
+            buff += '  <monomer abbr="%s" name="%s" formula="%s" category="%s" losses="%s" />\n' % (monomers[abbr].abbr, _escape(monomers[abbr].name), monomers[abbr].formula, _escape(monomers[abbr].category), ';'.join(monomers[abbr].losses))
         
     buff += '</mspyMonomers>'
     
