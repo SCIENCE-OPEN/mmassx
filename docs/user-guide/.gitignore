@@ -1,0 +1,5 @@
+user-guide.pdf
+*.aux
+*.log
+*.out
+*.toc

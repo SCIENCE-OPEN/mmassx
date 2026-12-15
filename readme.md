@@ -14,7 +14,7 @@ This work continues [gyellen fork](https://github.com/gyellen/mMass), which is b
 
 - if you use mMassX in your research, please cite:
 
-> Drahník, L. & mMassX contributors. mMassX: A continuation of the
+> Drahník, L., Sandquist, D., & mMassX contributors. mMassX: A continuation of the
 > mMass project for mass spectrometric data analysis. URL
 > https://github.com/SCIENCE-OPEN/mmassx.
 

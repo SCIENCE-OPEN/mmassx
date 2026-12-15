@@ -1,0 +1,290 @@
+\chapter{Libraries}
+
+All \mmname{mMass’s} libraries and configuration files are located within a single configuration folder having different locations, depending on your platform. On Mac OS X, all configuration files can be found under \mmname{“\textasciitilde{}/Library/Application Support/mMass/”}. On MS Windows and Linux systems, all configuration files can be found under \mmname{“configs”} folder, located directly under the \mmname{mMass’s} main folder. All files are in XML-based formats and can be easily edited manually, however, it is strongly recommended to use dedicated \mmname{mMass’s} tools.
+
+\section{Compounds}
+
+\mmfigure{0.94}{figures/p079-1}
+\mmcaption{Compounds Library editor.}
+
+\begin{itemize}
+\item \mmname{Name} - unique compound name.
+
+\item \mmname{Description} - brief description.
+
+\item \mmname{Formula} - compound formula
+
+\item \mmname{Mo. mass} - resulting monoisotopic mass.
+
+\item \mmname{Av. mass} - resulting average mass.
+
+\end{itemize}
+\mmtask{To show compounds library editor:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Compounds} from the main menu.\end{mmtaskbody}
+
+\mmtask{To import compounds lists:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor and press \mmmenu{Import} button on top of the panel. Select your compounds library and press \mmmenu{Open} button. Select compounds lists you’d like to import and press \mmmenu{Import} button. See above for location of all the libraries on your system.\end{mmtaskbody}
+
+\mmtask{To add new compounds list:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor and press \mmmenu{New} button on top of the panel. Type the name and press \mmmenu{OK} button.\end{mmtaskbody}
+
+\mmtask{To rename compounds list:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor, select the list you’d like to rename and press \mmmenu{Rename} button on top of the panel. Type the name and press \mmmenu{OK} button.\end{mmtaskbody}
+
+% ---- page 80 ----
+\mmtask{To delete compounds list:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor, select the list you’d like to delete and press \mmmenu{Delete} button on top of the panel.\end{mmtaskbody}
+
+\mmtask{To add compound:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor and select the list for the compound. Specify all the compound parameters and press \mmmenu{Add} button down on the panel.\end{mmtaskbody}
+
+\mmtask{To edit compound:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor and select the list containing the compound you’d like to edit. Change the compound parameters and press \mmmenu{Add} button down on the panel.\end{mmtaskbody}
+
+\mmtask{To rename compounds:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor and select the list containing the compound you’d like to rename. Change the \mmname{Name} and press \mmmenu{Add} button. New compound will be added and the old one can be deleted.\end{mmtaskbody}
+
+\mmtask{To delete compound:}
+\begin{mmtaskbody}Open \mmname{Compounds Library} editor, select the list containing the compound you’d like to delete and press \mmmenu{Delete} button down on the panel.\end{mmtaskbody}
+
+\begin{mmtip}See \mmname{Mass Calculator} chapter for more information about formula syntax.\end{mmtip}
+
+\begin{mmtip}Monoisotopic and average masses are calculated automatically as you type the formula.\end{mmtip}
+
+\begin{mmnote}Please note that the group name must be unique for each group.\end{mmnote}
+
+\begin{mmnote}Please note that the compound name must be unique for each compound.\end{mmnote}
+
+\section{Modifications}
+
+\mmfigure{0.94}{figures/p080-1}
+\mmcaption{Modifications Library editor.}
+
+% ---- page 81 ----
+\begin{itemize}
+\item \mmname{Name} - unique modification name.
+
+\item \mmname{Description} - brief description.
+
+\item \mmname{Amino specifity} - amino acids which can be modified.
+
+\item \mmname{Term specifity} - sequence terminus which can be modified.
+
+\item \mmname{Gain formula} - formula to be added to a sequence.
+
+\item \mmname{Loss formula} - formula to be removed from a sequence.
+
+\item \mmname{Mo. mass} - resulting monoisotopic mass.
+
+\item \mmname{Av. mass} - resulting average mass.
+
+\end{itemize}
+\mmtask{To show modification library editor:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Modifications} from the main menu.\end{mmtaskbody}
+
+\mmtask{To add modification:}
+\begin{mmtaskbody}Open \mmname{Modifications Library} editor, specify all the modification parameters and press \mmmenu{Add} button.\end{mmtaskbody}
+
+\mmtask{To edit modification:}
+\begin{mmtaskbody}Open \mmname{Modifications Library} editor, select the modification you’d like to edit, change the parameters and press \mmmenu{Add} button. If the \mmname{Name} remains the same you will be asked to \mmmenu{Replace} modification definition.\end{mmtaskbody}
+
+\mmtask{To rename modification:}
+\begin{mmtaskbody}Open \mmname{Modifications Library} editor, select the modification you’d like to rename, change the \mmname{Name} and press \mmmenu{Add} button. New modification will be added and the old one can be deleted.\end{mmtaskbody}
+
+\mmtask{To delete modification:}
+\begin{mmtaskbody}Open \mmname{Modifications Library} editor, select the modification you’d like to delete and press \mmmenu{Delete} button. It is not possible to delete modification which is used in one of the opened documents.\end{mmtaskbody}
+
+\begin{mmtip}See \mmname{Mass Calculator} chapter for more information about formula syntax.\end{mmtip}
+
+\begin{mmtip}Monoisotopic and average masses are calculated automatically as you type the formula.\end{mmtip}
+
+\begin{mmtip}If you open a document with undefined modification this modification is added into your library automatically, however, the \mmname{Amino specifity} is set to ACDEFGHIKLMNPQRSTVWY.\end{mmtip}
+
+\begin{mmnote}Please note that the modification name must be unique for each modification.\end{mmnote}
+
+% ---- page 82 ----
+\section{Monomers}
+
+\mmfigure{1.0}{figures/p082-1}
+\mmcaption{Monomers Library editor.}
+
+\begin{itemize}
+\item \mmname{Search} - search tool.
+
+\item \mmname{Abbr.} - monomer unique abbreviation.
+
+\item \mmname{Name} - monomer name.
+
+\item \mmname{Category} - monomer category.
+
+\item \mmname{Formula} - monomer residual molecular formula (without water).
+
+\item \mmname{Mo. mass} - calculated monoisotopic mass.
+
+\item \mmname{Av. mass} - calculated average mass.
+
+\item \mmname{Mo. loss mass} - calculated monoisotopic mass of selected neutral loss.
+
+\item \mmname{Loss} - molecular formula of possible neutral loss.
+
+\end{itemize}
+\mmtask{To show monomer library editor:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Monomers} from the main menu.\end{mmtaskbody}
+
+\mmtask{To add monomer:}
+\begin{mmtaskbody}Open \mmname{Monomers Library} editor, specify all the monomer parameters and press \mmmenu{Add} button.\end{mmtaskbody}
+
+\mmtask{To edit monomer:}
+\begin{mmtaskbody}Open \mmname{Monomers Library} editor, select the monomer you’d like to edit, change the parameters and press \mmmenu{Add} button. If the \mmname{Abbr.} remains the same you will be asked to \mmmenu{Replace} monomer definition.\end{mmtaskbody}
+
+\mmtask{To delete monomer:}
+\begin{mmtaskbody}Open \mmname{Monomers Library} editor, select the monomer you’d like to delete and press \mmmenu{Delete} button. It is not possible to delete monomer which is currently used in one of the opened documents.\end{mmtaskbody}
+
+\begin{mmtip}See \mmname{Mass Calculator} chapter for more information about formula syntax.\end{mmtip}
+
+\begin{mmtip}Monoisotopic and average masses are calculated automatically as you type the formula.\end{mmtip}
+
+% ---- page 83 ----
+\begin{mmtip}If you open a document with undefined monomer this monomer is added into your library automatically, however, only the \mmname{Abbr} and \mmname{Formula} parameters are set.\end{mmtip}
+
+\begin{mmtip}Use the \mmname{Search} field to quickly find a monomer you are looking for.\end{mmtip}
+
+\begin{mmnote}Please note that the monomer abbreviation must be unique for each monomer.\end{mmnote}
+
+\section{Enzymes}
+
+\mmfigure{0.91}{figures/p083-1}
+\mmcaption{Enzymes Library editor}
+
+\begin{itemize}
+\item \mmname{Name} - unique enzyme name.
+
+\item \mmname{Expression} - enzyme regular expression.
+
+\item \mmname{C-term formula} - formula to be added at new C-terminus.
+
+\item \mmname{N-term formula} - formula to be added at new N-terminus.
+
+\item \mmname{Allow modification before cut} - allow modifications before cleavage site.
+
+\item \mmname{Allow modification after cut} - allow modifications after cleavage site.
+
+\end{itemize}
+\mmtask{To show enzymes library editor:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Enzymes} from the main menu.\end{mmtaskbody}
+
+\mmtask{To add enzyme:}
+\begin{mmtaskbody}Open \mmname{Enzymes Library} editor, specify all the enzyme parameters and press \mmmenu{Add} button.\end{mmtaskbody}
+
+\mmtask{To edit enzyme:}
+\begin{mmtaskbody}Open \mmname{Enzymes Library} editor, select the enzyme you’d like to edit, change the parameters and press \mmmenu{Add} button. If the \mmname{Name} remains the same you will be asked to \mmmenu{Replace} enzyme definition.\end{mmtaskbody}
+
+\mmtask{To rename enzyme:}
+\begin{mmtaskbody}Open \mmname{Enzymes Library} editor, select the enzyme you’d like to rename, change the \mmname{Name} and press \mmmenu{Add} button. New enzyme will be added and the old one can be deleted.\end{mmtaskbody}
+
+\mmtask{To delete enzyme:}
+\begin{mmtaskbody}Open \mmname{Enzymes Library} editor, select the enzyme you’d like to delete and press \mmmenu{Delete} button.\end{mmtaskbody}
+
+% ---- page 84 ----
+\begin{mmtip}The enzyme expression uses regular expression syntax where both, amino acids before and after cleavage must be defined. For example \mmname{[KR][A-Z]} for the Trypsin/P, where \mmname{[KR]} means that lysine or arginine must be before cleavage and \mmname{[A-Z]} means that any amino acid (i.e. character in the sequence) is allowed after cleavage. To block any amino acid use “\textasciicircum{}” like in the regular Trypsin \mmname{[KR][\textasciicircum{}P].} See the \mmlink{http://docs.python.org/howto/regex.html\#regex-howto} for more information about regular expression syntax.\end{mmtip}
+
+\begin{mmtip}See \mmname{Mass calculator} chapter for more information about formula syntax.\end{mmtip}
+
+\begin{mmnote}Please note that the enzyme name must be unique for each enzyme.\end{mmnote}
+
+\section{Reference Masses}
+
+\mmfigure{0.75}{figures/p084-1}
+\mmcaption{Reference Masses Library editor.}
+
+\begin{itemize}
+\item \mmname{Description} - reference name.
+
+\item \mmname{m/z} - reference m/z value.
+
+\end{itemize}
+\mmtask{To show reference masses library editor:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Reference Masses} from the main menu.\end{mmtaskbody}
+
+\mmtask{To import reference lists:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor and press \mmmenu{Import} button on top of the panel. Select your references library and press \mmmenu{Open} button. Select references lists you’d like to import and press \mmmenu{Import} button. See above for location of all the libraries on your system.\end{mmtaskbody}
+
+\mmtask{To add new reference list:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor and press \mmmenu{New} button on top of the panel. Type the name and press \mmmenu{OK} button.\end{mmtaskbody}
+
+\mmtask{To rename reference list:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor, select the list you’d like to rename and press \mmmenu{Rename} button on top of the panel. Type the name and press \mmmenu{OK} button.\end{mmtaskbody}
+
+\mmtask{To delete reference list:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor, select the list you’d like to delete and press \mmmenu{Delete} button on top of the panel. Type the name and press \mmmenu{OK} button.\end{mmtaskbody}
+
+% ---- page 85 ----
+\mmtask{To add reference mass:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor and select appropriate reference list. Specify all the parameters and press \mmmenu{Add} button down on the panel.\end{mmtaskbody}
+
+\mmtask{To edit reference mass:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor and select the list containing the mass you’d like to edit. Change the parameters and press \mmmenu{Add} button down on the panel.\end{mmtaskbody}
+
+\mmtask{To rename reference mass:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor and select the list containing the mass you’d like to rename. Change the \mmname{Description} and press \mmmenu{Add} button. New reference mass will be added and the old one can be deleted.\end{mmtaskbody}
+
+\mmtask{To delete reference mass:}
+\begin{mmtaskbody}Open \mmname{Reference Masses Library} editor, select the list containing the mass you’d like to delete and press \mmmenu{Delete} button down on the panel.\end{mmtaskbody}
+
+\section{Mascot Servers}
+
+\mmfigure{0.87}{figures/p085-1}
+\mmcaption{Mascot Servers Library editor.}
+
+\begin{itemize}
+\item \mmname{Title} - server title.
+
+\item \mmname{Host name} - IP address or domain.
+
+\item \mmname{Mascot path} - path to the Mascot’s main folder (“/” or “/mascot/” etc.).
+
+\item \mmname{Search} - path to the main search script (relative to the Mascot’s main folder).
+
+\item \mmname{Results} - path to the results viewer script (relative to he Mascot’s main folder).
+
+\item \mmname{Export} - path to the results export script (relative to he Mascot’s main folder).
+
+\item \mmname{Params} - path to the form parameters values (relative to he Mascot’s main folder).
+
+\end{itemize}
+\mmtask{To show mascot servers library editor:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Mascot Servers} from the main menu.\end{mmtaskbody}
+
+\mmtask{To add server:}
+\begin{mmtaskbody}Open \mmname{Mascot Servers Library} editor, specify all the server parameters and press \mmmenu{Add} button.\end{mmtaskbody}
+
+% ---- page 86 ----
+\mmtask{To edit server:}
+\begin{mmtaskbody}Open \mmname{Mascot Servers Library} editor, select the server you’d like to edit, change the parameters and press \mmmenu{Add} button. If the \mmname{Title} remains the same you will be asked to \mmmenu{Replace} server definition.\end{mmtaskbody}
+
+\mmtask{To rename server:}
+\begin{mmtaskbody}Open \mmname{Mascot Servers Library} editor, select the server you’d like to rename, change the \mmname{Title} and press \mmmenu{Add} button. New server will be added and the old one can be deleted.\end{mmtaskbody}
+
+\mmtask{To delete server:}
+\begin{mmtaskbody}Open \mmname{Mascot Servers Library} editor, select the server you’d like to delete and press \mmmenu{Delete} button.\end{mmtaskbody}
+
+\section{Presets}
+
+\mmfigure{0.64}{figures/p086-1}
+\mmcaption{Presets Library editor.}
+
+\begin{itemize}
+\item \mmname{Name} - presets name.
+
+\item \mmname{Category} - presets category.
+
+\end{itemize}
+\mmtask{To show presets library editor:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu.\end{mmtaskbody}
+
+\mmtask{To rename presets:}
+\begin{mmtaskbody}Open \mmname{Presets Library} editor, select the presets you’d like to rename, change the \mmname{Name} and press \mmmenu{Rename} button.\end{mmtaskbody}
+
+\mmtask{To delete presets:}
+\begin{mmtaskbody}Open \mmname{Presets Library} editor, select the presets you’d like to delete and press \mmmenu{Delete} button.\end{mmtaskbody}
+

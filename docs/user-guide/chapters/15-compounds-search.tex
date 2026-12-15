@@ -1,0 +1,108 @@
+\chapter{Compounds Search}
+
+Using \mmname{Compounds Search} tool you can search for any user-specified compound or even a list of compounds in a peak list. Every compound is specified in \mmname{mMass’s} library as molecular formula, title and description, therefore both monoisotopic or average masses can be search with any charge. In addition common adducts can be searched automatically as well. All the matched peaks can be annotated and then shown or printed within analysis report.
+
+\mmfigure{0.83}{figures/p067-1}
+\mmcaption{Compounds Search tool.}
+
+\begin{itemize}
+\item \mmname{Compounds} - compounds list to be searched.
+
+\item \mmname{Formula} - compound formula to be searched.
+
+\item \mmname{Mass} - mass type to be searched.
+
+\item \mmname{Max charge} - maximum charge to be calculated.
+
+\item \mmname{M*} - calculate radical ions.
+
+\item \mmname{Adducts} - type of adduct to be searched.
+
+\end{itemize}
+\mmtask{To search for list of compounds:}
+\begin{mmtaskbody}Press \mmicon{i0e5cfe8e5b} button from the main toolbar or choose \mmmenu{Tools \mmto Compounds Search} from the main menu and select \mmicon{i5b1c4b2573} tool in the panel toolbar. Select \mmname{Compounds} list name, set the parameters and press \mmmenu{Generate} button. Then press \mmmenu{Match} button to show up \mmname{Match Compounds} tool.\end{mmtaskbody}
+
+\mmtask{To search for specified formula:}
+\begin{mmtaskbody}Press \mmicon{i0e5cfe8e5b} button from the main toolbar or choose \mmmenu{Tools \mmto Compounds Search} from the main menu and select \mmicon{i20d12d9fe5} tool in the panel toolbar. Type compound \mmname{Formula}, set the parameters and press \mmmenu{Generate} button. Then press \mmmenu{Match} button to show up \mmname{Match Compounds} tool. See \mmname{Mass Calculator} chapter for more information about formula syntax.\end{mmtaskbody}
+
+\mmtask{To highlight compound mass in spectrum viewer:}
+\begin{mmtaskbody}Click on the compound and spectrum moves to theoretical m/z value. Small red arrow shows up on m/z axis of the spectrum. Current zoom range remains the same.\end{mmtaskbody}
+
+\mmtask{To show isotopic pattern of compound:}
+\begin{mmtaskbody}Double-click on the compound to show up \mmname{Mass Calculator} panel. Compound formula appears in \mmname{Formula} field and corresponding ion type is selected automatically. See \mmname{Mass Calculator} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To copy compounds into clipboard:}
+\begin{mmtaskbody}Click into the list and press \mmmenu{Command+C} (\mmmenu{Ctrl+C} on MS Windows and Linux) or use pop-up menu.\end{mmtaskbody}
+
+% ---- page 68 ----
+\mmtask{To see matched/unmatched compounds only:}
+\begin{mmtaskbody}Right-click into the list and select view option from pop-up menu.\end{mmtaskbody}
+
+\mmtask{To define a new list of compounds:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Compounds} from the main menu to show up \mmname{Compounds Library }editor. See \mmname{Libraries} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To match compounds to peak list:}
+\begin{mmtaskbody}Generate theoretical compounds and press \mmmenu{Match} button in the panel toolbar to show up \mmname{Match } \mmname{Compounds} panel.\end{mmtaskbody}
+
+\mmfigure{0.73}{figures/p068-1}
+\mmcaption{Match Compounds tool.}
+
+\mmfigure{0.73}{figures/p068-2}
+\mmcaption{Match Compounds summary.}
+
+\begin{itemize}
+\item \mmname{Tolerance} - mass tolerance for data matching.
+
+\item \mmname{Da, ppm} - units for tolerance value.
+
+\item \mmname{Ignore charge} - ignore peak charge while data matching.
+
+\item \mmname{Annotated} - don’t use peaks with user’s annotation.
+
+\item \mmname{Matched} - don’t use peaks matched to sequence peptide or fragment.
+
+\item \mmname{Unselected} - use only peaks selected in the \mmname{Peaklist Panel}.
+
+\item \mmname{Isotopes} - don’t use isotopes.
+
+\item \mmname{Unknown} - don’t use peaks with no isotope number or charge assigned.
+
+\end{itemize}
+\mmtask{To annotate peaks by matched compounds:}
+\begin{mmtaskbody}Press \mmmenu{Annotate} button in panel toolbar. All the matched items show up in \mmname{Documents Panel} under \mmname{Annotations}.\end{mmtaskbody}
+
+\mmtask{To ignore peak charge while data matching:}
+\begin{mmtaskbody}Check \mmname{Ignore charge} checkbox.\end{mmtaskbody}
+
+% ---- page 69 ----
+\mmtask{To re-calibrate data using matches:}
+\begin{mmtaskbody}Press \mmmenu{Calibrate} button in the panel toolbar to send matched items into \mmname{Calibration} tool. See \mmname{Calibration} chapter for more information.\end{mmtaskbody}
+
+\begin{mmtip}Use the same spectrum manipulation conventions in the error plot as in the main \mmname{Spectrum Viewer}.\end{mmtip}
+
+\begin{mmtip}See match summary panel for more information about current match.\end{mmtip}
+
+% ---- page 70 ----
+
+\section{Additions in mMassX}
+
+\mmname{mMassX} 6.0 extends \mmname{Compounds Search} (see also \mmname{Version History}):
+
+\begin{itemize}
+\item \mmname{Adduct} shows the ion, for example [M+H]+ or [M+Na]+.
+\item \mmname{m/z database} is the theoretical value computed from the formula in the library, and \mmname{m/z measured} is the matched peak, with the mass error in ppm.
+\item Buttons in the panel annotate 13C and 15N isotope variants, or both; the \mmname{Isotope} column shows the variant.
+\item More ions: [M-CH3]-, [M-C3H10N]- and [M-C5H12N]- in negative mode, 2M ions in both modes, and the main ions after FMP-10 and AMPP derivatization.
+\item Results can be sorted by m/z (ascending or descending) and by name.
+\end{itemize}
+
+\subsection*{Ion Cache}
+
+Generating the ions of a large compound list with many adducts takes time. \mmname{mMassX} therefore stores generated ions in a cache, in the \mmname{“.mmass/cache/ions”} folder of your home folder, and reuses them the next time the same combination is used. The cache can be switched off by setting \mmcode{saveCache} to 0 in the \mmcode{compoundsSearch} section of \mmname{“config.xml”}.
+
+The ions of all combinations can also be computed in advance, from the \mmname{mMassX} main folder:
+
+\begin{mmcodeblock}python3 precompute\_ions\_cache.py --home\end{mmcodeblock}
+
+\mmcode{--home} writes the cache where \mmname{mMassX} looks for it; without it, the cache is written to \mmname{“cache/ions”} in the current folder. \mmcode{--group-name} limits the computation to one group of the compound library, for example \mmcode{--group-name "HMDB v5\_Detected\_Test"}. The script needs the \mmname{joblib} library.
+

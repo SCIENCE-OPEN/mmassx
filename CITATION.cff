@@ -8,6 +8,8 @@ authors:
   - given-names: "Lukáš"
     family-names: "Drahník"
     orcid: "https://orcid.org/0009-0006-6482-1811"
+  - given-names: "David"
+    family-names: "Sandquist"
   - name: "mMassX contributors"
 
 abstract: "mMassX is a continuation of the mMass project, extending the original software for mass spectrometric data analysis."

@@ -1,0 +1,52 @@
+\chapter{Installation}
+
+\mmname{mMassX} is distributed from its project page, \mmlink{https://github.com/SCIENCE-OPEN/mmassx}. There you will find the releases, the source code and the issue tracker.
+
+\section{MS Windows}
+
+Download the \mmname{“mmassx-<version>.exe”} file of the latest release from the releases page, \mmlink{https://github.com/SCIENCE-OPEN/mmassx/releases}, and run it. No installation is needed.
+
+\begin{mmtip}Every change to the program also builds a test executable. It can be downloaded from the \mmname{Build Windows executable} workflow in the \mmname{Actions} tab of the project page. Such builds may be unstable.\end{mmtip}
+
+\section{Linux and Mac OS X}
+
+On Linux and Mac OS X, run \mmname{mMassX} from its source code, as described in the next section.
+
+\section{Running from Source}
+
+\mmname{mMassX} is written in Python 3. The project page lists the exact versions of the libraries the program is tested with.
+
+\subsection*{Dependencies}
+
+\textbf{Python} (\mmlink{https://www.python.org}), \textbf{wxPython} (\mmlink{https://www.wxpython.org}) for the graphical user interface, and \textbf{NumPy} (\mmlink{https://numpy.org}) for faster computing of mathematical tasks. Optional: \textbf{pandas}, \textbf{joblib} for the ion cache (see the \mmname{Compounds Search} chapter) and, on Linux, \textbf{distro}.
+
+The easiest way to get all of them is \mmname{conda}. Get the source code (download it from the project page, or use \mmname{git}), then create the environment from the \mmname{“environment.yml”} file in the source folder:
+
+\begin{mmcodeblock}git clone https://github.com/SCIENCE-OPEN/mmassx.git\\
+cd mmassx\\
+conda env create --prefix .mmass\_env -f environment.yml\\
+conda activate .mmass\_env/\end{mmcodeblock}
+
+\subsection*{Compiling C-code}
+
+A piece of \mmname{mMassX} is written in C to speed up some processing functions. Compile it once, in the \mmname{“mspy”} folder:
+
+\begin{mmcodeblock}cd mspy\\
+rm -rf build\\
+python3 setup.py build\_ext --inplace\end{mmcodeblock}
+
+\begin{mmnote}On Linux, compiling the C part needs a C compiler and the “-dev” package of Python.\end{mmnote}
+
+\subsection*{Default Configuration}
+
+The libraries and settings shipped with \mmname{mMassX} are in the \mmname{“configs”} folder. On first start, \mmname{mMassX} creates your own configuration folder: \mmname{“\textasciitilde/.mmass”} on Linux, \mmname{“\textasciitilde/Library/Application Support/mMass”} on Mac OS X. Copy the shipped files into it, for example on Linux:
+
+\begin{mmcodeblock}cp -r configs/* \textasciitilde/.mmass/\end{mmcodeblock}
+
+On MS Windows, the \mmname{“configs”} folder next to the program is used directly.
+
+\subsection*{Running Application}
+
+From the \mmname{mMassX} main folder, with the environment active, run:
+
+\begin{mmcodeblock}python3 mmass.py\end{mmcodeblock}

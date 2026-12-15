@@ -1,0 +1,74 @@
+\chapter{Mass to Formula}
+
+Modern high-accuracy instruments allows for calculation of molecular formulae from a single measured mass. \mmname{Mass To Formula} tool generates all possible molecular formulae corresponding to given mass, tolerance and composition limits. To eliminate nonsense formulae, several composition rules can be applied and theoretical isotopic pattern can be automatically compared with measured profile. In addition, result can be directly searched within several public databases such as \mmlink{PubChem}, \mmlink{METLIN}, \mmlink{ChemSpider}, \mmlink{HMDB} or \mmlink{Lipid MAPS}.
+
+\mmfigure{0.87}{figures/p054-1}
+\mmcaption{Mass to Formula tool.}
+
+\begin{itemize}
+\item \mmname{Mo. mass} - m/z value of ion or neutral compound to be calculated.
+
+\item \mmname{Charge} - current charge and ionization specie of an ion.
+
+\item \mmname{Tolerance} - mass tolerance value and units for calculated compounds.
+
+\item \mmname{Minimal formula} - minimal composition for calculated compounds.
+
+\item \mmname{Maximal formula} - maximal composition for calculated compounds.
+
+\item \mmname{Composition rules} - rules to be applied to filter nonsense compounds.
+
+\item \mmname{Check isotopic patter} - calculate similarity value (in \%) between theoretical and measured profile.
+
+\end{itemize}
+You can specify limits for each element allowed for the resulting formulae, however, limits for the elements like C, H, N and O are calculated automatically (if not specified) using the following rules.
+
+\mmname{C < 40, H < 80, N < 20, O <20 if neutral mass <500} \mmname{C < 80, H < 130, N < 30, O <30 if neutral mass 500 - 1000} \mmname{C < 160, H < 250, N < 40, O <70 if neutral mass 1000 - 2000} \mmname{C < 180, H < 300, N < 60, O <90 if neutral mass >2000}
+
+In order to show relevant compositions only, following rules can be applied:
+
+\begin{itemize}
+\item \mmname{H/C rule} - if checked, only the compounds with following hydrogen/carbon ratio are shown:
+
+\mmname{0.1 $\le$ H/C $\le$ 3.0}
+
+\item \mmname{NOPS/C rule} - if checked, only the compounds with following heteroatom/carbon ratios are shown:
+
+\mmname{N/C < 4, O/C < 3, P/C < 2 and S/C < 3}
+
+\item \mmname{NOPS rule} - if checked, only the compounds with following heteroatom counts are shown:
+
+\end{itemize}
+% ---- page 55 ----
+\mmname{N < 10, O < 20, P < 4, S < 3 if NOPS each > 1} \mmname{N < 11, O < 21, P < 6 if NOP each > 3} \mmname{O < 14, P < 3, S < 3 if OPS each > 1} \mmname{N < 3, P < 3, S < 4 if NPS each > 1} \mmname{N < 19, O < 14, S < 8 if NOS each > 6}
+
+\begin{itemize}
+\item \mmname{RDBE rule} - if checked, only the compounds with following \mmname{ring and double-bond equivalent} for neutral compound are shown:
+
+\mmname{-1 $\le$ RDBE $\le$ 40}
+
+\item \mmname{Integer RDBE rule} - if checked, only the compounds with integer value of \mmname{ring and double-bond } \mmname{equivalent} for neutral compound are shown. It corresponds to the neutral compounds with even electron configuration.
+
+\end{itemize}
+\mmtask{To generate formula from mass:}
+\begin{mmtaskbody}Press \mmicon{ic691b2f597} button from the main toolbar or choose \mmmenu{Tools \mmto Mass to Formula} from the main menu to show up \mmname{Mass to Formula} panel. Specify all the parameters and press \mmmenu{Generate} button.\end{mmtaskbody}
+
+\mmtask{To highlight compound mass in spectrum viewer:}
+\begin{mmtaskbody}Click on the compound and spectrum moves to theoretical m/z value. Small red arrow shows up on m/z axis of the spectrum. Current zoom range remains the same.\end{mmtaskbody}
+
+\mmtask{To show isotopic pattern of compound:}
+\begin{mmtaskbody}Double-click on the compound to show up \mmname{Mass Calculator} panel. Compound formula appears in \mmname{Formula} field and corresponding ion type is selected automatically. See \mmname{Mass Calculator} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To search compound in public databases:}
+\begin{mmtaskbody}Right-click on the compound and choose the database to use. \mmname{HTML} page will be generated and sent to specified server. Results show up in your default web browser.\end{mmtaskbody}
+
+\mmtask{To copy compounds into clipboard:}
+\begin{mmtaskbody}Click into the list and press \mmmenu{Command+C} (\mmmenu{Ctrl+C} on MS Windows and Linux) or use pop-up menu.\end{mmtaskbody}
+
+\begin{mmtip}See \mmname{Kind T. at al. 2007 BMC Bioniformatics }for more information about the composition rules.\end{mmtip}
+
+\begin{mmnote}Please note that there is an internal limit of 1000 compounds to be calculated at most.\end{mmnote}
+
+\begin{mmnote}Please note that isotopic pattern can be compared with profile data only.\end{mmnote}
+
+% ---- page 56 ----

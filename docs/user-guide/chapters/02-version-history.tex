@@ -1,0 +1,529 @@
+\chapter{Version History}
+
+\mmversion{mMassX 6.0.1}{released May 25, 2025}
+\begin{mmchanges}
+\item [\mmlabel{fixed}] Issues arising from the upgrade of the project to Python 3.
+\item [\mmlabel{added}] Precomputed cache for ions in \mmname{Compounds Search} (\mmcode{precompute\_ions\_cache.py}).
+\item [\mmlabel{added}] Instructions and scripts to download the latest compounds from the KEGG and HMDB databases and prepare them for the compound library (\mmcode{datasets/}).
+\end{mmchanges}
+
+\mmversion{mMassX 6.0.0}{released April 29, 2025}
+\begin{mmchanges}
+\item [\mmlabel{changed}] \mmname{Adduct} column in \mmname{Compounds Search} shows the ion, for example [M+H]+ or [M+Na]+.
+\item [\mmlabel{added}] Buttons in \mmname{Compounds Search} to annotate 13C and 15N isotope variants, or both.
+\item [\mmlabel{added}] \mmname{Isotope} column in \mmname{Compounds Search}.
+\item [\mmlabel{changed}] \mmname{m/z} column in \mmname{Compounds Search} renamed to \mmname{m/z database}: the theoretical value computed from the formula in the library.
+\item [\mmlabel{added}] \mmname{m/z measured} column in \mmname{Compounds Search}, with the mass error in ppm after matching.
+\item [\mmlabel{added}] New ions: [M-CH3]-, [M-C3H10N]- and [M-C5H12N]- in negative mode, 2M ions in both modes, and the main ions after FMP-10 and AMPP derivatization.
+\item [\mmlabel{added}] \mmname{Cubic} calibration method in \mmname{Calibration}.
+\item [\mmlabel{added}] HMDB v5 in \mmname{Libraries} \mmto \mmname{Compounds}, split by the provider’s annotations into Quantified, Detected, Expected and Predicted, plus Detected+Quantified.
+\item [\mmlabel{improved}] Sorting in \mmname{Compounds Search} by m/z (ascending or descending) and by name.
+\item [\mmlabel{improved}] Minor formatting: decimal places, table and column sizes, text.
+\end{mmchanges}
+
+\mmversion{Version 5.5.0}{released July 1, 2013}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] Peak list can now be exported into ASCII with column headers.
+
+\item [\mmlabel{added}] \mmname{Mass to Formula} tool is now able to calculate negative compositions (element losses).
+
+\item [\mmlabel{improved}] Form parameters updated in \mmname{Protein Prospector} tools.
+
+\item [\mmlabel{fixed}] \mmname{Mass to Formula} tool crashed when no composition was found.
+
+\item [\mmlabel{fixed}] Correct scan number is now parsed from mzML format.
+
+\end{mmchanges}
+\mmversion{Version 5.4.1}{released Dec 25, 2012}
+
+\begin{mmchanges}
+\item [\mmlabel{changed}] Internal server has been disabled for OS X.
+
+\item [\mmlabel{fixed}] An issue with crashing plot canvas.
+
+\item [\mmlabel{fixed}] An issue with crashing \mmname{Envelope Fit} tool.
+
+\end{mmchanges}
+\mmversion{Version 5.4.0}{released Nov 18, 2012}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] Multiple documents overlay in \mmname{Mass Defect Plot} panel.
+
+\item [\mmlabel{improved}] On Linux, system user’s folder is now used for configs and presets.
+
+\item [\mmlabel{fixed}] Incorrect handling of C-terminal modification in \mmname{Peptide Fragmentation} panel.
+
+\item [\mmlabel{fixed}] Incorrect calculation of some mass defects.
+
+\item [\mmlabel{fixed}] An issue with peak picking crashing on some documents.
+
+\item [\mmlabel{fixed}] An issue with mzML files with incorrect base peak intensity.
+
+\item [\mmlabel{fixed}] An issue with mzML files with unspecified retention time units.
+
+\item [\mmlabel{fixed}] Incorrect zooming style in \mmname{Scan Selection} dialog.
+
+\item [\mmlabel{fixed}] Updated link to \mmname{ChemSpider} from \mmname{Mass to Formula} panel.
+
+\item [\mmlabel{fixed}] Updated link to \mmname{Human Metabolom Database} from \mmname{Mass to Formula} tool.
+
+\end{mmchanges}
+\mmversion{Version 5.3.0}{released Aug 27, 2012}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Mass Defect Plot} to clusterize peaks based on their mass defect.
+
+\item [\mmlabel{added}] \mmname{Swap Data} function is now available in the \mmname{Batch Processing} panel.
+
+\item [\mmlabel{added}] Line style can be set for profile mass spectra.
+
+\item [\mmlabel{improved}] Open multiple documents via command line.
+
+\item [\mmlabel{fixed}] An issue with negatively charged ions matching.
+
+\end{mmchanges}
+\mmversion{Version 5.2.0}{released Jul 1, 2012}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] New spectrum canvas view option to allow ranges outside current documents boundaries.
+
+\item [\mmlabel{added}] File association now works on all platforms via listening on port 65456.
+
+\item [\mmlabel{improved}] More detailed \mmname{Spectrum Ruler} info for charge and neutral mass.
+
+\item [\mmlabel{fixed}] In some cases, document selection in batch processing was unpredictable.
+
+\end{mmchanges}
+\mmversion{Version 5.1.0}{released May 17, 2012}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Mass to Formula} tool now compares theoretical isotopic pattern with acquired data.
+
+\item [\mmlabel{added}] Isotopic pattern can be modeled using either symmetrical or asymmetrical peak shapes.
+
+\item [\mmlabel{added}] Artificial spectra can be modeled using either symmetrical or asymmetrical peak shapes.
+
+\item [\mmlabel{added}] \mmname{Compare Peak Lists} tool now shows additional table with combined peak list.
+
+\item [\mmlabel{added}] \mmname{Compare Peak Lists} tool now enables intensity ratio threshold for highlighting peaks.
+
+\end{mmchanges}
+% ---- page 8 ----
+\begin{mmchanges}
+\item [\mmlabel{added}] Unmatched peaks can now be removed from \mmname{Peak Differences} tool table.
+
+\item [\mmlabel{added}] Neutral mass can be calculated and shown by \mmname{Spectrum Ruler} tool.
+
+\item [\mmlabel{improved}] Peak list generated by \mmname{Isotopic Pattern }tool is calculated from final envelope.
+
+\item [\mmlabel{changed}] Baseline shift removed from normalization.
+
+\item [\mmlabel{fixed}] Preview in \mmname{Math Operations} tool did not work correctly.
+
+\item [\mmlabel{fixed}] An issue with re-creating configuration files.
+
+\item [\mmlabel{fixed}] Peak list updating in \mmname{Match} panel plot.
+
+\end{mmchanges}
+\mmversion{Version 5.0.1}{released Mar 28, 2012}
+
+\begin{mmchanges}
+\item [\mmlabel{improved}] Molecular formula of the peptide is shown in custom-type \mmname{Sequence Editor}.
+
+\item [\mmlabel{fixed}] S\mmname{equence Search} tool did not work.
+
+\item [\mmlabel{fixed}] Sequence info did not update correctly while switching sequences.
+
+\item [\mmlabel{fixed}] Applying processing tools with no document selected may cause application to crash.
+
+\item [\mmlabel{fixed}] An issue with mzML files with different data array bits.
+
+\end{mmchanges}
+\mmversion{Version 5.0.0}{released Mar 2, 2012}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{ Mass to Formula} tool to generate molecular formula from given m/z value.
+
+\item [\mmlabel{added}] \mmname{Batch Processing} tool to apply multiple processing steps to multiple documents at once.
+
+\item [\mmlabel{added}] Minor axis ticks can be shown in spectrum canvas.
+
+\item [\mmlabel{added}] Peak area can be calculated and shown by \mmname{Spectrum Ruler} tool.
+
+\item [\mmlabel{added}] Protein charge state can be calculated and shown by \mmname{Spectrum Ruler} tool.
+
+\item [\mmlabel{added}] \mmname{Overlay} function added to \mmname{Math Operations} panel.
+
+\item [\mmlabel{added}] \mmname{Combine all, Average all} and \mmname{Overlay all} functions added to \mmname{Math Operations} panel.
+
+\item [\mmlabel{added}] Photoshop-like method to see/enable just one document while hiding others.
+
+\item [\mmlabel{added}] Sequence modifications can be applied specifically to \mmname{N} or \mmname{C} terminus.
+
+\item [\mmlabel{added}] New view option to show/hide labels' \mmname{Group} name.
+
+\item [\mmlabel{improved}] Part of the mMass's processing core is now written in \mmname{C}.
+
+\item [\mmlabel{improved}] Faster \mmname{Math Operations}.
+
+\item [\mmlabel{improved}] Faster loading of single-scan documents from mzML, mzXML and mzData.
+
+\item [\mmlabel{improved}] Information shown by \mmname{Spectrum Ruler} tool can be set via application menu \mmmenu{View}.
+
+\item [\mmlabel{improved}] Drawing of individual peaks in pattern simulator can be disabled to speed up calculation.
+
+\item [\mmlabel{fixed}] Multiple files selection in \mmname{Open} dialog.
+
+\item [\mmlabel{fixed}] Application crashed when peaks were labeled with \mmname{Sequence} panel opened.
+
+\end{mmchanges}
+\mmversion{Version 4.0.0}{released Dec 2, 2011}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] New \mmname{Sequence Editor} to define custom peptide sequence with non-standard amino acids.
+
+\item [\mmlabel{added}] Peptide sequence can be set as linear or cyclic.
+
+\item [\mmlabel{added}] N-terminal modifications can be saved in presets.
+
+\item [\mmlabel{added}] Internal monomer library with more that 500 building blocks from NORINE database.
+
+\item [\mmlabel{added}] \mmname{Monomer Library Editor} for user-defined monomers and corresponding neutral losses.
+
+\item [\mmlabel{added}] Improved \mmname{Peptide Fragmentation} tool with more fragmentation pathways.
+
+\item [\mmlabel{added}] Gaussian smoothing filter.
+
+\item [\mmlabel{added}] Overall matched intensity is calculated and shown in \mmname{Match} panel and \mmname{Sample Report}.
+
+\item [\mmlabel{added}] \mmname{Envelope Fit} tool to determine heavy atoms exchange (e.g for HDX experiments).
+
+\item [\mmlabel{added}] Monoisotopic mass determination for large proteins with isotopically resolved envelope.
+
+\item [\mmlabel{added}] Charge state is shown in the bottom bar for \mmname{Measure Distance} tool and current difference.
+
+\item [\mmlabel{added}] \mmname{Save All} feature to save all opened documents at once.
+
+\item [\mmlabel{added}] Current document’s path is shown in \mmname{Document Info} panel.
+
+\item [\mmlabel{added}] Charge column is shown for annotations and sequence matches in \mmname{Sample Report}.
+
+\item [\mmlabel{added}] User’s Guide PDF is accessible via application menu \mmname{Help}.
+
+\end{mmchanges}
+% ---- page 9 ----
+\begin{mmchanges}
+\item [\mmlabel{changed}] Definition of the z-series ions according to Mascot.
+
+\item [\mmlabel{changed}] Polished icons to better fit into OS X Lion.
+
+\item [\mmlabel{fixed}] An issue with mzData time parameter.
+
+\end{mmchanges}
+\mmversion{Version 3.12.1}{released Aug 28, 2011}
+
+\begin{mmchanges}
+\item [\mmlabel{fixed}] Application sometimes crashed while closing last document.
+
+\item [\mmlabel{fixed}] Some peaks were skipped when peak picking height was set to 100\%.
+
+\item [\mmlabel{fixed}] Calibration curve sometimes did not fit well.
+
+\end{mmchanges}
+\mmversion{Version 3.12.0}{released Jul 14, 2011}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Deconvolution} tool to generate deconvoluted peak list from peaks with assigned charge.
+
+\item [\mmlabel{added}] New document can be created directly from clipboard data.
+
+\item [\mmlabel{added}] Different application layouts are available via \mmname{Window} menu.
+
+\item [\mmlabel{added}] Group name parameter can be specified for any peak via \mmname{Peak Editor}.
+
+\item [\mmlabel{added}] Group name column can be shown in \mmname{Peaklist Panel}.
+
+\item [\mmlabel{added}] For \mmname{Label Envelope} tool, intensity can be calculated as envelope max, sum or average.
+
+\item [\mmlabel{improved}] Faster calculation of complex isotopic distributions.
+
+\item [\mmlabel{improved}] \mmname{Spectrum Generator} tool is using native peak’s FWHM value to generate spectra.
+
+\item [\mmlabel{changed}] Unified toolbar for all platforms.
+
+\item [\mmlabel{fixed}] Isotopic envelope was not calculated correctly for single-isotope compounds.
+
+\item [\mmlabel{fixed}] Peak list was not updated correctly after applying math functions.
+
+\item [\mmlabel{fixed}] Some toolbars were not drawn correctly in floating panels.
+
+\item [\mmlabel{fixed}] Peak lists concatenation (A+B) did not work correctly.
+
+\end{mmchanges}
+\mmversion{Version 3.11.0}{released May 10, 2011}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] Simple \mmname{Spectrum Generator} tool for artificial mass spectra generation.
+
+\item [\mmlabel{added}] Cancel button for long-running tasks.
+
+\item [\mmlabel{added}] All the peak picking tools are using baseline according to \mmname{Baseline Correction} panel.
+
+\item [\mmlabel{added}] Live threshold line preview is shown for \mmname{Peak Picking} tool according to current settings.
+
+\item [\mmlabel{added}] \mmname{Label Envelope} tool to label isotopes or envelope centroid or to “measure” peak charge.
+
+\item [\mmlabel{added}] \mmname{Isotope mass shift} correction parameter in \mmname{Deisotoping} panel.
+
+\item [\mmlabel{added}] Support for MGF (Mascot Generic Format) data format.
+
+\item [\mmlabel{added}] User annotations and sequence matches can be shown as “labels” in \mmname{Spectrum Viewer}.
+
+\item [\mmlabel{added}] \mmname{Peaklist Panel} columns can be enabled or disabled.
+
+\item [\mmlabel{added}] A.i. value can be shown in \mmname{Peaklist Panel}.
+
+\item [\mmlabel{added}] Neutral mass is calculated and can be shown in \mmname{Peaklist Panel}.
+
+\item [\mmlabel{added}] Left-click+Alt/Ctrl on a document title in \mmname{Documents Panel }hides other documents.
+
+\item [\mmlabel{added}] Scale y-axis simply by mouse scroll with the cursor positioned in the y-axis area.
+
+\item [\mmlabel{added}] Sequence accession number can be specified in \mmname{Sequence Editor}.
+
+\item [\mmlabel{added}] Direct links to protein databases are available in \mmname{Report} via protein accession numbers.
+
+\item [\mmlabel{added}] H3PO4 neutral loss added to \mmname{Sequence Fragmentation} panel.
+
+\item [\mmlabel{added}] Semi-specific mass search in \mmname{Sequence Panel} can be enabled.
+
+\item [\mmlabel{improved}] Various speed improvements for high-resolution data.
+
+\item [\mmlabel{improved}] Application closing is much faster.
+
+\item [\mmlabel{changed}] Parameters of manual peak picking tools were moved to corresponding processing panels.
+
+\item [\mmlabel{fixed}] Documents loading queue.
+
+\item [\mmlabel{fixed}] \mmname{Sequence Editor }popup menu now behaves correctly.
+
+\item [\mmlabel{fixed}] Specifity filter in \mmname{Sequence Modifications} panel correctly handles terminal amino acids.
+
+\item [\mmlabel{fixed}] Metadata (e.g. operator, contact) are correctly loaded from mzData, mzXML and mzML.
+
+\item [\mmlabel{fixed}] Resolved an issue causing axis labels overlapping.
+
+\end{mmchanges}
+% ---- page 10 ----
+\mmversion{Version 3.10.0}{released Feb 23, 2011}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Mass Filter} tool to annotate or remove contaminant masses.
+
+\item [\mmlabel{added}] \mmname{Set Mass Range} tool to specify current mass range in \mmname{Spectrum Panel}.
+
+\item [\mmlabel{added}] Font and line scaling can be specified in \mmname{Export Spectrum Image} tool.
+
+\item [\mmlabel{added}] Peak list filter can be specified in \mmname{Match} panel and protein identification tools.
+
+\item [\mmlabel{added}] IDs for PubChem Compounds and NORINE peptide database are recognized in \mmname{Report}.
+
+\item [\mmlabel{added}] New items in \mmname{Peptide Fragmentation }panel.
+
+\item [\mmlabel{changed}] Data normalization tool moved to \mmname{Processing Panel}.
+
+\item [\mmlabel{changed}] All annotations and sequence matches are removed when processing tools are applied.
+
+\end{mmchanges}
+\mmversion{Version 3.9.0}{released Dec 15, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Compare Peak Lists} tool to compare peak lists between multiple documents.
+
+\item [\mmlabel{added}] Simple math functions are now available to add, subtract and multiply spectra.
+
+\item [\mmlabel{added}] Peptides, fragments or compounds lists can be filtered to show matched/unmatched items.
+
+\item [\mmlabel{added}] Sequences from digest, fragments or peptide search lists can be copied into clipboard.
+
+\item [\mmlabel{added}] Duplicate copy of selected document can be make via pop-up menu in \mmname{Documents Panel}.
+
+\item [\mmlabel{added}] Distance measurement tool shows current distance in both \mmname{m/z} and \mmname{ppm} (bottom bar only).
+
+\item [\mmlabel{added}] Multiple documents can be opened at once using \mmname{Open} dialog.
+
+\item [\mmlabel{fixed}] Correct drawing of spectra with no continuous baseline (typically for SIM experiments).
+
+\item [\mmlabel{fixed}] FWHM and resolution columns in a peak list can now be copied into clipboard as well.
+
+\item [\mmlabel{fixed}] Option to enable/disable notation marks now works correctly.
+
+\end{mmchanges}
+\mmversion{Version 3.8.0}{released Aug 20, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] TIC and BPC chromatograms are now available in scan selection dialog.
+
+\item [\mmlabel{added}] Support for \mmname{mzML} data format.
+
+\item [\mmlabel{added}] Spectrum intensity offset (visual only) can be set either manually or using new mouse tool.
+
+\item [\mmlabel{added}] Intensity bar is now available in \mmname{Spectrum Panel}.
+
+\item [\mmlabel{added}] Height of position bar and intensity bar can now be set in \mmname{Canvas Properties}.
+
+\item [\mmlabel{added}] New view option to show/hide spectrum data points.
+
+\item [\mmlabel{added}] Peak width is assigned automatically when overlaying theoretical isotopic patterns.
+
+\item [\mmlabel{fixed}] Incorrect charge calculation in \mmname{Deisotoping} module.
+
+\item [\mmlabel{fixed}] Incorrect file extension for files converted by \mmname{CompassXport}.
+
+\end{mmchanges}
+\mmversion{Version 3.7.0}{released Jul 19, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] Simplified interface for \mmname{Protein Prospector} tools \mmname{MS-Fit} and \mmname{MS-Tag}.
+
+\item [\mmlabel{added}] FWHM and resolution is now calculated for each peak and shown in \mmname{Peaklist Panel}.
+
+\item [\mmlabel{added}] Global modifications can now be stored as presets.
+
+\item [\mmlabel{added}] Spectrum polarity can now be set in \mmname{Document Info} panel.
+
+\item [\mmlabel{fixed}] Application crashed when "None" document was sent into \mmname{Calibration Panel}.
+
+\item [\mmlabel{fixed}] Some of the potential peaks were skipped in \mmname{Shoulder Peaks Removal} algorithm.
+
+\item [\mmlabel{fixed}] Data matching for negative spectra was not possible with \mmname{Ignore charge} option unchecked.
+
+\end{mmchanges}
+\mmversion{Version 3.6.0}{released Jul 5, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Match Summary} is now available for each data matching.
+
+\item [\mmlabel{added}] \mmname{Remove shoulder peaks} option is now available for FTMS data peak-picking.
+
+\item [\mmlabel{added}] All annotations and sequence matches can now be removed at once from \mmname{Document panel}.
+
+\item [\mmlabel{added}] Compounds and reference masses can now be imported using corresponding library editor.
+
+\item [\mmlabel{added}] Spectrum flipping is now accessible from the \mmname{View} menu.
+
+\end{mmchanges}
+% ---- page 11 ----
+\begin{mmchanges}
+\item [\mmlabel{improved}] Faster peak-picking, especially when \mmname{Adaptive threshold} option is used.
+
+\item [\mmlabel{fixed}] Loading of some \mmname{mzXML} files with parameter \mmname{"compressionType=none"} was not possible.
+
+\item [\mmlabel{fixed}] Application crashed on a single right-click in \mmname{Isotopic pattern} panel.
+
+\end{mmchanges}
+\mmversion{Version 3.5.0}{released Jun 4, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] Possibility to vertically flip spectra in \mmname{Spectrum Viewer}.
+
+\item [\mmlabel{added}] -H2O can now be searched in \mmname{Compounds Search} tool.
+
+\item [\mmlabel{fixed}] Normalized view did not worked for centroid spectra.
+
+\end{mmchanges}
+\mmversion{Version 3.4.0}{released May 12, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] Radical ions can now be calculated in \mmname{Mass Calculator} and \mmname{Compounds Search} tools.
+
+\item [\mmlabel{added}] Single-point linear calibration has been enabled.
+
+\item [\mmlabel{added}] Calibration curve is now shown in the calibration error plot.
+
+\item [\mmlabel{added}] Current peak list is now shown as a background in error plots (calibration, data matching).
+
+\item [\mmlabel{added}] New view option to enable/disable normalized view of opened documents.
+
+\item [\mmlabel{added}] New view option to enable/disable notation marks.
+
+\item [\mmlabel{added}] All annotations and matches can now be highlighted by selecting a document root.
+
+\item [\mmlabel{added}] Theoretical and matched sequence coverage is now shown in \mmname{Protein Digest} tool.
+
+\item [\mmlabel{added}] Final composition of ion is validated in ion series calculations.
+
+\item [\mmlabel{added}] Automatic checking for available updates has been added.
+
+\item [\mmlabel{added}] Application preferences for updates and \mmname{CompassXport} utility has been added.
+
+\item [\mmlabel{fixed}] \mmname{Mass Calculator} - calculation of ions with negative agent charge.
+
+\item [\mmlabel{fixed}] \mmname{Mass Calculator} - pattern modeling with complex charging agent.
+
+\item [\mmlabel{fixed}] Normalization now includes baseline shift.
+
+\end{mmchanges}
+\mmversion{Version 3.3.0}{released Apr 9, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Periodic Table} of the elements has been added.
+
+\item [\mmlabel{added}] Bruker's raw data are imported using \mmname{CompassXport} tool (MSW only).
+
+\item [\mmlabel{fixed}] Small fixes in manual peak picking.
+
+\item [\mmlabel{fixed}] Dropping documents to \mmname{mMass} caused the source window to freeze until loading finished.
+
+\item [\mmlabel{fixed}] \mmname{Mass Search} tool - Enzyme endings selection did not worked.
+
+\item [\mmlabel{fixed}] \mmname{Mass Search} tool - \mmname{Max charge} has been replaced by \mmname{Charge.}
+
+\item [\mmlabel{improved}] \mmname{Mass Search} tool - better filtering.
+
+\end{mmchanges}
+\mmversion{Version 3.2.0}{released Mar 14, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] \mmname{Isotopic Pattern} panel is now collapsable.
+
+\item [\mmlabel{added}] Hidden modifications can now be enabled in \mmname{Mascot Search} interface.
+
+\item [\mmlabel{added}] Modified documents are marked by asterisk.
+
+\item [\mmlabel{improved}] Relative intensity for annotations and matches is now calculated on-the-fly.
+
+\end{mmchanges}
+\mmversion{Version 3.1.0}{released Mar 3, 2010}
+
+\begin{mmchanges}
+\item [\mmlabel{added}] Lipid database (by \mmname{LIPID MAPS Consortium}) has been added to \mmname{Compounds Search} tool.
+
+\item [\mmlabel{added}] \mmname{ProFound Search} interface has been implemented.
+
+\item [\mmlabel{added}] Sequences can now be imported form \mmname{mMass’s }and \mmname{FASTA} files.
+
+\item [\mmlabel{added}] Manually labeled peak can now be automatically set as monoisotopic.
+
+\item [\mmlabel{added}] Specific cursor images for spectrum tools has been added.
+
+\item [\mmlabel{added}] Scan list buffer is now used to speed-up loading of multi-scan documents.
+
+\item [\mmlabel{fixed}] Multiple fixes in \mmname{Mascot Search} interface.
+
+\end{mmchanges}
+% ---- page 12 ----
+\begin{mmchanges}
+\item [\mmlabel{improved}] Peak-picking algorithm has been improved.
+
+\item [\mmlabel{improved}] More "Pythonic" syntax in the \mmname{mspy} module.
+
+\item [\mmlabel{improved}] Spectrum tools are now accessible from the main menu as well.
+
+\end{mmchanges}
+\mmversion{Version 3.0.0}{released Feb 1, 2010}
+
+Complete \mmname{mMass} redesign - new user interface, new features and new source code architecture.
+
+% ---- page 13 ----

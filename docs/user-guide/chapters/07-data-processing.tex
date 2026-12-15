@@ -1,0 +1,328 @@
+\chapter{Data Processing}
+
+\mmname{mMass} offers number of common data processing functions such as mathematical operations, cropping, baseline correction, smoothing, peak picking, charging, deisotoping and deconvolution. In order to speed up data processing from different instruments you can define your own processing presets and use it frequently. In addition, you can process multiple documents at once using \mmname{Batch Processing} tool.
+
+\mmtask{To open data processing tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar and select the tool or choose specific tool from \mmmenu{Processing} menu.\end{mmtaskbody}
+
+\mmtask{To undo last processing step:}
+\begin{mmtaskbody}From the main menu choose \mmmenu{Processing \mmto Undo}.\end{mmtaskbody}
+
+\mmtask{To save current values as presets:}
+\begin{mmtaskbody}Press \mmicon{i040510cf81} button from the panel toolbar and choose \mmmenu{Save as Presets}. In the dialog type the presets name and press \mmmenu{Save} button.\end{mmtaskbody}
+
+\mmtask{To use saved presets:}
+\begin{mmtaskbody}Press \mmicon{i040510cf81} button from the panel toolbar and choose any of your presets from the pup-up menu.\end{mmtaskbody}
+
+\mmtask{To delete saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to delete and press \mmmenu{Delete} button.\end{mmtaskbody}
+
+\mmtask{To rename saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to rename, type the new name and press \mmmenu{Rename} button.\end{mmtaskbody}
+
+\begin{mmnote}Please note that presets contain parameters from all the processing tools. If you load any presets, parameters for all the tools will be changed.\end{mmnote}
+
+\section{Math Operations}
+
+Simple math operations are available to normalize, combine, subtract overlay or multiply documents. Most of the operations can be applied to spectrum points only while a peak list is removed.
+
+\mmfigure{0.54}{figures/p039-1}
+\mmcaption{Math Operations tool.}
+
+% ---- page 40 ----
+\begin{itemize}
+\item \mmname{Global operation} - math operation to be applied to all visible documents. New document is generated a result.
+
+\item \mmname{Basic operation} - math operation to be applied to currently selected document.
+
+\item \mmname{Spectrum A} - document currently selected.
+
+\item \mmname{Spectrum B} - spectrum to be added or subtracted from current document.
+
+\end{itemize}
+\mmtask{To open math operation tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{ic4976e83c5} button from the panel toolbar or choose \mmmenu{Processing \mmto Math Operations} from the main menu.\end{mmtaskbody}
+
+\mmtask{To average all document:}
+\begin{mmtaskbody}Show/enable all documents to be averaged in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Average all visible”} and press \mmmenu{Apply} button to generate averaged spectrum.\end{mmtaskbody}
+
+\mmtask{To sum all document:}
+\begin{mmtaskbody}Show/enable all documents to be summed in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Sum all visible”} and press \mmmenu{Apply} button to generate summed spectrum.\end{mmtaskbody}
+
+\mmtask{To overlay all document:}
+\begin{mmtaskbody}Show/enable all documents to be overlaid in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Overlay all visible”} and press \mmmenu{Apply} button to generate overlaid spectrum.\end{mmtaskbody}
+
+\mmtask{To normalize selected document:}
+\begin{mmtaskbody}Select a document in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Normalize”} and press \mmmenu{Apply} button to apply operation on selected document.\end{mmtaskbody}
+
+\mmtask{To add spectrum to selected document:}
+\begin{mmtaskbody}Select a document in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Combine A + B”} and the document to be added (\mmname{Spectrum B}). Press \mmmenu{Apply} button to apply operation on selected document.\end{mmtaskbody}
+
+\mmtask{To subtract spectrum from selected document:}
+\begin{mmtaskbody}Select a document in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Subtract A - B”} and the document to be subtracted (\mmname{Spectrum B}). Press \mmmenu{Apply} button to apply operation on selected document.\end{mmtaskbody}
+
+\mmtask{To overlay spectrum with selected document:}
+\begin{mmtaskbody}Select a document in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Overlay max(A, B)”} and the document to be overlaid (\mmname{Spectrum B}). Press \mmmenu{Apply} button to apply operation on selected document.\end{mmtaskbody}
+
+\mmtask{To multiply selected document:}
+\begin{mmtaskbody}Select a document in the \mmname{Documents Panel}. In the \mmname{Math Operations} tool select \mmname{“Multiply A *”} and specify multiplier value. Press \mmmenu{Apply} button to apply operation on selected document.\end{mmtaskbody}
+
+\begin{mmnote}To be able to sum-up or subtract two spectra, both must have the same x-raster. Unfortunately, this is not often the case, therefore additional points needs to be added and resulted spectrum can easily became very huge and further processing very time-consuming! Since x-raster is mostly changed by different calibrations, it is generally good idea to apply this processing prior to any re-calibration.\end{mmnote}
+
+\begin{mmnote}Please note that all of the user’s annotations and sequence matches will be removed after applying math operation. It is generally good idea to apply processing functions prior to any data interpretation.\end{mmnote}
+
+% ---- page 41 ----
+\section{Crop}
+
+This function simply discards all the spectrum data points, labeled peaks, annotations and sequence matches which are out of the m/z range specified by \mmname{Low mass} and \mmname{High mass} parameters.
+
+\mmfigure{0.58}{figures/p041-1}
+\mmcaption{Crop tool.}
+
+\begin{itemize}
+\item \mmname{Low mass} - data below this limit will be removed.
+
+\item \mmname{High mass} - data above this limit will be removed.
+
+\end{itemize}
+\mmtask{To open crop tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{i2d8bc0e319} button from the panel toolbar or choose \mmmenu{Processing \mmto Crop} from the main menu.\end{mmtaskbody}
+
+\mmtask{To crop data:}
+\begin{mmtaskbody}Using \mmname{Low mass} and \mmname{High mass} values specify the m/z range to keep and press \mmmenu{Apply} button.\end{mmtaskbody}
+
+\begin{mmtip}Using \mmname{Crop} tool to remove “matrix area” from MALDI-TOF mass spectra can significantly reduce number of spectrum data points and speed up further processing.\end{mmtip}
+
+\section{Baseline Correction}
+
+Especially for MALDI-TOF mass spectra of proteins a strong baseline distortion is common problem which needs to be corrected quite often. Using \mmname{Baseline Correction} tool, this processing step can be done very easily. Baseline is calculated from the spectrum noise as a median of all data points. Using \mmname{Precision} slider, baseline can be set to trace a spectrum shape precisely. In addition, you can specify \mmname{Relative offset} to move calculated baseline down a bit. You can see calculated baseline while changing the parameters and when ready a preview can be generated. Specified baseline settings is also used for automatic \mmname{Peak } \mmname{Picking} tool to calculate baseline for each labeled peak.
+
+\mmfigure{0.58}{figures/p041-2}
+\mmcaption{Baseline Correction tool.}
+
+\begin{itemize}
+\item \mmname{Precision} - baseline shape precision (1 = straight line).
+
+\item \mmname{Relative offset} - baseline shift.
+
+\end{itemize}
+\mmtask{To open baseline correction tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{i3c3c555bad} button from the panel toolbar or choose \mmmenu{Processing \mmto Smooth Spectrum} from the main menu.\end{mmtaskbody}
+
+% ---- page 42 ----
+\mmtask{To preview corrected data:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Preview} button. A temporary (red) corrected spectrum appears in \mmname{Spectrum Viewer}.\end{mmtaskbody}
+
+\mmtask{To subtract baseline from data:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Apply} button.\end{mmtaskbody}
+
+\begin{mmtip}Please note that calculated baseline is shows in \mmname{Spectrum Viewer} while moving \mmname{Precision} or \mmname{Relative } \mmname{offset} slider. This feature can be very helpful to set baseline precisely.\end{mmtip}
+
+\begin{mmnote}Please note that current peak list and all the user’s annotations and sequence matches will be removed after applying baseline correction. It is generally good idea to apply processing functions prior to any data interpretation.\end{mmnote}
+
+\section{Smoothing}
+
+You can use this function to smooth the noise which distorts peak shape. There are three different smoothing \mmname{Methods} available - \mmname{Moving Average}, \mmname{Gaussian} and \mmname{Savitzky-Golay}. In general, \mmname{Moving } \mmname{Average} and \mmname{Gaussian} are much faster but causes significant intensity loss for sharp peaks. These methods should be preferentially used to smooth high-mass spectra where peaks are broader. On the other hand, \mmname{Savitzky-Golay} filter is very slow but intensity loss is much lower. This method should be preferentially used to smooth low-mass spectra where peaks are sharp. After setting all the parameters you can see a preview before processing your data.
+
+\mmfigure{0.58}{figures/p042-1}
+\mmcaption{Smoothing tool.}
+
+\begin{itemize}
+\item \mmname{Method} - smoothing algorithm.
+
+\item \mmname{Window size} - smoothing window.
+
+\item \mmname{Cycles} - number of smoothing repetitions.
+
+\end{itemize}
+\mmtask{To open smooth tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{i299c16b354} button from the panel toolbar or choose \mmmenu{Processing \mmto Smooth Spectrum} from the main menu.\end{mmtaskbody}
+
+\mmtask{To preview smoothed data:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Preview} button. A temporary (red) smoothed spectrum appears in \mmname{Spectrum Viewer}.\end{mmtaskbody}
+
+\mmtask{To smooth data:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Apply} button.\end{mmtaskbody}
+
+\begin{mmtip}Always check the intensity loss for different peaks along the entire mass range. Use smaller \mmname{Window } \mmname{size} if the intensity loss is too strong.\end{mmtip}
+
+% ---- page 43 ----
+\begin{mmnote}Please note that at least 4 data points within the smoothing window are needed for smoothing. No smoothing is applied if Window size is too narrow.\end{mmnote}
+
+\begin{mmnote}Please note that current peak list and all the user’s annotations and sequence matches will be removed after applying smoothing. It is generally good idea to apply processing functions prior to any data interpretation.\end{mmnote}
+
+\section{Peak Picking}
+
+As mentioned earlier in \mmname{Spectrum Viewer} chapter, there are specific tools to label peaks manually. However, this could be very annoying especially for data-rich spectra like those from FTICR MS or Orbitrap. Fortunately, an algorithm is incorporated into \mmname{mMass} to facilitate automatic peak picking. There are couple of basic steps involved in the peak picking algorithm:
+
+\begin{itemize}
+\item \mmname{Baseline correction} - if enabled, baseline and noise widths are calculated and used for each peak.
+
+\item \mmname{Smoothing} - if enabled, raw spectrum is smoothed temporarily to eliminate peak noise.
+
+\item \mmname{Searching for local maxima} - local maxima are temporarily labeled as potential peaks.
+
+\item \mmname{Filtering by threshold} - peaks bellow user intensity or S/N threshold are removed.
+
+\item \mmname{Centroides calculation} - peak centroides are calculated and unresolved peaks are grouped together.
+
+\item \mmname{Filtering by threshold} - peaks bellow user intensity or S/N threshold are removed.
+
+\item \mmname{Removing shoulder peaks} - if enabled, “shoulder peaks” for FTMS data are removed.
+
+\item \mmname{Deisotoping} - if enabled, deisotoping is applied to remove isotopes and calculate peak charges.
+
+\end{itemize}
+\mmfigure{0.58}{figures/p043-1}
+\mmcaption{Peak Picking tool.}
+
+\begin{itemize}
+\item \mmname{S/N threshold} - peaks bellow the signal to noise threshold will not be labeled.
+
+\item \mmname{Abs. intensity threshold} - peaks bellow the absolute intensity (peak intensity - baseline) threshold will not be labeled.
+
+\item \mmname{Rel. intensity threshold} - peaks bellow the relative intensity threshold will not be labeled.
+
+\item \mmname{Picking height} - picking height for centroides.
+
+\item \mmname{Apply baseline} - for each peak its baseline and noise width is calculated according to current baseline settings. See \mmname{Baseline Correction} chapter for more information.
+
+\item \mmname{Apply smoothing} - data will be smoothed prior to peak picking according to current smoothing settings. See \mmname{Smoothing} chapter for more information.
+
+\item \mmname{Apply deisotoping} - peak isotopes will be removed and charge calculated according to current deisotoping settings. See \mmname{Deisotoping} chapter for more information.
+
+\end{itemize}
+% ---- page 44 ----
+\begin{itemize}
+\item \mmname{Remove shoulder peaks} - small surrounding peaks called “shoulder peaks” occurring in FTMS data will be removed.
+
+\end{itemize}
+\mmtask{To open peak picking tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{if0ceb12dd2} button from the panel toolbar or choose \mmmenu{Processing \mmto Peak Picking} from the main menu.\end{mmtaskbody}
+
+\mmtask{To label peaks:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Apply} button. Follow the threshold line showed in \mmname{Spectrum } \mmname{Viewer} while changing the parameters.\end{mmtaskbody}
+
+\begin{mmtip}Set current baseline in \mmname{Baseline Correction }panel before peak picking is applied.\end{mmtip}
+
+\begin{mmtip}Use smoothing for MALDI-TOF data of any kind.\end{mmtip}
+
+\begin{mmtip}If smoothing is enabled, don’t forget to check intensity loss for different peaks along the spectrum.\end{mmtip}
+
+\begin{mmtip}Smoothing significantly decreases number of local maxima, therefore speeds up peak picking.\end{mmtip}
+
+\begin{mmnote}If baseline, smoothing or deisotoping is enabled, don’t forget to check corresponding panels.\end{mmnote}
+
+\begin{mmnote}Please note that baseline, peak picking and deisotoping parameters are used for manual peak picking tools as well.\end{mmnote}
+
+\begin{mmnote}Please note that all the user’s annotations and sequence matches will be removed after applying peak picking. It is generally good idea to apply processing functions prior to any data interpretation.\end{mmnote}
+
+\section{Deisotoping}
+
+The main purpose of this tool is to remove unwanted peak isotopes after peak picking. However, in order to find the isotopes a peak charge needs to be calculated, therefore this tool can also be used for charge determination.
+
+Starting from specified \mmname{Maximum charge}, for every peak its isotopes are searched using corresponding isotopic mass difference \mmname{(1.00287/abs(z)) \textpm{} Isotope mass tolerance}. If at least one isotope is found, parent peak is set as the monoisotopic with current charge state. If no isotope is found, current charge state is decreased \mmname{(abs(z) - 1)} and search cycle starts again for the same peak. Because of possible peak overlaps, theoretical isotopic pattern needs to be taken into account. Intensity of every isotope is compared with its theoretical value. If the intensity is matching theoretical value \mmname{\textpm{} Isotope intensity tolerance}, corresponding isotope is discarded from any subsequent search cycle. If the difference is over tolerance, corresponding isotope will be used as possible parent (monoisotopic) peak in subsequent search cycle. Since \mmname{mMass} is mostly used for proteomic data interpretation, \mmname{the averagine (C4.9384 N1.3577 O1.4773 } \mmname{S0.0417 H7.7583)} is used to approximate theoretical isotopic patterns (Senko \mmname{et al.} 1995 AJMS).
+
+% ---- page 45 ----
+\mmfigure{0.58}{figures/p045-1}
+\mmcaption{Deisotoping tool.}
+
+\begin{itemize}
+\item \mmname{Maximum charge} - maximum charge state to be searched.
+
+\item \mmname{Isotope mass tolerance} - tolerance for mass difference between adjacent isotopes.
+
+\item \mmname{Isotope intensity tolerance} - tolerance for intensity check between theoretical and measured isotope.
+
+\item \mmname{Isotope mass shift} - mass correction to the default isotope distance used (1.00287).
+
+\item \mmname{Remove isotopes} - all identified isotopes will be removed after processing.
+
+\item \mmname{Remove unknown} - all unknown peaks will be removed after processing.
+
+\item \mmname{Label envelope tool} - function applied to \mmname{Label Envelope} tool.
+
+\item \mmname{Envelope intensity} - method used to calculate final intensity of the envelope.
+
+\item \mmname{Set labels as monoisotopes} - manually labeled peaks are automatically set as monoisotopic.
+
+\end{itemize}
+\mmtask{To open deisotoping tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{ifd63bc5b02} button from the panel toolbar or choose \mmmenu{Processing \mmto Deisotoping} from the main menu.\end{mmtaskbody}
+
+\mmtask{To deisotope peak list:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Apply} button.\end{mmtaskbody}
+
+\mmtask{To apply deisotoping automatically after peak picking:}
+\begin{mmtaskbody}In \mmname{Peak Picking} panel enable \mmname{Apply deisotoping}.\end{mmtaskbody}
+
+\mmtask{To edit peak charge:}
+\begin{mmtaskbody}Press \mmicon{i57e33175b0} in the \mmname{Peaklist Panel} bottom toolbar to show peak editor and click on the peak in the list. Set the new charge and press \mmmenu{Replace} button.\end{mmtaskbody}
+
+\mmtask{To manually set peak as monoisotopic:}
+\begin{mmtaskbody}Press \mmicon{i57e33175b0} in the \mmname{Peaklist Panel} bottom toolbar to show peak editor and click on the peak in the list. Check \mmname{monoisotopic} checkbox and press \mmmenu{Replace} button.\end{mmtaskbody}
+
+\begin{mmtip}Use the \mmname{Isotope mass shift} to correct deuterium effect in H/D exchange experiments.\end{mmtip}
+
+\begin{mmnote}Please note the relationship between Maximum charge and Isotope mass tolerance. Isotope mass tolerance must be lower than 1.00287\texttimes{}(1/(z-1) - 1/z) to successfully distinguish z and z-1 charge.\end{mmnote}
+
+\begin{mmnote}Please note that the combination of averagine intensity distribution and higher Isotope intensity tolerance is generally applicable to wide range of organic compounds but can be very problematic if atoms like Cl, Fe, Hg, Pt etc. are incorporated.\end{mmnote}
+
+% ---- page 46 ----
+\begin{mmnote}Please note that all the user’s annotations and sequence matches will be removed after applying deisotoping. It is generally good idea to apply processing functions prior to any data interpretation.\end{mmnote}
+
+\section{Deconvolution}
+
+ESI mass spectra typically contain same species in the form of different charge states, which can complicate data interpretation. Therefore a simple process called \mmname{deconvolution} is often used to recalculate all the multiply-charged species into singly-charged form. In addition, related peaks, originated from the same species but with different charge state, can be grouped together using either known peak’s FWHM value or default m/z window. By applying \mmname{Deconvolution}, copy of current document is made with deconvoluted peak list.
+
+\mmfigure{0.58}{figures/p046-1}
+\mmcaption{Deconvolution tool.}
+
+\begin{itemize}
+\item \mmname{Mass type} - mass type to be used for charge re-calculation.
+
+\item \mmname{Grouping window} - default window to group peaks with unknown FWHM value.
+
+\item \mmname{Group peaks} - apply grouping to neighboring peaks.
+
+\item \mmname{Force grouping window} - use default window even if FWHM value is known.
+
+\end{itemize}
+\mmtask{To open deconvolution tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{i7f12527cd9} button from the panel toolbar or choose \mmmenu{Processing \mmto Deconvolution} from the main menu.\end{mmtaskbody}
+
+\mmtask{To deconvolute data:}
+\begin{mmtaskbody}Specify all the parameters and press \mmmenu{Apply} button. New document with deconvoluted peak list will be generated.\end{mmtaskbody}
+
+\begin{mmtip}Use \mmname{Spectrum Generator} tool to make artificial mass spectrum from deconvoluted peak list.\end{mmtip}
+
+\begin{mmtip}Use \mmname{Label Envelope} tool to manually label peak clusters which are hard to process automatically.\end{mmtip}
+
+\begin{mmnote}Please note that peaks’ charge state must be set prior to deconvolution. Use either automatic peak picking followed by deisotoping or manually set charge in Peak Editor.\end{mmnote}
+
+\section{Batch Processing}
+
+In order to save time, you can apply same processing steps to multiple documents at once using \mmname{Batch } \mmname{Processing} tool.
+
+% ---- page 47 ----
+\mmfigure{0.58}{figures/p047-1}
+\mmcaption{Batch Processing tool.}
+
+\mmtask{To open batch processing tool:}
+\begin{mmtaskbody}Press \mmicon{i38be3a87ce} button from the main toolbar, then press \mmicon{i1caa534362} button from the panel toolbar or choose \mmmenu{Processing \mmto Batch Processing} from the main menu.\end{mmtaskbody}
+
+\mmtask{To apply processing to multiple documents:}
+\begin{mmtaskbody}Select documents to be processed, check all the processing steps and press \mmmenu{Apply} button.\end{mmtaskbody}
+
+\begin{mmtip}To prevent double baseline correction, double smoothing or double deisotoping, these options are disabled if corresponding processing step is checked in \mmname{Peak Picking} panel. However, please note that for \mmname{Peak Picking }tool, baseline correction and smoothing is applied only temporarily.\end{mmtip}
+
+\section{Utilities}
+
+\subsection*{Swap Data}
+
+For \mmname{ASCII XY} and some \mmname{mzXML} documents \mmname{mMass} is unable to determine whether document contains line spectrum points or just centroides of peaks and chooses line spectrum as default. If this decision isn’t correct you can swap the data between line spectrum and peak list.
+
+\mmtask{To swap data between spectrum and peak list:}
+\begin{mmtaskbody}Choose \mmmenu{Processing \mmto Swap Data} from the main menu.\end{mmtaskbody}
+
+% ---- page 48 ----
