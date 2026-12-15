@@ -16,20 +16,16 @@
 # -------------------------------------------------------------------------
 
 # load main config and libs
-# gy addition for paths
 import sys
 import os
-#sys.path.append('D:/Documents/mMass-gySources')
-#sys.path.append('D:/Documents/mMass-gySources/gui')
-#sys.path.append('D:/Documents/mMass-gySources/mspy')
 
-#sys.path.append(os.path.realpath(os.path.join(os.path.dirname(__file__),'gui')))
-#sys.path.append(os.path.realpath(os.path.join(os.path.dirname(__file__),'mspy')))
-#sys.path.insert(0, './gui')
-sys.path.insert(0, './mspy')
+# make gui and mspy importable however mmass.py is started (from another
+# directory, a launcher, a symlink); mspy uses package-relative imports,
+# so only the folder holding both is needed on the path
+APP_DIR = os.path.dirname(os.path.realpath(__file__))
+if APP_DIR not in sys.path:
+    sys.path.insert(0, APP_DIR)
 
-
-# end gy
 import gui.config
 import gui.libs
 
@@ -139,8 +135,8 @@ class TCPServerHandler(socketserver.BaseRequestHandler):
     def handle(self):
         
         # get command
-        command = self.request.recv(1024)
-        self.request.sendall("Command received...\n")
+        command = self.request.recv(4096).decode('utf-8', 'replace')
+        self.request.sendall(b"Command received...\n")
         
         # raise main app frame
         self.server.app.Raise()
@@ -152,27 +148,32 @@ class TCPServerHandler(socketserver.BaseRequestHandler):
     
 
 
-if __name__ == '__main__':
+def main():
+    """Start mMassX, or hand the file to an already running instance."""
     
+    global server
     server = None
     
     # use server
     if gui.config.main['useServer'] and sys.platform != 'darwin':
         
-        # init server params
-        HOST = socket.gethostname()
+        # init server params; local connections only
+        HOST = '127.0.0.1'
         PORT = gui.config.main['serverPort']
         
-        # get command
+        # get command; paths are made absolute because the running
+        # instance may have a different working directory
         command = ''
         if len(sys.argv) > 1:
             command = sys.argv[-1]
+            if command.lower() not in ('exit', 'quit') and os.path.exists(command):
+                command = os.path.abspath(command)
         
         # try to connect to existing server
         try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             sock.connect((HOST, PORT))
-            sock.sendall(command)
+            sock.sendall(command.encode('utf-8'))
             sock.close()
             sys.exit()
         
@@ -182,8 +183,7 @@ if __name__ == '__main__':
             server = TCPServer((HOST, PORT), TCPServerHandler)
             server.server_bind()
             server.server_activate()
-            server_thread = threading.Thread(target=server.serve_forever)
-            server_thread.setDaemon(True)
+            server_thread = threading.Thread(target=server.serve_forever, daemon=True)
             server_thread.start()
             
             app = mMass(0)
@@ -193,3 +193,9 @@ if __name__ == '__main__':
     else:
         app = mMass(0)
         app.MainLoop()
+
+
+server = None
+
+if __name__ == '__main__':
+    main()

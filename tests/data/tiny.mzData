@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mzData version="1.05" accessionNumber="tiny">
+  <description><admin><sampleName>tiny</sampleName></admin></description>
+  <spectrumList count="1">
+    <spectrum id="1">
+      <spectrumDesc>
+        <spectrumSettings>
+          <acqSpecification spectrumType="discrete" methodOfCombination="sum" count="1"/>
+          <spectrumInstrument msLevel="1" mzRangeStart="1046.5" mzRangeStop="1048.6"/>
+        </spectrumSettings>
+      </spectrumDesc>
+      <mzArrayBinary><data precision="64" endian="little" length="3">5IOezSpakECGONbFLV6QQKabxCAwYpBA</data></mzArrayBinary>
+      <intenArrayBinary><data precision="64" endian="little" length="3">AAAAAAAAWUAAAAAAAABOQAAAAAAAADRA</data></intenArrayBinary>
+    </spectrum>
+  </spectrumList>
+</mzData>

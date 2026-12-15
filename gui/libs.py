@@ -27,12 +27,15 @@ from . import config
 import mspy
 
 
-# ENSURE DEFAULT LIBS ARE AVAILABLE AFTER MAC INSTALLATION
-# --------------------------------------------------------
-if sys.platform == 'darwin':
+# ENSURE DEFAULT LIBS ARE AVAILABLE IN THE USER'S CONFIG FOLDER
+# -------------------------------------------------------------
+# on macOS and Linux the config folder is per user (~/Library/Application
+# Support/mMass, ~/.mmass); start it from the shipped libraries so that,
+# e.g., Compounds Search does not open with an empty compound library
+if os.path.realpath(config.confdir) != os.path.realpath(config.defaultConfdir):
     for item in ('monomers.xml', 'modifications.xml', 'enzymes.xml', 'presets.xml', 'references.xml', 'compounds.xml', 'mascot.xml'):
         if not os.path.exists(os.path.join(config.confdir, item)):
-            try: shutil.copyfile(os.path.join('configs', item), os.path.join(config.confdir, item))
+            try: shutil.copyfile(os.path.join(config.defaultConfdir, item), os.path.join(config.confdir, item))
             except: pass
 
 

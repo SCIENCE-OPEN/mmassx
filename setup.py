@@ -1,12 +1,20 @@
-import sys
-from gui.config import version, nightbuild
+# Builds mMassX.
+#
+# A normal build (pip install ., python -m build) compiles the mspy
+# calculations C extension and installs the mmassx command; the package
+# metadata is in pyproject.toml.
+#
+# The older platform bundles are kept: `python setup.py py2exe` on
+# Windows (the release .exe is now built with PyInstaller, see
+# mmassx.spec) and `python setup.py py2app` on macOS.
 
-# make version label
-if nightbuild:
-    version = '%s (%s)' % (version, nightbuild)
+import sys
 
 # make win32 distribution
-if sys.platform == 'win32':
+if 'py2exe' in sys.argv:
+    from gui.config import version, nightbuild
+    if nightbuild:
+        version = '%s (%s)' % (version, nightbuild)
     #from distutils.core import setup
     from setuptools import setup
     import py2exe
@@ -58,7 +66,10 @@ if sys.platform == 'win32':
 
 
 # make OSX distribution
-if sys.platform == 'darwin':
+elif 'py2app' in sys.argv:
+    from gui.config import version, nightbuild
+    if nightbuild:
+        version = '%s (%s)' % (version, nightbuild)
     from setuptools import setup
     import py2app
     
@@ -148,4 +159,24 @@ if sys.platform == 'darwin':
         license = 'GNU General Public License',
         options = dict(py2app = py2appOptions),
         data_files = additionalFiles,
+    )
+
+
+# normal build: the C extension; everything else is in pyproject.toml
+else:
+    import numpy
+    from setuptools import setup, Extension
+    
+    # calculations.c includes "arrayobject.h" (needs the numpy/ subfolder)
+    # and that includes "numpy/ndarrayobject.h" (needs its parent)
+    numpyInclude = numpy.get_include()
+    
+    setup(
+        ext_modules = [
+            Extension(
+                'mspy.calculations',
+                sources = ['mspy/calculations.c'],
+                include_dirs = [numpyInclude, numpyInclude + '/numpy'],
+            ),
+        ],
     )

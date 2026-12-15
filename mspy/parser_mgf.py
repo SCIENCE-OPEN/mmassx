@@ -121,7 +121,7 @@ class parseMGF():
             return False
         
         headerPattern = re.compile('^([A-Z]+)=(.+)')
-        pointPattern = re.compile('[ \t]?')
+        pointPattern = re.compile('[ \t]+')
         currentID = None
         
         # parse each line

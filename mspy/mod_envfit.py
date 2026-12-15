@@ -405,7 +405,7 @@ class envfit():
             
             niter += 1
             delta = solveLinEq(alpha+l*numpy.diagonal(alpha)*id,-0.5*numpy.array(chisq[1]))
-            next_params = map(lambda a,b: a+b, params, delta)
+            next_params = numpy.add(params, delta)
             
             for x in range(len(next_params)):
                 if next_params[x] < 0.:
@@ -448,8 +448,8 @@ class envfit():
             for i in range(cycles):
                 p_deriv = cycles*[0]
                 p_deriv[i] = models[i][x]
-                deriv = map(lambda a,b: a+b, deriv, p_deriv)
-            chisq_deriv = map(lambda a,b: a+b, chisq_deriv, map(lambda x,f=differences[x]*2:f*x, deriv))
+                deriv = [a+b for a, b in zip(deriv, p_deriv)]
+            chisq_deriv = [a + differences[x]*2*b for a, b in zip(chisq_deriv, deriv)]
             
             d = numpy.array(deriv)
             alpha = alpha + d[:,numpy.newaxis]*d

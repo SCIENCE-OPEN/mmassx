@@ -483,7 +483,7 @@ class sortListCtrl(wx.ListCtrl):
             return
         
         # update each row
-        for row in xrange(self.GetItemCount()):
+        for row in range(self.GetItemCount()):
             if row % 2:
                 self.SetItemBackgroundColour(row, self._altColour)
             else:

@@ -2,6 +2,10 @@
 import sys
 from PyInstaller.utils.hooks import collect_submodules
 
+# the version is set once, in gui/config.py
+sys.path.insert(0, SPECPATH)
+from gui.config import version
+
 block_cipher = None
 
 # Collect all submodules from mspy in case of dynamic imports
@@ -47,7 +51,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='mmassx-6.0.1',
+    name='mmassx-%s' % version,
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

@@ -6,6 +6,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 ![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FSCIENCE-OPEN%2Fmmassx&label=Visitors&icon=suit-heart-fill&color=%23e35d6a)
 [![Build Windows executable](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-windows-executable.yml/badge.svg)](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-windows-executable.yml)
+[![Build Linux AppImage](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-appimage.yml/badge.svg)](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-appimage.yml)
 
 This work continues [gyellen fork](https://github.com/gyellen/mMass), which is based on [xxao original v5.5.0](https://github.com/xxao/mMass).
 
@@ -25,70 +26,78 @@ This work continues [gyellen fork](https://github.com/gyellen/mMass), which is b
 
 ## Requirements
 
-- (Windows) download .exe from the [releases](https://github.com/SCIENCE-OPEN/mmassx/releases) page
+- Windows: nothing, download the .exe (see Installation)
+- Linux (x86_64): nothing, download the AppImage (see Installation); needs a distribution from about 2022 or newer (glibc 2.35, e.g. Ubuntu 22.04)
+- from source, any OS:
+  - python 3.9 or newer
+  - numpy
+  - wxPython 4.1 or newer
+  - a C compiler (for the `mspy` C extension)
+  - (optional, precomputing/using ions cache) joblib
+  - (optional, linux only) distro
+  - (optional, `document.annotationsAsDataFrame()` when scripting) pandas
+  - (dev, tests) pytest
+  - (dev, generating .exe) pyinstaller 6.9.0
+  - (dev, processing KEGG database) httpx 0.28.1
 
-or 
-
-- conda (recommended)
-
-or
-
-- python 3.9.19
-- numPy 1.20.3
-- wxPython 4.1.1
-- wxwidgets 3.1.5
-- pandas 1.3.4
-- (optional, precomputing/using ions cache) joblib 1.5.0
-- (optional, linux only) distro 1.9.0
-- (dev, generating .exe) pyinstaller 6.9.0
-- (dev, processing KEGG database) httpx 0.28.1
+The Windows release is built with python 3.9.19, numpy 1.20.3, wxPython 4.1.1 and wxwidgets 3.1.5 (`build-mmassx.bat`). CI runs the tests on that stack and on current releases.
 
 ## Installation
 
 - (Windows) download .exe from the [releases](https://github.com/SCIENCE-OPEN/mmassx/releases) page or download the latest .exe (may be unstable) from the [action](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-windows-executable.yml) artifacts
 
-or 
-- create new virtual environment or activate virtual environment from file `environment.yml`
+or
+
+- (Linux) download the AppImage from the [releases](https://github.com/SCIENCE-OPEN/mmassx/releases) page or the latest one (may be unstable) from the [action](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-appimage.yml) artifacts, then:
 
 ```
-# new
+$ chmod +x mMassX-*-x86_64.AppImage
+$ ./mMassX-*-x86_64.AppImage
+```
 
+or
+
+- (any OS, from source with conda, recommended for development) create the environment from `environment.yml` and install mMassX into it; this builds the C extension and adds the commands `mmassx` and `mmassx-precompute-ions` (CI checks these steps on Linux)
+
+```
+$ conda env create -f environment.yml
+$ conda activate mmassx
+$ (mmassx) pip install --no-build-isolation --no-deps -e .
+$ (mmassx) python -m pytest
+$ (mmassx) mmassx
+```
+
+or
+
+- (Linux, from source without conda) PyPI has no Linux wheels of wxPython, so use the one from your distribution in a virtual environment that can see it; e.g. Debian or Ubuntu:
+
+```
+$ sudo apt install python3-wxgtk4.0 python3-numpy python3-venv python3-dev gcc
+$ python3 -m venv --system-site-packages ~/.venvs/mmassx
+$ ~/.venvs/mmassx/bin/pip install .
+$ ~/.venvs/mmassx/bin/mmassx
+```
+
+or
+
+- (any OS, the stack the Windows release uses) a conda environment with python 3.9, then build `mspy` in place and run `mmass.py`
+
+```
 $ conda create --prefix ./.mmass_env
 $ conda activate ./.mmass_env
-$ (.mmass_env) conda install python=3.9.19
-$ (.mmass_env) conda install -c conda-forge wxwidgets=3.1.5 wxpython=4.1.1 numpy=1.20.3 pandas=1.3.4
-# (optional) joblib=1.5.0
-# (optional) distro=1.9.0
+$ (.mmass_env) conda install -c conda-forge python=3.9.19 wxwidgets=3.1.5 wxpython=4.1.1 numpy=1.20.3 joblib
+# (Linux) also libtiff=4.4, this wxPython 4.1.1 build needs libtiff.so.5
+# (optional) distro pandas
 # (dev) pyinstaller=6.9.0 httpx=0.28.1
-```
-
-```
-# from `environment.yml`
-
-$ conda env create --prefix .mmass_env -f environment.yml
-$ conda activate .mmass_env/
-```
-
-- build `mspy`
-
-```
-$ cd mspy
-$ rm -rf build
-$ python3 setup.py build_ext --inplace
-```
-
-- configs (use default configs if needed)
-
-```
-$ cp -r configs/* ~/.mmass/
-```
-
-- run or debug in VS Code
-
-```
-$ conda activate ./.mmass_env
+$ (.mmass_env) cd mspy
+$ (.mmass_env) python3 setup.py build_ext --inplace
+$ (.mmass_env) cd ..
 $ (.mmass_env) python3 ./mmass.py
 ```
+
+- configs: on the first start mMassX copies the default libraries (`configs/`) into the user config folder (`~/.mmass` on Linux, `~/Library/Application Support/mMass` on macOS) when they are missing, existing files are left alone; on Windows it uses the `configs` folder next to the program
+
+- `mmass.py` can be started from any directory, e.g. run or debug it in VS Code
 
 ## Contribution guide
 

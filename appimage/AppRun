@@ -1,0 +1,37 @@
+#!/bin/sh
+# AppImage entry point: point Python, GTK and friends at the bundled copies.
+set -e
+
+APPDIR=${APPDIR:-$(dirname "$(readlink -f "$0")")}
+USR=$APPDIR/usr
+LIB=$USR/lib/x86_64-linux-gnu
+
+# Everything that runs host tools (mktemp, sed, ...) comes before
+# LD_LIBRARY_PATH is pointed at the bundle: bundled libraries are older than
+# the host's and break host binaries ("version LIBSYSTEMD_254 not found").
+
+# gdk-pixbuf's loader cache records absolute paths; rewrite them for
+# wherever this AppImage is mounted this time.
+cache_dir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/mmassx-appimage.XXXXXX")
+trap 'rm -rf "$cache_dir"' EXIT
+sed "s|/usr/|$USR/|g" "$LIB/gdk-pixbuf-2.0/2.10.0/loaders.cache" > "$cache_dir/loaders.cache"
+export GDK_PIXBUF_MODULE_FILE=$cache_dir/loaders.cache
+
+export APPIMAGE_ORIG_LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}
+export PATH=$USR/bin:$PATH
+export LD_LIBRARY_PATH=$LIB:$USR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export PYTHONHOME=$USR
+export PYTHONPATH=$USR/lib/python3/dist-packages:$USR/lib/python3.11
+export PYTHONNOUSERSITE=1
+export XDG_DATA_DIRS=$USR/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+
+# GTK / GLib resources, all from the bundle so a host with different
+# versions of these cannot be mixed in.
+export GTK_EXE_PREFIX=$USR
+export GTK_DATA_PREFIX=$USR
+export GTK_PATH=$LIB/gtk-3.0
+export GIO_MODULE_DIR=$LIB/gio/modules
+export GSETTINGS_SCHEMA_DIR=$USR/share/glib-2.0/schemas
+
+# not exec: the trap above removes the loader cache when mMassX exits
+python3 "$USR/lib/mmassx/mmass.py" "$@"

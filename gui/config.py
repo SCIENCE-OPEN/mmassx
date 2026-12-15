@@ -19,22 +19,48 @@
 # load libs
 import sys
 import os
+import re
 import xml.dom.minidom
 
 
 # SET VERSION
 # -----------
 
-version = '5.5.0'
+# the one place the mMassX version is set; the About box, error reports,
+# the update check, setup.py and the PyInstaller spec all read it
+version = '6.0.1'
 nightbuild = ''
+
+
+def parseVersion(text):
+    """Parse '6.0.1' or 'v6.0.1' into a comparable tuple (None if not a version)."""
+    match = re.match(r'^v?(\d+)\.(\d+)\.(\d+)$', str(text).strip())
+    if not match:
+        return None
+    return tuple(int(x) for x in match.groups())
 
 
 # SET CONFIG FOLDER
 # -----------------
 
+# default configuration and libraries shipped with mMassX: the configs
+# folder next to gui/ (source checkout, Windows build, AppImage, Debian
+# package) or, for a pip install, share/mmassx/configs under the prefix
+def _findDefaultConfdir():
+    candidates = (
+        os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), 'configs'),
+        os.path.join(sys.prefix, 'share', 'mmassx', 'configs'),
+    )
+    for path in candidates:
+        if os.path.isdir(path):
+            return path
+    return candidates[0]
+
+defaultConfdir = _findDefaultConfdir()
+
 # set config folder for MAC OS X
 if sys.platform == 'darwin':
-    confdir = 'configs'
+    confdir = defaultConfdir
     support = os.path.expanduser("~/Library/Application Support/")
     userconf = os.path.join(support,'mMass')
     if os.path.exists(support) and not os.path.exists(userconf):
@@ -45,7 +71,7 @@ if sys.platform == 'darwin':
 
 # set config folder for Linux
 elif sys.platform.startswith('linux') or sys.platform.startswith('freebsd'):
-    confdir = 'configs'
+    confdir = defaultConfdir
     home = os.path.expanduser("~")
     userconf = os.path.join(home,'.mmass')
     if os.path.exists(home) and not os.path.exists(userconf):
@@ -578,6 +604,7 @@ links={
     'mMassCite': 'https://github.com/SCIENCE-OPEN/mmassx',
     'mMassDownload': 'https://github.com/SCIENCE-OPEN/mmassx/releases',
     'mMassWhatsNew': 'https://github.com/SCIENCE-OPEN/mmassx/blob/master/changelog.md',
+    'mMassLatestRelease': 'https://api.github.com/repos/SCIENCE-OPEN/mmassx/releases/latest',
     
     'biomedmstools': 'http://ms.biomed.cas.cz/MSTools/',
     'blast': 'http://www.ebi.ac.uk/Tools/blastall/',
@@ -597,26 +624,29 @@ links={
     'uniprot': 'http://www.uniprot.org/',
 }
 
+# links set by mMassX itself, never read from or written to the user's config
+builtinLinks = ('mMassHomepage', 'mMassForum', 'mMassTwitter', 'mMassCite', 'mMassDownload', 'mMassWhatsNew', 'mMassLatestRelease')
+
 replacements={
     'sequences':{
         'general':{
-            'pattern': '^([A-Z0-9_]+[\.0-9]*)$',
+            'pattern': r'^([A-Z0-9_]+[\.0-9]*)$',
             'url': 'http://www.ncbi.nlm.nih.gov/protein/%s',
         },
         'gi':{
-            'pattern': '^gi\|?([0-9]+[\.0-9]*)$',
+            'pattern': r'^gi\|?([0-9]+[\.0-9]*)$',
             'url': 'http://www.ncbi.nlm.nih.gov/protein/%s',
         },
         'gb':{
-            'pattern': '^gb\|?([A-Z]{3}[0-9]{5}[\.0-9]*)$',
+            'pattern': r'^gb\|?([A-Z]{3}[0-9]{5}[\.0-9]*)$',
             'url': 'http://www.ncbi.nlm.nih.gov/protein/%s',
         },
         'sp':{
-            'pattern': '^sp\|?([A-Z][A-Z0-9]+)$',
+            'pattern': r'^sp\|?([A-Z][A-Z0-9]+)$',
             'url': 'http://www.uniprot.org/uniprot/%s',
         },
         'ref':{
-            'pattern': '^ref\|?([A-Z]{2}_[0-9]+[\.0-9]*)$',
+            'pattern': r'^ref\|?([A-Z]{2}_[0-9]+[\.0-9]*)$',
             'url': 'http://www.ncbi.nlm.nih.gov/protein/%s',
         },
     },
@@ -875,7 +905,7 @@ def loadConfig(path=os.path.join(confdir, 'config.xml')):
         for linkTag in linkTags:
             name = linkTag.getAttribute('name')
             value = linkTag.getAttribute('value')
-            if name not in ('mMassHomepage', 'mMassForum', 'mMassTwitter', 'mMassCite', 'mMassDownload', 'mMassWhatsNew'):
+            if name not in builtinLinks:
                 links[name] = value
 # ----
 
@@ -1335,7 +1365,7 @@ def saveConfig(path=os.path.join(confdir, 'config.xml')):
     # links
     buff += '  <links>\n'
     for name in links:
-        if name not in ('mMassHomepage', 'mMassForum', 'mMassTwitter', 'mMassCite', 'mMassDownload', 'mMassWhatsNew'):
+        if name not in builtinLinks:
             buff += '    <link name="%s" value="%s" />\n' % (_escape(name), _escape(links[name]))
     buff += '  </links>\n\n'
     

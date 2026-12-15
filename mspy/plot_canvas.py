@@ -30,6 +30,11 @@ import numpy
 # (in this module, in plot_objects.py, and in gui/panel_documents.py)
 # and passes the results straight into wx.DC draw calls, so coerce
 # them once at the wx.DC method level rather than at every call site.
+#
+# The point-list methods are worse: wxPython 4.2 does not reject a list
+# or numpy array of float points, it silently draws nothing. The spectrum
+# profile is such an array, so without this the spectrum trace never
+# appeared. Their point list is converted to an integer array.
 def _patch_wx_dc_for_numpy_coords():
     methods = ('DrawLine', 'DrawText', 'DrawRotatedText', 'DrawPoint',
                'DrawCircle', 'DrawRectangle', 'DrawEllipse')
@@ -41,6 +46,16 @@ def _patch_wx_dc_for_numpy_coords():
                 return original(self, *args, **kwargs)
             return wrapper
         setattr(wx.DC, name, make_wrapper(original))
+
+    for name in ('DrawLines', 'DrawPolygon', 'DrawSpline'):
+        original = getattr(wx.DC, name)
+        def make_points_wrapper(original):
+            def wrapper(self, points, *args, **kwargs):
+                if len(points) and not isinstance(points[0], wx.Point):
+                    points = numpy.asarray(points, dtype=float).astype(numpy.int32)
+                return original(self, points, *args, **kwargs)
+            return wrapper
+        setattr(wx.DC, name, make_points_wrapper(original))
 
 _patch_wx_dc_for_numpy_coords()
 
@@ -147,14 +162,57 @@ class canvas(wx.Window):
     
     
     def onPaint(self, evt):
-        """Repaint plot."""
-        
-        # clear cursor tracker
-        if self.mouseTracker:
-            self.drawMouseTracker()
-        
-        # draw buffer to screen
-        dc = wx.BufferedPaintDC(self, self.plotBuffer)
+        """Repaint plot: the clean plot buffer, then the current mouse overlay."""
+
+        # the overlay goes on a temporary buffer, never on plotBuffer itself,
+        # so plotBuffer always holds the plot alone
+        dc = wx.BufferedPaintDC(self)
+        dc.DrawBitmap(self.plotBuffer, 0, 0)
+        self.drawOverlay(dc)
+    # ----
+
+
+    def refreshOverlay(self):
+        """Repaint the window so the mouse overlay matches the current state.
+
+        Mouse trackers used to be drawn straight onto the window with XOR
+        (wx.INVERT, Blit with wx.EQUIV) and erased by drawing them again.
+        wxWidgets 3.2 on GTK 3 (wxPython 4.2) ignores those raster operations,
+        so nothing was ever erased and every cursor label stayed on screen.
+        Now every overlay is drawn in onPaint, on top of a copy of the plot
+        buffer, from the current mouse state; this works on every platform,
+        including Wayland and macOS, where drawing outside paint events is
+        not supported."""
+
+        self.Refresh(eraseBackground=False)
+        self.Update()
+    # ----
+
+
+    def drawOverlay(self, dc):
+        """Draw the mouse tracker or the tool being dragged, if any."""
+
+        if self.lastDraw is None:
+            return
+
+        # tool being dragged
+        painters = {
+            'zoom': self.drawZoomBox,
+            'point': self.drawPointTracker,
+            'isotopes': self.drawIsotopeRuler,
+            'rectangle': self.drawSelectionRect,
+            'range': self.drawSelectionRange,
+            'distance': self.drawDistanceTracker,
+        }
+        if self.mouseEvent in painters and self.draggingStart:
+            painters[self.mouseEvent](dc)
+
+        # mouse tracker
+        elif self.mouseTracker:
+            if self.mouseFn == 'cross':
+                self.drawCursorTracker(dc)
+            elif self.mouseFn == 'isotoperuler':
+                self.drawIsotopeRuler(dc)
     # ----
     
     
@@ -335,10 +393,13 @@ class canvas(wx.Window):
         # reset mouse event flag
         if self.mouseEvent in ('LOut', 'zoom', 'point', 'isotopes', 'rectangle', 'range', 'distance', 'xShift', 'yShift'):
             self.mouseEvent = False
-            
+
             # show point tracker
             if self.getCursorLocation() == 'plot':
                 self.drawMouseTracker()
+
+            # remove the finished tool from the screen
+            self.refreshOverlay()
     # ----
     
     
@@ -455,10 +516,13 @@ class canvas(wx.Window):
         # reset mouse event flag
         if self.mouseEvent in ('ROut', 'zoom', 'xScale', 'yScale'):
             self.mouseEvent = False
-            
+
             # show point tracker
             if self.getCursorLocation() == 'plot':
                 self.drawMouseTracker()
+
+            # remove the finished tool from the screen
+            self.refreshOverlay()
     # ----
     
     
@@ -1500,26 +1564,26 @@ class canvas(wx.Window):
     def drawMouseTracker(self):
         """Draw selected mouse tracker."""
         
-        # draw default cross tracker
-        if self.mouseFn == 'cross':
-            self.drawCursorTracker()
-        
-        # draw isotope ruler
-        elif self.mouseFn == 'isotoperuler':
-            self.drawIsotopeRuler()
-        
         # no tracker set
-        else:
+        if self.mouseFn not in ('cross', 'isotoperuler'):
             return
-        
-        # set current state
+
+        # set current state, then show it; each call toggles the tracker
         self.mouseTracker = not self.mouseTracker
+        if self.mouseFn == 'isotoperuler':
+            self.drawIsotopeRuler()
+        else:
+            self.drawCursorTracker()
     # ----
-    
-    
-    def drawCursorTracker(self):
-        """Draw cursor tracker"""
-        
+
+
+    def drawCursorTracker(self, dc=None):
+        """Draw cursor tracker onto dc, or without dc, repaint the overlay."""
+
+        if dc is None:
+            self.refreshOverlay()
+            return
+
         # get plot coords
         x = self.cursorPosition[2]
         y = self.cursorPosition[3]
@@ -1541,18 +1605,13 @@ class canvas(wx.Window):
             maxYGel += 1
         
         # draw tracker lines
-        dc = wx.ClientDC(self)
-        #dc.BeginDrawing()
         dc.SetPen(wx.Pen(wx.BLACK))
-        dc.SetLogicalFunction(wx.INVERT)
-        
+
         dc.DrawLine(x, minYPlot, x, maxYPlot)
         dc.DrawLine(minXPlot, y, maxXPlot, y)
         if self.properties['showGel']:
             dc.DrawLine(x, minYGel, x, maxYGel)
-        
-        dc.SetLogicalFunction(wx.COPY)
-        
+
         # draw position text
         if self.properties['showCurXPos'] or self.properties['showCurYPos']:
             
@@ -1582,27 +1641,30 @@ class canvas(wx.Window):
             
             # draw text
             if self.properties['showCurXPos'] and self.properties['showCurYPos']:
-                self.drawInvertedText(dc, xText, x, y1, self.properties['axisFont'])
-                self.drawInvertedText(dc, yText, x, y2, self.properties['axisFont'])
+                self.drawOverlayText(dc, xText, x, y1, self.properties['axisFont'])
+                self.drawOverlayText(dc, yText, x, y2, self.properties['axisFont'])
             elif self.properties['showCurXPos']:
-                self.drawInvertedText(dc, xText, x, y1, self.properties['axisFont'])
+                self.drawOverlayText(dc, xText, x, y1, self.properties['axisFont'])
             elif self.properties['showCurYPos']:
-                self.drawInvertedText(dc, yText, x, y1, self.properties['axisFont'])
+                self.drawOverlayText(dc, yText, x, y1, self.properties['axisFont'])
         
         #dc.EndDrawing()
     # ----
     
     
-    def drawDistanceTracker(self):
-        """Draw distance tracker."""
-        
+    def drawDistanceTracker(self, dc=None):
+        """Draw distance tracker onto dc, or without dc, repaint the overlay."""
+
         # check cursor position
         if self.getCursorLocation() != 'plot':
             return
-        
+
         # hide cursor
-        self.SetCursor(wx.Cursor(wx.CURSOR_BLANK))
-        
+        if dc is None:
+            self.SetCursor(wx.Cursor(wx.CURSOR_BLANK))
+            self.refreshOverlay()
+            return
+
         # get screen coordinations
         x1 = self.draggingStart[2]
         y1 = self.draggingStart[3]
@@ -1625,11 +1687,8 @@ class canvas(wx.Window):
             maxY -= 1
         
         # draw tracker
-        dc = wx.ClientDC(self)
-        #dc.BeginDrawing()
-        dc.SetLogicalFunction(wx.INVERT)
         dc.SetPen(wx.Pen(wx.BLACK))
-        
+
         if self.mouseFnLMB == 'xDistance':
             dc.DrawLine(x1, minY, x1, maxY)
             if x1 != x2:
@@ -1641,10 +1700,7 @@ class canvas(wx.Window):
             if y1 != y2:
                 dc.DrawLine(minX, y2, maxX, y2)
                 dc.DrawLine(x2, y1, x2, y2)
-        
-        dc.SetLogicalFunction(wx.COPY)
-        #dc.EndDrawing()
-        
+
         # draw diff text
         if self.properties['showCurDistance']:
             
@@ -1676,24 +1732,28 @@ class canvas(wx.Window):
                 y = y2 + 2
             
             # draw text
-            self.drawInvertedText(dc, distance, x, y, self.properties['axisFont'])
+            self.drawOverlayText(dc, distance, x, y, self.properties['axisFont'])
     # ----
     
     
-    def drawPointTracker(self):
-        """Draw point tracker - follow the main plot"""
-        
+    def drawPointTracker(self, dc=None):
+        """Draw point tracker (follows the main plot) onto dc, or without dc,
+        repaint the overlay."""
+
         # check cursor position
         if self.getCursorLocation() != 'plot':
             return
-        
+
         # check current object
         if self.currentObject is None:
             return
-        
+
         # hide cursor
-        self.SetCursor(wx.Cursor(wx.CURSOR_BLANK))
-        
+        if dc is None:
+            self.SetCursor(wx.Cursor(wx.CURSOR_BLANK))
+            self.refreshOverlay()
+            return
+
         # get X coordinations
         x = self.cursorPosition[2]
         y = self.cursorPosition[3]
@@ -1704,10 +1764,7 @@ class canvas(wx.Window):
         currentY = self.getPoint(x, coord='screen')
         
         # draw tracker lines
-        dc = wx.ClientDC(self)
-        #dc.BeginDrawing()
         dc.SetPen(wx.Pen(wx.BLACK))
-        dc.SetLogicalFunction(wx.INVERT)
         if wx.Platform == '__WXMAC__':
             dc.DrawLine(x, minY, x, maxY-1)
             if currentY:
@@ -1716,9 +1773,7 @@ class canvas(wx.Window):
             if currentY:
                 dc.DrawLine(x, minY, x, maxY)
                 dc.DrawLine(x-5, currentY[1], x+6, currentY[1])
-        dc.SetLogicalFunction(wx.COPY)
-        #dc.EndDrawing()
-        
+
         # draw x position text
         if self.properties['showCurXPos']:
             
@@ -1739,13 +1794,14 @@ class canvas(wx.Window):
                 y = self.plotCoords[1]
             
             # draw text
-            self.drawInvertedText(dc, text, x, y, self.properties['axisFont'])
+            self.drawOverlayText(dc, text, x, y, self.properties['axisFont'])
     # ----
     
     
-    def drawIsotopeRuler(self):
-        """Draw charge ruler."""
-        
+    def drawIsotopeRuler(self, dc=None):
+        """Draw charge ruler onto dc, or without dc, update the isotope
+        positions and repaint the overlay."""
+
         # check cursor position
         if self.getCursorLocation() != 'plot':
             return
@@ -1796,13 +1852,15 @@ class canvas(wx.Window):
                 isotopes.append((isotope, intensity))
             
             mz += diff
-        
+
+        # without dc only repaint; the paint handler calls back with its dc
+        if dc is None:
+            self.refreshOverlay()
+            return
+
         # set pen
-        dc = wx.ClientDC(self)
-        #dc.BeginDrawing()
-        dc.SetLogicalFunction(wx.INVERT)
         dc.SetPen(wx.Pen(wx.BLACK))
-        
+
         # draw lines
         for i, isotope in enumerate(isotopes):
             if i == 0 or not isotope[1]:
@@ -1811,15 +1869,12 @@ class canvas(wx.Window):
                 dc.DrawLine(isotope[0], minYGel, isotope[0], maxYGel)
         
         # draw circles
-        if wx.Platform != '__WXMAC__':
-            dc.SetPen(wx.TRANSPARENT_PEN)
-            dc.SetBrush(wx.Brush(wx.BLACK))
+        dc.SetPen(wx.TRANSPARENT_PEN)
+        dc.SetBrush(wx.Brush(wx.BLACK))
         for i, isotope in enumerate(isotopes):
             if isotope[1]:
                 dc.DrawCircle(isotope[0], isotope[1], 4)
-        
-        dc.SetLogicalFunction(wx.COPY)
-        
+
         # draw position text
         if self.properties['showCurCharge']:
             chargeText = str(self.currentCharge)
@@ -1837,15 +1892,19 @@ class canvas(wx.Window):
                 y += textSize[1] + 10
             
             # draw text
-            self.drawInvertedText(dc, chargeText, x, y, self.properties['axisFont'])
+            self.drawOverlayText(dc, chargeText, x, y, self.properties['axisFont'])
         
         #dc.EndDrawing()
     # ----
     
     
-    def drawZoomBox(self):
-        """Draw zoom-box"""
-        
+    def drawZoomBox(self, dc=None):
+        """Draw zoom-box onto dc, or without dc, repaint the overlay."""
+
+        if dc is None:
+            self.refreshOverlay()
+            return
+
         # get coordinations
         minX = self.draggingStart[2]
         minY = self.draggingStart[3]
@@ -1872,13 +1931,11 @@ class canvas(wx.Window):
             minYGel = minYPlot - (8 * self.printerScale['drawings'])
             maxYGel = minYGel - self.gelsCount * self.properties['gelHeight']
         
-        # set canvas and pen
-        dc = wx.ClientDC(self)
-        #dc.BeginDrawing()
+        # set canvas and pen; a translucent fill needs a graphics context
+        dc = wx.GCDC(dc)
         dc.SetPen(wx.Pen(wx.BLACK))
-        dc.SetBrush(wx.Brush(wx.WHITE, wx.SOLID))
-        dc.SetLogicalFunction(wx.INVERT)
-        
+        dc.SetBrush(wx.Brush(wx.Colour(0, 0, 0, 40), wx.SOLID))
+
         # draw clasic zoom box
         if self.properties['zoomAxis'] == 'xy':
             dc.DrawRectangle(minX, minY, maxX - minX, maxY-minY)
@@ -1896,16 +1953,16 @@ class canvas(wx.Window):
             minYGel += self.printerScale['drawings']
             maxYGel -= self.printerScale['drawings']
             dc.DrawRectangle(minX, maxYGel, maxX - minX, minYGel-maxYGel)
-        
-        # resset canvas and pen
-        dc.SetLogicalFunction(wx.COPY)
-        #dc.EndDrawing()
     # ----
     
     
-    def drawSelectionRect(self):
-        """Draw selection rectangle"""
-        
+    def drawSelectionRect(self, dc=None):
+        """Draw selection rectangle onto dc, or without dc, repaint the overlay."""
+
+        if dc is None:
+            self.refreshOverlay()
+            return
+
         # get coordinations
         x1 = self.draggingStart[2]
         y1 = self.draggingStart[3]
@@ -1927,20 +1984,19 @@ class canvas(wx.Window):
         height = y2 - y1
         
         # draw tracker lines
-        dc = wx.ClientDC(self)
-        #dc.BeginDrawing()
-        dc.SetLogicalFunction(wx.INVERT)
         dc.SetPen(wx.Pen(wx.BLACK))
         dc.SetBrush(wx.Brush(wx.BLACK, wx.TRANSPARENT))
         dc.DrawRectangle(x1, y1, width, height)
-        dc.SetLogicalFunction(wx.COPY)
-        #dc.EndDrawing()
     # ----
-    
-    
-    def drawSelectionRange(self):
-        """Draw selection range line"""
-        
+
+
+    def drawSelectionRange(self, dc=None):
+        """Draw selection range line onto dc, or without dc, repaint the overlay."""
+
+        if dc is None:
+            self.refreshOverlay()
+            return
+
         # get coordinations
         x1 = self.draggingStart[2]
         y1 = self.draggingStart[3]
@@ -1956,9 +2012,6 @@ class canvas(wx.Window):
             x1, x2 = x2, x1
         
         # draw tracker lines
-        dc = wx.ClientDC(self)
-        #dc.BeginDrawing()
-        dc.SetLogicalFunction(wx.INVERT)
         dc.SetPen(wx.Pen(wx.BLACK))
         dc.SetBrush(wx.Brush(wx.BLACK, wx.TRANSPARENT))
         if wx.Platform == '__WXMAC__':
@@ -1969,8 +2022,6 @@ class canvas(wx.Window):
             dc.DrawLine(x1, y1-3, x1, y1+3)
             dc.DrawLine(x1+1, y1, x2, y1)
             dc.DrawLine(x2, y1-3, x2, y1+3)
-        dc.SetLogicalFunction(wx.COPY)
-        #dc.EndDrawing()
     # ----
     
     
@@ -2006,38 +2057,13 @@ class canvas(wx.Window):
     # ----
     
     
-    def drawInvertedText(self, dc, text, x, y, font):
-        """Special function for drawing inverted text"""
+    def drawOverlayText(self, dc, text, x, y, font):
+        """Draw tracker text in black, on a transparent background."""
         
-        # init dc
-        textDC = wx.MemoryDC()
-        textDC.SetFont(font)
-        
-        # get size (get from dc - textDC does not work under Mac)
         dc.SetFont(font)
-        size = dc.GetTextExtent(text)
-        
-        # make tmp bitmap
-        tmpBuffer = wx.Bitmap(size[0], size[1])
-        textDC.SelectObject(tmpBuffer)
-        
-        # draw under mac
-        if wx.Platform == '__WXMAC__':
-            textDC.SetTextForeground(wx.WHITE)
-            textDC.SetLogicalFunction(wx.INVERT)
-            text#dc.BeginDrawing()
-            textDC.DrawText(text, 0, 0)
-            text#dc.EndDrawing()
-            textDC.SetLogicalFunction(wx.COPY)
-            dc.Blit(x, y, size[0], size[1], textDC, 0, 0, wx.INVERT)
-        
-        # draw under others
-        else:
-            textDC.Clear()
-            text#dc.BeginDrawing()
-            textDC.DrawText(text, 0, 0)
-            text#dc.EndDrawing()
-            dc.Blit(x, y, size[0], size[1], textDC, 0, 0, wx.EQUIV)
+        dc.SetTextForeground(wx.BLACK)
+        dc.SetBackgroundMode(wx.TRANSPARENT)
+        dc.DrawText(text, x, y)
     # ----
     
     
@@ -2284,9 +2310,12 @@ class canvas(wx.Window):
         
         # reset mouse event flag
         self.mouseEvent = False
-        
+
         # reset drgging start
         self.draggingStart = False
+
+        # remove the escaped tool from the screen
+        self.refreshOverlay()
     # ----
     
     

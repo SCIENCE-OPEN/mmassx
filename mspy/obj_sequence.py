@@ -120,11 +120,31 @@ class sequence:
     
     
     def __getitem__(self, i):
+        """Get monomer at index, or a new sequence object for a slice."""
+        
+        if isinstance(i, slice):
+            if i.step not in (None, 1):
+                raise ValueError('Sequence slices do not support a step!')
+            
+            # same index handling as Python 2 __getslice__, which this
+            # replaces: omitted bounds mean the ends, negative bounds
+            # count from the end, and stop <= start wraps for cyclic
+            # sequences
+            length = len(self.chain)
+            start = 0 if i.start is None else i.start
+            stop = length if i.stop is None else i.stop
+            if start < 0:
+                start += length
+            if stop < 0:
+                stop += length
+            
+            return self._slice(start, stop)
+        
         return self.chain[i]
     # ----
     
     
-    def __getslice__(self, start, stop):
+    def _slice(self, start, stop):
         """Get slice of the sequence."""
         
         # check slice
@@ -155,7 +175,7 @@ class sequence:
                 peptide.modifications.append(mod)
             elif mod[1] == 'cTerm' and (stop == -1 or stop == len(parent)):
                 peptide.modifications.append(mod)
-            elif type(mod[1]) in (str, unicode) and mod[1] in peptide.chain:
+            elif type(mod[1]) in (str,) and mod[1] in peptide.chain:
                 peptide.modifications.append(mod)
             elif type(mod[1]) == int:
                 if start <= mod[1] < stop:
@@ -170,7 +190,7 @@ class sequence:
         
         # add labels
         for mod in parent.labels:
-            if type(mod[1]) in (str, unicode) and mod[1] in peptide.chain:
+            if type(mod[1]) in (str,) and mod[1] in peptide.chain:
                 peptide.labels.append(mod)
             elif type(mod[1]) == int:
                 if start <= mod[1] < stop:
@@ -364,7 +384,7 @@ class sequence:
         mods = self.modifications + self.labels
         for name, position, state in mods:
             multi = 1
-            if type(position) in (str, unicode) and position !='' and not position in ('nTerm', 'cTerm'):
+            if type(position) in (str,) and position !='' and not position in ('nTerm', 'cTerm'):
                 multi = self.chain.count(position)
             for el, count in blocks.modifications[name].composition.items():
                 if el in self._composition:
@@ -751,7 +771,7 @@ class sequence:
     def indexes(self):
         """Calculate parent indexes from sequence history."""
         
-        ranges = range(self.history[0][1], self.history[0][2])
+        ranges = list(range(self.history[0][1], self.history[0][2]))
         for item in self.history[1:]:
             if item[0] == 'slice':
                 ranges = ranges[item[1] : item[2]]
@@ -984,7 +1004,7 @@ class sequence:
             elif x in ('nTerm', 'cTerm'):
                 if count > maxMods:
                     return False
-            elif type(x) in (str, unicode):
+            elif type(x) in (str,):
                 available = chain.count(x)
                 for y in positions:
                     if type(y) == int and chain[y] == x:

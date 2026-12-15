@@ -571,7 +571,8 @@ class peaklist:
         # create peak from list/tuple of exactly two floats
         elif isinstance(item, (list, tuple)) and len(item) == 2:
             mz, ai = item
-            if type(mz) is float and type(ai) is float:
+            # numpy floats count as floats; ints and strings do not
+            if isinstance(mz, (float, numpy.floating)) and isinstance(ai, (float, numpy.floating)):
                 return obj_peak.peak(mz, ai)
             else:
                 raise TypeError("Both values in item must be floats (not int, str, or other types).")
