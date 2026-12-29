@@ -86,10 +86,10 @@ class dlgCompoundLibraries(wx.Dialog):
         """Make GUI elements."""
         
         # make list
-        self.librariesList = wx.ListCtrl(self, -1, size=(760, 190), style=wx.LC_REPORT|wx.LC_SINGLE_SEL)
+        self.librariesList = wx.ListCtrl(self, -1, size=(790, 370), style=wx.LC_REPORT|wx.LC_SINGLE_SEL)
         self.librariesList.SetFont(wx.SMALL_FONT)
         self.librariesList.Bind(wx.EVT_LIST_ITEM_SELECTED, self.onItemSelected)
-        columns = (("library", 250, wx.LIST_FORMAT_LEFT), ("compounds", 90, wx.LIST_FORMAT_RIGHT), ("size", 75, wx.LIST_FORMAT_RIGHT), ("license", 110, wx.LIST_FORMAT_LEFT), ("status", 215, wx.LIST_FORMAT_LEFT))
+        columns = (("library", 280, wx.LIST_FORMAT_LEFT), ("compounds", 90, wx.LIST_FORMAT_RIGHT), ("size", 75, wx.LIST_FORMAT_RIGHT), ("license", 110, wx.LIST_FORMAT_LEFT), ("status", 215, wx.LIST_FORMAT_LEFT))
         for col, (label, width, align) in enumerate(columns):
             self.librariesList.InsertColumn(col, label, align)
             self.librariesList.SetColumnWidth(col, width)

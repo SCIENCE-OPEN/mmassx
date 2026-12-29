@@ -47,6 +47,14 @@ LIBRARIES = [
     'SCIENCE-OPEN/compound-library-chebi-validated-for-mmassx',
     'SCIENCE-OPEN/compound-library-lotus-validated-for-mmassx',
     'SCIENCE-OPEN/compound-library-pubchemlite-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-fungi-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-siderite-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-toxins-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-cyanometdb-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-pfas-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-plastics-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-meteorites-validated-for-mmassx',
+    'SCIENCE-OPEN/compound-library-npatlas-validated-for-mmassx',
     'SCIENCE-OPEN/compound-library-hmdb-validated-for-mmassx',
 ]
 
