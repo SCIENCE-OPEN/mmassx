@@ -61,6 +61,7 @@ def server(monkeypatch, tmp_path):
         files[base + 'test_processed.xml'] = content
         files['/api/datasets/%s/refs' % REPO] = json.dumps({'tags': [{'name': tag} for tag in tags]}).encode()
 
+    publish.files = files
     yield publish
     httpd.shutdown()
     httpd.server_close()
@@ -68,7 +69,7 @@ def server(monkeypatch, tmp_path):
 
 def install(progress=None, revision='main'):
     metadata = compound_libraries.getMetadata(REPO, revision)
-    compound_libraries.install(REPO, revision, metadata, compound_libraries.getLicense(REPO, revision), progress)
+    compound_libraries.install(REPO, revision, metadata, compound_libraries.getLicense(REPO, revision, metadata), progress)
 
 
 def leftovers():
@@ -180,3 +181,83 @@ def test_missing_library_and_no_connection(server, monkeypatch):
     monkeypatch.setattr(compound_libraries, 'SERVER', 'http://127.0.0.1:9')
     with pytest.raises(compound_libraries.LibraryError, match='No connection'):
         compound_libraries.getMetadata(REPO)
+
+
+README = """---
+pretty_name: HMDB compounds validated for mMassX
+tags:
+  - metabolomics
+---
+
+# HMDB compounds validated for mMassX
+
+Derived from the Human Metabolome Database.
+
+| Property | Value |
+|---|---|
+| Source | https://hmdb.ca/ |
+
+## License and attribution
+
+The data originate from HMDB.
+"""
+
+
+def publishWithoutMetadata(files, repo, readme=README, damage=b''):
+    """Publish as compound-libraries-builder does, one file small and one large."""
+    
+    tree = [{'path': 'README.md', 'size': 1, 'oid': '0' * 40}]
+    for name, formula in (('hmdb_metabolites_detected', b'C2H4O2'), ('hmdb_metabolites_expected', b'CH2O2')):
+        content = b'<mMassCompounds version="1.0"><group name="ProcessedGroup"><compound name="x" formula="%s" /></group></mMassCompounds>' % formula
+        item = {'path': name + '_processed.xml', 'size': len(content), 'oid': hashlib.sha1(b'blob %d\0' % len(content) + content).hexdigest()}
+        if name.endswith('expected'):
+            item.update(oid='1' * 40, lfs={'oid': hashlib.sha256(content).hexdigest(), 'size': len(content)})
+        tree.append(item)
+        files['/datasets/%s/resolve/main/%s_processed.xml' % (repo, name)] = content + damage
+    files['/api/datasets/%s/tree/main' % repo] = json.dumps(tree).encode()
+    files['/datasets/%s/resolve/main/README.md' % repo] = readme.encode()
+    files['/datasets/%s/resolve/main/validation_report.json' % repo] = json.dumps(
+        {'validation_date_utc': '2026-12-30T07:40:07+00:00', 'totals': {'accepted': 2}}).encode()
+
+
+HMDB = 'SCIENCE-OPEN/compound-library-hmdb-validated-for-mmassx'
+
+
+def test_library_without_metadata(server):
+    publishWithoutMetadata(server.files, HMDB)
+    metadata = compound_libraries.getMetadata(HMDB)
+    assert (metadata['id'], metadata['title'], metadata['version']) == ('hmdb', 'HMDB compounds', '2026-12-30')
+    assert (metadata['license'], metadata['source']) == ('CC-BY-NC-4.0', 'https://hmdb.ca/')
+    assert metadata['attribution'] == 'The data originate from HMDB.'
+    text = compound_libraries.getLicense(HMDB, 'main', metadata)
+    assert 'https://creativecommons.org/licenses/by-nc/4.0/' in text
+    steps = []
+    compound_libraries.install(HMDB, 'main', metadata, text, lambda done, total: steps.append((done, total)))
+    assert steps[-1][0] == steps[-1][1] == compound_libraries.getSize(metadata)
+    # every file has its own group, and only the one searched in is read
+    assert compound_libraries.getGroupNames()[-2:] == ['HMDB detected', 'HMDB expected']
+    assert compound_libraries.getCompounds('HMDB expected')['x'].expression == 'CH2O2'
+    assert len(compound_libraries._loaded) == 1
+    assert compound_libraries.getInstalled()['hmdb']['groups'] == {'HMDB detected': 1, 'HMDB expected': 1}
+
+
+@pytest.mark.parametrize('lines, expected', [
+    ('license: cc-by-4.0', ('CC-BY-4.0', 'https://creativecommons.org/licenses/by/4.0/')),
+    ('license: other\nlicense_name: other\nlicense_link: https://example.org/terms', ('CC-BY-NC-4.0', 'https://example.org/terms')),
+])
+def test_license_stated_in_readme(server, lines, expected):
+    publishWithoutMetadata(server.files, HMDB, README.replace('tags:', lines + '\ntags:'))
+    metadata = compound_libraries.getMetadata(HMDB)
+    assert (metadata['license'], metadata['license_url']) == expected
+
+
+def test_damaged_file_without_metadata(server):
+    publishWithoutMetadata(server.files, HMDB, damage=b' ')
+    with pytest.raises(compound_libraries.LibraryError, match='damaged'):
+        compound_libraries.install(HMDB, 'main', compound_libraries.getMetadata(HMDB), '')
+    assert compound_libraries.getInstalled() == {}
+    assert leftovers() == []
+
+
+def test_group_names_of_unnamed_groups():
+    assert compound_libraries.getUnnamedGroup('kegg', 'kegg_metabolites_processed.xml') == 'KEGG'

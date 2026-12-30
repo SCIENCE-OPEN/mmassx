@@ -31,6 +31,15 @@ def formatSize(size):
 # ----
 
 
+def openPage(url):
+    """Open web page in the browser."""
+    
+    if url.startswith(('https://', 'http://')):
+        try: webbrowser.open(url, autoraise=1)
+        except: pass
+# ----
+
+
 def formatVersion(revision):
     """Format name of a version for the list of versions."""
     return 'Latest' if revision == compound_libraries.LATEST else revision
@@ -225,9 +234,8 @@ class dlgCompoundLibraries(wx.Dialog):
         
         item = self.getSelected()
         metadata = item and (item['online'] or item['installed'])
-        if metadata and metadata['source'].startswith(('https://', 'http://')):
-            try: webbrowser.open(metadata['source'], autoraise=1)
-            except: pass
+        if metadata:
+            openPage(metadata['source'])
     # ----
     
     
@@ -277,7 +285,7 @@ class dlgCompoundLibraries(wx.Dialog):
             else:
                 # no longer offered, but still here to use or remove
                 self.items.append({'repo': metadata.get('repository'), 'online': None, 'installed': metadata, 'versions': [], 'revision': None, 'error': 'No longer offered.'})
-        self.items = [item for item in self.items if item['installed'] or item['versions']]
+        self.items = [item for item in self.items if item['installed'] or (item['versions'] and not item.get('unpublished'))]
         if refresh:
             self.updateList()
     # ----
@@ -313,7 +321,7 @@ class dlgCompoundLibraries(wx.Dialog):
             metadata = item['online'] or item['installed']
             values = [formatName(item['repo'] or ''), '', '', '', self.getStatus(item)]
             if metadata:
-                size = metadata['files'][compound_libraries.getXMLName(metadata)]['bytes']
+                size = compound_libraries.getSize(metadata)
                 values[:4] = [metadata['title'], '{:,}'.format(metadata['compounds']), formatSize(size), metadata['license']]
             self.librariesList.InsertItem(row, values[0])
             for col in range(1, 5):
@@ -342,7 +350,7 @@ class dlgCompoundLibraries(wx.Dialog):
             lines.append('')
             lines.append('Groups:')
             for group, count in metadata['groups'].items():
-                lines.append('  %s: %s' % (group, '{:,}'.format(count)))
+                lines.append('  %s' % group if count is None else '  %s: %s' % (group, '{:,}'.format(count)))
             if metadata.get('changes'):
                 lines.append('')
                 lines.append('Changes to the source: %s' % metadata['changes'])
@@ -420,6 +428,10 @@ class dlgCompoundLibraries(wx.Dialog):
                 self.callAfter(self.setProgress, 'Looking for libraries...')
                 try:
                     item['versions'] = compound_libraries.getVersions(item['repo'])
+                except compound_libraries.NotPublished:
+                    # left out of the list when all have been looked up
+                    item['error'] = 'Not published yet.'
+                    item['unpublished'] = True
                 except compound_libraries.LibraryError as e:
                     item['error'] = str(e)
                 else:
@@ -455,7 +467,7 @@ class dlgCompoundLibraries(wx.Dialog):
         """Get text of the license."""
         
         try:
-            text = compound_libraries.getLicense(item['repo'], item['revision'])
+            text = compound_libraries.getLicense(item['repo'], item['revision'], item['online'])
         except compound_libraries.LibraryError as e:
             self.callAfter(self.finish)
             self.callAfter(self.showError, 'The license cannot be shown, so nothing was downloaded. %s' % e)
@@ -513,10 +525,14 @@ class dlgLicense(wx.Dialog):
         text_value = wx.TextCtrl(self, -1, text, size=(620, 320), style=wx.TE_MULTILINE|wx.TE_READONLY)
         text_value.SetFont(wx.SMALL_FONT)
         
+        page_butt = wx.Button(self, -1, "License Website")
+        page_butt.Bind(wx.EVT_BUTTON, lambda evt: openPage(metadata['license_url']))
         cancel_butt = wx.Button(self, wx.ID_CANCEL, "Cancel")
         download_butt = wx.Button(self, wx.ID_OK, "Accept and Download")
         
         buttons = wx.BoxSizer(wx.HORIZONTAL)
+        buttons.Add(page_butt, 0)
+        buttons.AddStretchSpacer()
         buttons.Add(cancel_butt, 0, wx.RIGHT, 15)
         buttons.Add(download_butt, 0)
         
@@ -524,7 +540,7 @@ class dlgLicense(wx.Dialog):
         sizer.Add(title_label, 0, wx.EXPAND|wx.ALL, mwx.PANEL_SPACE_MAIN)
         sizer.Add(summary_value, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.BOTTOM, mwx.PANEL_SPACE_MAIN)
         sizer.Add(text_value, 1, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.BOTTOM, mwx.PANEL_SPACE_MAIN)
-        sizer.Add(buttons, 0, wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM, mwx.PANEL_SPACE_MAIN)
+        sizer.Add(buttons, 0, wx.EXPAND|wx.LEFT|wx.RIGHT|wx.BOTTOM, mwx.PANEL_SPACE_MAIN)
         
         sizer.Fit(self)
         self.SetSizer(sizer)
