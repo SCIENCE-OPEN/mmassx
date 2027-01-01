@@ -19,6 +19,7 @@
 import threading
 import wx
 import webbrowser
+import urllib.parse
 import tempfile
 import os.path
 import numpy
@@ -422,6 +423,12 @@ class panelMassToFormula(wx.MiniFrame):
             server = 'KEGG'
         else:
             wx.Bell()
+            return
+        
+        # open the results page directly
+        url = self.makeSearchURL(server, formula)
+        if url:
+            webbrowser.open(url, autoraise=1)
             return
         
         # make search html
@@ -927,6 +934,16 @@ class panelMassToFormula(wx.MiniFrame):
     # ----
     
     
+    def makeSearchURL(self, server, formula):
+        """Get address of the results page, None if the server needs a form."""
+        
+        script = config.massToFormula[server.replace(' ', '')+'Script']
+        if '{formula}' not in script:
+            return None
+        return script.replace('{formula}', urllib.parse.quote(formula.strip(), safe=''))
+    # ----
+    
+    
     def makeSearchHTML(self, server, formula):
         """Format data to HMDB html."""
         
@@ -935,7 +952,7 @@ class panelMassToFormula(wx.MiniFrame):
         
         # get method
         method = 'post'
-        if server in ['ChemSpider', 'HMDB', 'KEGG']:
+        if server in ['HMDB', 'KEGG']:
             method = 'get'
         
         # get formula
@@ -977,21 +994,7 @@ class panelMassToFormula(wx.MiniFrame):
         buff += '    <div style="display:none;">\n\n'
             
         # search query
-        if server == 'PubChem':
-            buff += '      <input type="hidden" name="cmd" value="search" />\n'
-            buff += '      <input type="hidden" name="subcmd" value="" />\n'
-            buff += '      <input type="hidden" name="retmode" value="" />\n'
-            buff += '      <input type="hidden" name="mode" value="simplequery" />\n'
-            buff += '      <input type="hidden" name="mf_md" value="simplequery" />\n'
-            buff += '      <input type="hidden" name="mf_qtp" value="dt" />\n'
-            buff += '      <input type="hidden" name="in_tp" value="mf" />\n'
-            buff += '      <input type="hidden" name="q_type" value="mf" />\n'
-            buff += '      <input type="text" name="q_data" value="%s" />\n' % (formula)
-        
-        elif server == 'ChemSpider':
-            buff += '      <input type="text" name="q" value="%s"  />\n' % (formula)
-        
-        elif server == 'METLIN':
+        if server == 'METLIN':
             buff += '      <input type="text" name="formula" value="%s"  />\n' % (formula)
         
         elif server == 'HMDB':
@@ -999,11 +1002,6 @@ class panelMassToFormula(wx.MiniFrame):
             buff += '      <input type="text" name="query" value="%s"  />\n' % (formula)
             buff += '      <input type="text" name="searcher" value="metabolites"  />\n'
         
-        elif server == 'Lipid MAPS':
-            buff += '      <input type="hidden" name="Mode" value="ProcessTextOntologySearch" />\n'
-            buff += '      <input type="hidden" name="ResultsPerPage" value="50" />\n'
-            buff += '      <input type="text" name="Formula" value="%s" />\n' % (formula)
-            
         elif server == 'KEGG':
             buff += '      <input type="hidden" name="DATABASE" value="compound" />\n'
             buff += '      <input type="hidden" name="column" value="entry+name+formula" />\n'

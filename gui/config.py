@@ -377,11 +377,12 @@ massToFormula={
     'SCMax': 3,
     'RDBEMin': -1,
     'RDBEMax': 40,
-    'PubChemScript':'http://pubchem.ncbi.nlm.nih.gov/search/search.cgi',
-    'ChemSpiderScript': 'http://www.chemspider.com/Search.aspx',
+    # the formula replaces {formula}; an address without it gets a form instead
+    'PubChemScript': 'https://pubchem.ncbi.nlm.nih.gov/#query={formula}&input_type=formula',
+    'ChemSpiderScript': 'https://www.chemspider.com/search?params={formula}',
     'METLINScript': 'http://metlin.scripps.edu/metabo_list_adv.php',
     'HMDBScript': 'http://www.hmdb.ca/unearth/q?',
-    'LipidMAPSScript': 'http://www.lipidmaps.org/data/structure/LMSDSearch.php',
+    'LipidMAPSScript': 'https://www.lipidmaps.org/data/structure/LMSDSearch.php?Mode=ProcessTextOntologySearch&ResultsPerPage=50&Formula={formula}',
     'KEGGScript': 'https://www.kegg.jp/kegg-bin/search_ligand',
 }
 
