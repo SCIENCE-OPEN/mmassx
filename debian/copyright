@@ -1,0 +1,43 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: mmassx
+Upstream-Contact: SCIENCE-OPEN <https://github.com/SCIENCE-OPEN/mmassx/issues>
+Source: https://github.com/SCIENCE-OPEN/mmassx
+Files-Excluded: mspy/calculations.pyd
+                configs/compounds.xml
+Comment:
+ mspy/calculations.pyd, a prebuilt Windows binary of the calculations
+ extension, is removed from the upstream tarball (+ds); the package builds
+ the extension from mspy/calculations.c.
+ .
+ configs/compounds.xml is the mMassX compound library: about 242,000
+ compounds taken from the Human Metabolome Database (HMDB 5.0). HMDB data
+ is "released under a Creative Commons Attribution-NonCommercial 4.0
+ International License" (Wishart et al., Nucleic Acids Res. 2022,
+ doi:10.1093/nar/gkab1062; hmdb.ca/about, read 2026-12-14), which is not
+ DFSG-free. It is removed, and the package installs an empty compound
+ library (debian/compounds.xml) in its place.
+ .
+ mMassX continues the gyellen fork of mMass (https://github.com/gyellen/mMass),
+ itself based on the original mMass v5.5.0 by Martin Strohalm
+ (https://github.com/xxao/mMass). This is the same upstream lineage that was
+ previously packaged for Debian as "mmass".
+
+Files: *
+Copyright: 2005-2013 Martin Strohalm <www.mmass.org>
+           2013-2021 gyellen
+           2021-2026 SCIENCE-OPEN and mMassX contributors
+License: GPL-3+
+
+License: GPL-3+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation; either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the complete text of the GNU General Public
+ License version 3 can be found in "/usr/share/common-licenses/GPL-3".

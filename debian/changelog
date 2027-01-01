@@ -1,0 +1,9 @@
+mmassx (6.0.1-1) UNRELEASED; urgency=medium
+
+  * Initial packaging of mMassX, the maintained Python 3 successor of mMass.
+    The mmass package (5.5.0-5) was maintained by the Debichem Group from
+    2011 and removed from unstable on 2019-10-18, after its development had
+    stalled; see ITP #525675 and https://tracker.debian.org/pkg/mmass.
+    (Closes: #1147163)
+
+ -- David <david@katalystnord.com>  Fri, 01 Jan 2027 12:00:00 +0100

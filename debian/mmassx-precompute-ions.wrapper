@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fill the Compounds Search ion cache; see mmassx-precompute-ions --help
+exec python3 /usr/lib/mmassx/precompute_ions_cache.py "$@"

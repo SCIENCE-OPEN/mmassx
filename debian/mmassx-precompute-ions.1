@@ -1,0 +1,32 @@
+.TH MMASSX-PRECOMPUTE-IONS 1 "November 2026" "mmassx" "User Commands"
+.SH NAME
+mmassx-precompute-ions \- fill the mMassX Compounds Search ion cache
+.SH SYNOPSIS
+.B mmassx-precompute-ions
+[\fB\-\-home\fR] [\fB\-\-group\-name\fR \fINAME\fR] [\fB\-\-compounds\fR \fIPATH\fR]
+.SH DESCRIPTION
+Computes the ions of every compound for every adduct, charge and isotope
+combination that Compounds Search in
+.BR mmassx (1)
+offers, and stores them as cache files, so that searches over large
+compound groups do not compute them again each time.
+.SH OPTIONS
+.TP
+.B \-\-home
+Write the cache to
+.IR ~/.mmass/cache/ions ,
+where mMassX reads it. Without this option the cache goes to
+.I cache/ions
+in the current directory.
+.TP
+.BI \-\-group\-name " NAME"
+Only the compounds of this group of the library.
+.TP
+.BI \-\-compounds " PATH"
+Compound library to read (default:
+.IR ~/.mmass/compounds.xml ,
+the library mMassX searches).
+.SH EXAMPLES
+mmassx-precompute-ions \-\-home \-\-group\-name "HMDB v5_Detected_Test"
+.SH SEE ALSO
+.BR mmassx (1)

@@ -1,0 +1,31 @@
+.TH MMASSX 1 "November 2026" "mmassx" "User Commands"
+.SH NAME
+mmassx \- mass spectrometry data viewer, processing and analysis tool
+.SH SYNOPSIS
+.B mmassx
+[\fIFILE\fR...]
+.SH DESCRIPTION
+.B mmassx
+starts mMassX, a graphical program for viewing, processing and annotating
+mass spectra: peak picking, deisotoping, calibration, compound and
+sequence searches, digestion and fragmentation.
+.PP
+Each \fIFILE\fR given is opened: mSD documents (.msd), mzML, mzXML,
+mzData, MGF, FASTA and plain-text spectra (x, y pairs). If mMassX is
+already running, the files are opened in that window instead.
+.SH FILES
+.TP
+.I ~/.mmass/
+Preferences and libraries (monomers, modifications, enzymes, compounds,
+calibration references, presets, Mascot servers). Missing libraries are
+copied from
+.I /usr/lib/mmassx/configs
+at startup.
+.TP
+.I ~/.mmass/cache/ions/
+Ion cache for Compounds Search; see
+.BR mmassx-precompute-ions (1).
+.SH SEE ALSO
+.BR mmassx-precompute-ions (1)
+.PP
+https://github.com/SCIENCE-OPEN/mmassx
