@@ -1,0 +1,40 @@
+\chapter{Mass Defect Plot}
+
+\mmname{Mass Defect Plot} serves as a simple tool to visualize peaks in selected document based on their \mmname{Fractional Mass} or various types of mass defect. In a generated plot, similar compounds tend to group into clusters. Standard \mmname{Mass Defect} is defined as the difference between a compound’s or peaks’s exact mass and its nominal mass. Here the nominal mass can be calculated as \mmname{Round}, \mmname{Floor} (round down) or \mmname{Ceil} (round up). Similarly, the \mmname{Relative Mass Defect} is caclulated by dividing the standard mass defect by current \mmname{m/z} of the peak and multiplied by \mmname{1e6}. \mmname{Kendrick Mass Defect} can be utilized to group all the compounds differing just in the number of CH2 groups (or any user-specified formula).
+
+\mmfigure{0.85}{figures/p056-1}
+\mmcaption{Mass Defect Plot tool.}
+
+\begin{itemize}
+\item \mmname{MD type} - mass defect type to show.
+
+\item \mmname{Nominal mass} - function to use for nominal mass calculation (exact mass rounding).
+
+\item \mmname{Kendrick formula} - molecular formula to use for Kendrick mass defect.
+
+\item \mmname{Int. threshold} - hides peaks below specified relative intensity limit.
+
+\item \mmname{Remove isotopes} - removes assigned isotopes (deisotoping step needs to be applied before).
+
+\item \mmname{Ignore charge} - do not recalculate multiply charged items and use acquired m/z instead.
+
+\item \mmname{Highlight annotated} - highlights all annotated peaks and sequence matches.
+
+\item \mmname{Show all documents} - overlay all visible documents in single plot.
+
+\end{itemize}
+\mmtask{To generate mass defect plot:}
+\begin{mmtaskbody}Press \mmicon{ie267d9a6d3} button from the main toolbar or choose \mmmenu{Tools \mmto Mass Defect Plot} from the main menu to show up \mmname{Mass Defect Plot} panel. Specify all the parameters and press \mmmenu{Plot} button.\end{mmtaskbody}
+
+\mmtask{To highlight annotated peaks:}
+\begin{mmtaskbody}In the panel toolbar check the \mmname{Highlight annotated }checkbox. All the annotated peaks show in red.\end{mmtaskbody}
+
+\mmtask{To show all visible documents:}
+\begin{mmtaskbody}In the panel toolbar check the \mmname{Show all documents }checkbox. All the opened and visible documents will be show.\end{mmtaskbody}
+
+\mmtask{To highlight mass in the spectrum viewer:}
+\begin{mmtaskbody}Left-click within the plot area to show selected mass in the main spectrum viewer. Spectrum moves to selected position and highlights it using a small red arrow on x-axis.\end{mmtaskbody}
+
+\begin{mmtip}See \mmname{Sleno L. 2012 J Mass Spectrom }for more information about the mass defect in MS.\end{mmtip}
+
+% ---- page 57 ----

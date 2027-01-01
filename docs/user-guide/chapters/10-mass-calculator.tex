@@ -1,0 +1,89 @@
+\chapter{Mass Calculator}
+
+\mmname{Mass Calculator} provides a tools for calculation of molecular masses of compounds, generation of ion series and isotopic pattern simulation. Molecular formula can be typed manually or can be sent from various \mmname{mMass’s} tools such as \mmname{Protein Digest, Peptide Fragmentation} etc. Theoretical isotopic profile can be easily overlaid with measured data or stored as regular document.
+
+\mmtask{To show mass calculator:}
+\begin{mmtaskbody}Press \mmicon{ibe7a41c101} button from the main toolbar or choose \mmmenu{Tools \mmto Mass Calculator} from the main menu.\end{mmtaskbody}
+
+\section{Formula Syntax}
+
+All known elements and their isotopes are defined within \mmname{mMass’s} library and can be used to define any compound. Use the following syntax rules to specify compound formula:
+
+\begin{itemize}
+\item Use common syntax to type simple formula: C16H32O2.
+
+\item Use parenthesis “()” to define groups: CH3(CH2)14COOH
+
+\item Use negative “-” values to remove atoms: CH3(CH2)14COOH(NaH-1)
+
+\item Use braces “\{\}” to define specific isotope of the element: C\{13\}16H32O2
+
+\begin{mmnote}Please note that using negative values for groups such as C16H32O2(OH)-1 does not work.\end{mmnote}
+
+\end{itemize}
+\section{Compound Summary}
+
+\mmname{Compound Summary} panel provides a fast preview of the compound defined in \mmname{Formula} field. \mmname{Composition}, \mmname{Monoisotopic} and \mmname{Average masses} are shown.
+
+\mmfigure{0.53}{figures/p051-1}
+\mmcaption{Compound Summary.}
+
+\mmtask{To show compound summary:}
+\begin{mmtaskbody}Press \mmicon{ibe7a41c101} button from the main toolbar or choose \mmmenu{Tools \mmto Mass Calculator} from the main menu to show up \mmname{Mass Calculator} panel. Then press \mmicon{i8e83a1e45a} button from the panel toolbar and write your compound into \mmname{Formula} field.\end{mmtaskbody}
+
+\section{Ion Series}
+
+Using \mmname{Ion Series} panel you can see all the ions for the compound defined in \mmname{Formula} field. Corresponding monoisotopic and average masses are calculated with respect to polarity settings. By default, a proton is used as a “charging agent” but you can specify your own formula or \mmname{“e”} for radical ions.
+
+% ---- page 52 ----
+\mmfigure{0.62}{figures/p052-1}
+\mmcaption{Ion Series.}
+
+\mmtask{To show ion series:}
+\begin{mmtaskbody}Press \mmicon{ibe7a41c101} button from the main toolbar or choose \mmmenu{Tools \mmto Mass Calculator} from the main menu to show up \mmname{Mass Calculator} panel. Then press \mmicon{ib50bec63a3} button from the panel toolbar and type your compound into \mmname{Formula} field. Ions are generated automatically.\end{mmtaskbody}
+
+\mmtask{To copy ion series into clipboard:}
+\begin{mmtaskbody}Click into the ions list and press \mmmenu{Command+C} (\mmmenu{Ctrl+C} on MS Windows and Linux).\end{mmtaskbody}
+
+\section{Isotopic Pattern}
+
+\mmname{Isotopic Pattern} panel provides a simple tool for generating theoretical isotopic pattern from compound formula. Isotopes are calculated and grouped together with respect to specified peak width \mmname{(FWHM)}. For each isotope, peak shape can be modeled as either symmetrical (Gaussian) or asymmetrical (half- Gaussian, half-Lorentzian) and final profile is calculated as a sum of all the peaks.
+
+Theoretical isotopic profile can be overlaid with measured data and positioned precisely using \mmname{FWHM, } \mmname{Intensity, Baseline} and m/z \mmname{Shift}. You can save theoretical profile as regular document as well.
+
+\mmfigure{0.92}{figures/p052-2}
+\mmcaption{Isotopic Pattern within Mass Calculator tool.}
+
+\mmfigure{0.92}{figures/p052-3}
+\mmcaption{Collapsed version of Isotopic Pattern panel.}
+
+% ---- page 53 ----
+\mmtask{To show isotopic pattern:}
+\begin{mmtaskbody}Press \mmicon{ibe7a41c101} button from the main toolbar or choose \mmmenu{Tools \mmto Mass Calculator} from the main menu to show up \mmname{Mass Calculator} panel. Then press \mmicon{i02c26b0c78} button from the panel toolbar and type your compound into \mmname{Formula} field.\end{mmtaskbody}
+
+\mmtask{To change the ion type for current isotopic patter:}
+\begin{mmtaskbody}Press \mmicon{ib50bec63a3} button from the panel toolbar and select desired ion type in the list.\end{mmtaskbody}
+
+\mmtask{To overlay isotopic pattern with measured data:}
+\begin{mmtaskbody}Press \mmicon{ib50bec63a3} button from the panel toolbar and select desired ion type in the list. Theoretical pattern is then overlaid with measured data. Set \mmname{Intensity, Baseline} and \mmname{Shift }values to position the pattern precisely.\end{mmtaskbody}
+
+\mmtask{To save current isotopic pattern as regular document:}
+\begin{mmtaskbody}Press \mmmenu{Save} button from the panel toolbar.\end{mmtaskbody}
+
+\mmtask{To collapse pattern panel:}
+\begin{mmtaskbody}Press the small triangle on the left side of the panel toolbar.\end{mmtaskbody}
+
+\mmtask{To show individual peaks:}
+\begin{mmtaskbody}Check \mmname{Show peaks} checkbox in the panel toolbar.\end{mmtaskbody}
+
+\begin{mmtip}Use asymmetrical peak shape to model isotopic pattern of TOF instruments.\end{mmtip}
+
+\begin{mmtip}Use the same spectrum manipulation conventions in isotopic pattern window as in the main \mmname{Spectrum Viewer}.\end{mmtip}
+
+\begin{mmtip}Turn off the \mmname{Peaks} checkbox to speed up calculation of complex patterns with ultra-high resolution.\end{mmtip}
+
+\begin{mmtip}Use collapsed panel while overlaying theoretical profile and acquired data. This provides you more space to look at your data but all the positioning parameters are still available.\end{mmtip}
+
+\begin{mmnote}Please note that when overlaying theoretical profile and acquired data, offset and flipping is applied automatically according to selected document.\end{mmnote}
+
+% ---- page 54 ----

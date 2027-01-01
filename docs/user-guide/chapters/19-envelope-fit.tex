@@ -1,0 +1,49 @@
+\chapter{Envelope Fit}
+
+\mmname{Envelope Fit} serves as a simple tool to determine incorporation of heavy atoms into a molecule. Hydrogen/deuterium exchange experiment might be a typical example. In general, it calculates all the possible isotopic patterns for specified \mmname{Formula }and\mmname{ Exchange }loss/gain formulae, and uses their linear combination and least-square fitting to fit modeled patterns to acquired data. Percentage of each individual state as well as average incorporation are shown as a result.
+
+\mmfigure{0.97}{figures/p073-1}
+\mmcaption{Envelope Fit tool.}
+
+\begin{itemize}
+\item \mmname{Formula} - basic formula to use for modeling.
+
+\item \mmname{Charge} - charge state of the peak to fit to.
+
+\item \mmname{Exchange} - atoms to be exchanged (loss vs. gain).
+
+\item \mmname{Range} - minimum and maximum number of exchanged atoms.
+
+\item \mmname{Fit to} - acquired data type to fit to.
+
+\item \mmname{Default FWHM} - default FWHM value used if peak’s own value is unknown.
+
+\item \mmname{Force} - use default FWHM value even if peak’s own value is known.
+
+\item \mmname{Rel. threshold} - relative intensity threshold for peaks involved (to basepeak of relevant mass range).
+
+\item \mmname{Auto align} - automatically align acquired data with modeled envelope.
+
+\item \mmname{Average X} - calculated average number of exchanged atoms.
+
+\end{itemize}
+\mmtask{To show envelope fit tool:}
+\begin{mmtaskbody}Press \mmicon{i7e2fcb40fe} button from the main toolbar or choose \mmmenu{Tools \mmto Envelope Fit }from the main menu.\end{mmtaskbody}
+
+\mmtask{To calculate peptide sequence deuteration:}
+\begin{mmtaskbody}Use \mmname{Sequence Editor} to define a sequence. Right-click on the sequence title in \mmname{Documents Panel} and choose \mmname{Send to Envelope Fit...} to send data to \mmname{Envelope Fit} panel. Specify all the parameters and press \mmmenu{Calculate} button. (Use \mmname{“H”} and \mmname{“H\{2\}”} for the \mmname{Exchange} values.)\end{mmtaskbody}
+
+\begin{mmtip}Sequences, sequence matches and annotations can be sent to \mmname{Envelope Fit} by right-clicking the item in \mmname{Documents Panel} and choosing \mmname{Send to Envelope Fit...} Similarly, any generated peptide can be used as well from \mmname{Protein Digest} or \mmname{Mass Search} panels.\end{mmtip}
+
+\begin{mmtip}Use relevant exchange \mmname{Range} to speed up calculation or discard unwanted peaks.\end{mmtip}
+
+% ---- page 74 ----
+\begin{mmtip}Use \mmname{Rel. threshold} or make your own peak list then \mmname{Fit to Peak list} to discard unwanted peaks.\end{mmtip}
+
+\begin{mmtip}If a sequence object is sent to \mmname{Envelope Fit} tool and H/H\{2\} are set for exchange, corresponding deuteration range is calculated automatically.\end{mmtip}
+
+\begin{mmnote}Auto align feature should be turned on in most cases. It is used to ensure that corresponding peak maxima are used for each isotope fitting.\end{mmnote}
+
+\begin{mmnote}Be sure to have a correct charge specified!\end{mmnote}
+
+% ---- page 75 ----

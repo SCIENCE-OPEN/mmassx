@@ -1,0 +1,692 @@
+\chapter{User Interface}
+
+\section{Application Layout}
+
+Beside the standard elements, like toolbar etc., \mmname{mMass’s} user interface is divided into the three main parts: \mmname{Documents Panel, Spectrum Viewer }and \mmname{Peaklist Panel}. You can choose from several different application layouts via \mmmenu{Window} menu. All processing and analyzing modules and tools are available in the form of floating panels to enable direct validation of results and acquired data.
+
+\mmfigure{0.99}{figures/p017-1}
+\mmcaption{mMass’s user interface.}
+
+\section{Main Menu}
+
+\subsection*{File}
+
+\mmmenu{New} - creates a blank document with no data. In those cases where data are available in the form of printed peak list only you can use the blank document to manually define peak list and to analyze it in \mmname{mMass}. This feature can also be used to create a document containing just a protein or peptide sequence to simulate digestion, fragmentation or isotopic pattern or to make a personal sequence database.
+
+\mmmenu{New from Clipboard }- creates new document from clipboard data.
+
+\mmmenu{Open} - opens document.
+
+\mmmenu{Open Recent} - opens one of the recent documents.
+
+\mmmenu{Close} - closes selected document.
+
+\mmmenu{Close All} - closes all opened documents.
+
+\mmmenu{Save} - saves selected document into \mmname{mMass’s} native format.
+
+% ---- page 18 ----
+\mmmenu{Save As} - saves selected document as a new file.
+
+\mmmenu{Save All} - saves all opened documents.
+
+\mmmenu{Export} - exports current spectrum image, spectrum points or peak list.
+
+\mmmenu{Print Spectrum} - prints current spectrum view.
+
+\mmmenu{Analysis Report} - generates analysis report for selected document.
+
+\mmmenu{Document Info} - shows document information panel for selected document. Various items can be specified such as \mmname{analysis title, operator’s name, contact, institution, instrument, spectrum parameters } and \mmname{analysis notes}. It is generally good idea to fill up this information if you want to share the analysis with other people.
+
+\mmmenu{Preferences} - shows application preferences dialog. (In the \mmname{mMass} menu for OS X)
+
+\mmmenu{Quit} - quits application. (In the \mmname{mMass} menu for OS X)
+
+\subsection*{View}
+
+\mmmenu{Spectrum Canvas \mmto Legend} - shows or hides legend in spectrum viewer.
+
+\mmmenu{Spectrum Canvas \mmto Gridlines} - shows or hides gridlines in spectrum viewer.
+
+\mmmenu{Spectrum Canvas \mmto Minor Ticks} - shows or hides minor axes ticks in spectrum viewer.
+
+\mmmenu{Spectrum Canvas \mmto Data Points} - shows or hides spectrum data points on detailed zoom.
+
+\mmmenu{Spectrum Canvas \mmto Position Bars} - shows or hides position bars in spectrum viewer.
+
+\mmmenu{Spectrum Canvas \mmto Gel View} - shows or hides gel-view in spectrum viewer.
+
+\mmmenu{Spectrum Canvas \mmto Gel View Legend }- shows or hides legend in gel-view.
+
+\mmmenu{Spectrum Canvas \mmto Cursor Tracker} - shows or hides cursor tracker in spectrum viewer.
+
+\mmmenu{Spectrum Canvas \mmto Check Limits} - block ranges outside documents boudaries.
+
+\mmmenu{Labels \mmto Show/Hide Labels} - shows or hides peak labels in spectrum viewer.
+
+\mmmenu{Labels \mmto Show/Hide Label Ticks} - shows or hides ticks for peak labels.
+
+\mmmenu{Labels \mmto Label Charge} - shows or hides charge value for peak labels.
+
+\mmmenu{Labels \mmto Label Group} - shows or hides group value for peak labels.
+
+\mmmenu{Labels \mmto Label Background} - shows or hides a solid white background for peak labels.
+
+\mmmenu{Labels \mmto Horizontal/Vertical Labels }- shows peak labels horizontally or vertically.
+
+\mmmenu{Labels \mmto Allow Overlapping }- enables or disables automatic managing of labels overlaps.
+
+\mmmenu{Labels \mmto Labels in All Documents }- shows or hides peak labels in all visible spectra.
+
+\mmmenu{Notations \mmto Show/Hide Notations} - shows or hides annotated or matched peaks.
+
+\mmmenu{Notations \mmto Notation Marks} - shows or hides marks for annotated or matched peaks.
+
+% ---- page 19 ----
+\mmmenu{Notations \mmto Notation Labels} - shows or hides labels for annotated or matched peaks.
+
+\mmmenu{Notations \mmto Notation m/z} - shows or hides m/z for annotated or matched peaks.
+
+\mmmenu{Spectrum Ruler \mmto m/z} - shows or hides cursor m/z position in bottom bar.
+
+\mmmenu{Spectrum Ruler \mmto Distance} - shows or hides cursor distance value in bottom bar.
+
+\mmmenu{Spectrum Ruler \mmto ppm} - shows or hides cursor distance ppm value in bottom bar.
+
+\mmmenu{Spectrum Ruler \mmto Charge} - shows or hides calculated charge in bottom bar.
+
+\mmmenu{Spectrum Ruler \mmto Mass} - shows or hides calculated neutral mass in bottom bar.
+
+\mmmenu{Spectrum Ruler \mmto Area} - shows or hides calculated cursor selection area in bottom bar.
+
+\mmmenu{Peak List Columns} - shows or hides peak list columns.
+
+\mmmenu{Autoscale Intensity }- enables or disables automatic scaling of intensity axis.
+
+\mmmenu{Normalize Intensity }- enables or disables normalization of intensity axis for all spectra.
+
+\mmmenu{Set Mass Range }- defines current mass range in spectrum canvas.
+
+\mmmenu{Flip Spectrum }- flips selected spectrum vertically.
+
+\mmmenu{Offset Spectrum }- specifies intensity offset for current spectrum.
+
+\mmmenu{Clear All Offsets }- clears intensity offsets for all spectra.
+
+\mmmenu{Canvas Properties }- additional options for spectrum canvas (gel height, mass precision, font sizes etc.).
+
+\subsection*{Processing}
+
+\mmmenu{Undo} - reverts back last operation. Most of the operations in \mmname{mMass} can be undone such as all processing functions or editing of labels, matches and annotations. However, only one step back is currently available.
+
+\mmmenu{Peak Picking} - automatically finds and labels peaks in selected document.
+
+\mmmenu{Deisotoping} - automatically assigns charges and deletes isotopes in current peak list.
+
+\mmmenu{Deconvolution} - makes duplicated document with deconvoluted peak list.
+
+\mmmenu{Correct Baseline} - corrects baseline in selected spectrum.
+
+\mmmenu{Smooth Spectrum} - smooths selected spectrum.
+
+\mmmenu{Crop} - crops spectrum points and peak list in selected document.
+
+\mmmenu{Math Operations} - normalize, combine, subtract or multiply spectra.
+
+\mmmenu{Batch Processing} - apply processing steps in batch.
+
+\mmmenu{Calibration} - calibrates data in selected document using internal, external or statistical calibration.
+
+\mmmenu{Swap Data} - swaps data between profile spectrum and peak list. For some formats it is not possible to see whether data should be handled like spectrum points or peak list. This function can be used to swap spectrum points to peak list data if the default decision was wrong.
+
+% ---- page 20 ----
+\subsection*{Sequence}
+
+\mmmenu{New }- creates new sequence object in selected document.
+
+\mmmenu{Import }- imports sequence object from a file into selected document.
+
+\mmmenu{Edit Sequence} - shows sequence editor with selected sequence.
+
+\mmmenu{Edit Modifications} - shows sequence modifications editor with selected sequence.
+
+\mmmenu{Digest Protein} - generates digestion peptides from selected sequence.
+
+\mmmenu{Fragment Peptide} - generates fragments from selected sequence.
+
+\mmmenu{Mass Search} - searches for peptide corresponding to given m/z value within selected sequence.
+
+\mmmenu{Show Isotopic Pattern} - sends current sequence into \mmname{Mass Calculator} tool.
+
+\mmmenu{Send to Envelope Fit} - sends current sequence into \mmname{Envelope Fit} tool.
+
+\mmmenu{Calibrate by Matches} - uses current sequence matches as reference masses for data re-calibration.
+
+\mmmenu{Delete All Matches} - deletes all the matches for selected sequence.
+
+\mmmenu{Delete Sequence} - deletes selected sequence object.
+
+\mmmenu{Sort By Titles} - sorts all sequences in selected document by titles.
+
+\subsection*{Tools}
+
+\mmmenu{Spectrum Ruler} - sets mouse tool to measure distances, charge or area in a spectrum.
+
+\mmmenu{Label Peak} - sets mouse tool to label peaks in selected spectrum.
+
+\mmmenu{Label Point} - sets mouse tool to label exact points in selected spectrum.
+
+\mmmenu{Label Envelope} - sets mouse tool to precisely label monoisotopic peak, isotopes or envelope centroid.
+
+\mmmenu{Delete Label} - sets mouse tool to delete labels in selected spectrum.
+
+\mmmenu{Offset Spectrum }- sets mouse tool to offset spectrum intensity.
+
+\mmmenu{Periodic Table} - shows periodic table of elements.
+
+\mmmenu{Mass Calculator} - calculates ion series and isotopic pattern for specified molecular formula.
+
+\mmmenu{Mass to Formula} - generates elemental composition for given m/z value.
+
+\mmmenu{Mass Defect Plot} - clusterizes and visualizes peaks based on their mass defect.
+
+\mmmenu{Mass Filter} - removes or annotates contaminant masses.
+
+\mmmenu{Compounds Search} - searches for specified compounds and adducts within selected document.
+
+\mmmenu{Peak Differences} - generates table of peak differences to searches for amino acids or any m/z difference.
+
+\mmmenu{Compare Peak Lists} - compare multiple peak lists.
+
+\mmmenu{Spectrum Generator} - generates artificial spectrum from current peak list.
+
+% ---- page 21 ----
+\mmmenu{Envelope Fit} - determine heavy atoms exchange by fitting theoretical profiles to measured data.
+
+\mmmenu{Mascot PMF} - sends selected peak list to Mascot’s Peptide Mass Fingerprint tool.
+
+\mmmenu{Mascot MS/MS Ion Search} - sends selected peak list to Mascot’s MS/MS Ion Search tool.
+
+\mmmenu{Mascot Sequence Query} - sends selected peak list to Mascot’s Sequence Query tool.
+
+\mmmenu{ProFound Search} - sends selected peak list to ProFound Search tool.
+
+\mmmenu{Protein Prospector MS-Fit} - sends selected peak list to Protein Prospector MS-Fit Search tool.
+
+\mmmenu{Protein Prospector MS-Tag} - sends selected peak list to Protein Prospector MS-Tag Search tool.
+
+\subsection*{Libraries}
+
+\mmmenu{Compounds} - shows compounds library editor.
+
+\mmmenu{Modifications} - shows modifications library editor.
+
+\mmmenu{Monomers} - shows monomers library editor.
+
+\mmmenu{Enzymes} - shows shows enzymes library editor.
+
+\mmmenu{Reference Masses} - shows reference masses library editor.
+
+\mmmenu{Mascot Servers} - shows Mascot servers library editor.
+
+\mmmenu{Presets} - shows presets library editor.
+
+\subsection*{Links}
+
+Direct links to popular tools, databases and knowledge servers related to mass spectrometry.
+
+\subsection*{Help}
+
+\mmmenu{Homepage} - opens \mmname{mMass’s} website in a default web browser.
+
+\mmmenu{Support Forum} - opens \mmname{mMass’s} forum website in web browser.
+
+\mmmenu{Twitter} - opens \mmname{mMass’s} Twitter account in web browser.
+
+\mmmenu{Papers to Cite} - shows related papers in web browser.
+
+\mmmenu{Make a Donation} - shows donation page in web browser.
+
+\mmmenu{Check for updates} - checks for available updates.
+
+\section{Toolbar}
+
+\mmicon{id794265e9a} - Open document dialog
+
+\mmicon{i6b877b685b} - Save current document
+
+\mmicon{i8eb2cbba9f} - Print current \mmname{Spectrum Viewer} content
+
+\mmicon{i38be3a87ce} - \mmname{Processing} tools panel
+
+% ---- page 22 ----
+\mmicon{iee0ad371d8} - \mmname{Calibration} tool panel
+
+\mmicon{ied762431b0} - \mmname{Sequence} tools panel
+
+\mmicon{i218c8b6215} - \mmname{Periodic Table} panel
+
+\mmicon{ibe7a41c101} - \mmname{Mass Calculator} tools panel
+
+\mmicon{ic691b2f597} - \mmname{Mass to Formula} tool panel
+
+\mmicon{ie267d9a6d3} - \mmname{Mass Defect Plot} tool panel
+
+\mmicon{i192010c047} - \mmname{Mass Filter} tool panel
+
+\mmicon{i0e5cfe8e5b} - \mmname{Compound Search} tool panel
+
+\mmicon{i038a1083c7} - \mmname{Peak Differences} tool panel
+
+\mmicon{ie7a58c2214} - \mmname{Compare Peak Lists} tool panel
+
+\mmicon{i2f3957623f} - \mmname{Spectrum Generator} tool panel
+
+\mmicon{i7e2fcb40fe} - \mmname{Envelope Fit} tool panel
+
+\mmicon{if57f4859a7} - \mmname{Mascot Search} tools panel
+
+\mmicon{icb723273c3} - \mmname{ProFound Search} tool panel
+
+\mmicon{ia0feae2693} - \mmname{Document Info} panel
+
+\mmicon{ie170d5391c} - \mmname{Analysis Report}
+
+\mmicon{iabc313fdef} - \mmname{Export} tools panel
+
+\section{Documents Panel}
+
+The main purpose of \mmname{Documents Panel} is to provide a structured view of loaded documents with all its sub-elements. In this panel, each element of selected document can be edited by double-clicking or processed via specific command or context menu. Most of the sequence related functions are also available via the main menu \mmmenu{Sequence}.
+
+\mmfigure{0.84}{figures/p022-1}
+\mmcaption{Documents Panel.}
+
+% ---- page 23 ----
+\subsection*{Document}
+
+\mmtask{To add blank document:}
+\begin{mmtaskbody}Press \mmicon{i44699408b4} button from the bottom toolbar and select \mmmenu{New Document}, or choose \mmmenu{File \mmto New} from the main menu.\end{mmtaskbody}
+
+\mmtask{To select document for analysis:}
+\begin{mmtaskbody}Click on any sub-element of the document you want to select. Selected document is marked by a bold title.\end{mmtaskbody}
+
+\mmtask{To make a document copy:}
+\begin{mmtaskbody}Right-click on the document title and choose \mmmenu{Duplicate Document}.\end{mmtaskbody}
+
+\mmtask{To temporarily hide document in spectrum viewer:}
+\begin{mmtaskbody}Click on the color bullet next to document title.\end{mmtaskbody}
+
+\mmtask{To temporarily show only one document:}
+\begin{mmtaskbody}Click on the document title or bullet while holding \mmmenu{Alt} or \mmmenu{Ctrl} key. Click again to revert all documents to the previous state.\end{mmtaskbody}
+
+\mmtask{To change document title, information or notes:}
+\begin{mmtaskbody}Double-click on the document title, or choose \mmmenu{File \mmto Document Info} from the main menu to show up \mmname{Document Info} panel. See \mmname{Document Information} chapter for more details.\end{mmtaskbody}
+
+\mmtask{To vertically flip document in spectrum viewer:}
+\begin{mmtaskbody}Right-click on the document title and choose \mmmenu{Flip Spectrum}, or choose \mmmenu{View \mmto Flip Spectrum} from the main menu.\end{mmtaskbody}
+
+\mmtask{To offset spectrum intensity in spectrum viewer:}
+\begin{mmtaskbody}Right-click on the document title and choose \mmmenu{Offset Spectrum}, or choose \mmmenu{View \mmto Offset Spectrum} from the main menu to show up offset dialog. Set \mmname{Intensity offset} and press \mmmenu{Offset} button.\end{mmtaskbody}
+
+\mmtask{To clear spectrum offset:}
+\begin{mmtaskbody}Right-click on the document title and choose \mmmenu{Clear Offset}. Choose \mmmenu{View \mmto Clear Offsets }from the main menu to clear offset for all opened documents.\end{mmtaskbody}
+
+\mmtask{To change document colour:}
+\begin{mmtaskbody}Right-click on the document title and choose \mmmenu{Change Colour}.\end{mmtaskbody}
+
+\mmtask{To change spectrum line style:}
+\begin{mmtaskbody}Right-click on the document title and choose a style from the \mmmenu{Line Style} menu.\end{mmtaskbody}
+
+\mmtask{To delete all annotations and sequence matches:}
+\begin{mmtaskbody}Right-click on the document title and choose \mmmenu{Delete All Notations}.\end{mmtaskbody}
+
+\mmtask{To close document:}
+\begin{mmtaskbody}Right-click on the document title and select \mmmenu{Close Document}, press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Close Document}, or choose \mmmenu{File \mmto Close }from the main menu.\end{mmtaskbody}
+
+\mmtask{To close all documents:}
+\begin{mmtaskbody}Right-click on any document title and select \mmmenu{Close All Documents}, press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Close All Documents}, or choose \mmmenu{File \mmto Close All} from the main menu.\end{mmtaskbody}
+
+\begin{mmnote}Please note that spectrum offset is applied only if normalization is disabled.\end{mmnote}
+
+\begin{mmnote}Please note that normalization and spectrum offset do not modify any document data. These are just visualization tools.\end{mmnote}
+
+% ---- page 24 ----
+\subsection*{User Annotations}
+
+It is possible to add a user annotation to any peak in a peak list. You can specify annotation \mmname{Label}, which is then shown in \mmname{Documents Panel}, and assign molecular \mmname{Formula} and \mmname{Theoretical m/z} value. All the annotations with theoretical m/z value can be used as calibration standards to re-calibrate your data. If the molecular formula is specified you can generate its isotopic pattern to see the difference between theoretical and measured peak.
+
+\mmfigure{0.67}{figures/p024-1}
+\mmcaption{Annotation dialog.}
+
+\mmtask{To add user annotation:}
+\begin{mmtaskbody}Double-click on the peak in \mmname{Peaklist Panel} or press \mmicon{ie405e31759} button from the bottom toolbar of \mmname{Peaklist } \mmname{Panel} to show up annotation dialog and type your annotation.\end{mmtaskbody}
+
+\mmtask{To edit user annotation:}
+\begin{mmtaskbody}Double-click on the annotation to show up annotation dialog and edit the annotation.\end{mmtaskbody}
+
+\mmtask{To delete user annotation:}
+\begin{mmtaskbody}Right-click on any annotation and select \mmmenu{Delete Annotation}, or press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete Annotation}.\end{mmtaskbody}
+
+\mmtask{To delete all user annotations:}
+\begin{mmtaskbody}Right-click on any annotation or the annotations root and select \mmmenu{Delete All Annotations}, or press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete All Annotations}.\end{mmtaskbody}
+
+\mmtask{To highlight user annotation in spectrum viewer:}
+\begin{mmtaskbody}Click on the annotation and spectrum moves to the m/z value. Small red arrow shows up on m/z axis of the spectrum.\end{mmtaskbody}
+
+\mmtask{To show or hide user annotation labels in spectrum viewer:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Notations \mmto Show/Hide Notations }from the main menu and click on the annotations root. You can specify the information to show using \mmmenu{View \mmto Notations }menu.\end{mmtaskbody}
+
+\mmtask{To show isotopic pattern of user annotation:}
+\begin{mmtaskbody}Right-click on the annotation and select \mmmenu{Show Isotopic Pattern}. \mmname{Mass Calculator} panel shows up with the annotation formula and corresponding peak charge. This function is available only if molecular formula and charge is specified in annotation dialog. See \mmname{Mass Calculator} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To generate molecular composition for annotated m/z:}
+\begin{mmtaskbody}Right-click on the annotation and select \mmmenu{Send to Mass to Formula}. \mmname{Mass to Formula} panel shows up with the annotation m/z and corresponding peak charge. See \mmname{Mass to Formula} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To re-calibrate data by user annotations:}
+\begin{mmtaskbody}Right-click on any single annotation or annotations root and select \mmmenu{Calibrate by Annotations}. All the\end{mmtaskbody}
+
+% ---- page 25 ----
+user annotations will be send to \mmname{Calibration} panel. Only those annotations with specified theoretical m/z value can be used for data calibration. See \mmname{Calibration} chapter for more information.
+
+\subsection*{Sequence}
+
+In order to use some \mmname{mMass’s} tools such as \mmname{Protein Digest} or \mmname{Peptide Fragmentation,} specific sequence object must be defined. All sequence matches are stored in the similar way as user annotations and there are the same features available as well. See \mmname{Sequence Tools} chapter for more information about sequence editing and processing.
+
+\mmtask{To add new sequence:}
+\begin{mmtaskbody}Press \mmicon{i44699408b4} button from the bottom toolbar and select \mmmenu{New Sequence}, or choose \mmmenu{Sequence \mmto New } \mmmenu{Sequence} from the main menu. See \mmname{Sequence Tools} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To edit sequence:}
+\begin{mmtaskbody}Double-click on the sequence title and \mmname{Sequence Editor} shows up. See \mmname{Sequence Tools} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To delete sequence:}
+\begin{mmtaskbody}Click on the sequence title and press \mmmenu{Command+Backspace} or \mmmenu{Delete}, or press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete Sequence}.\end{mmtaskbody}
+
+\mmtask{To edit sequence match:}
+\begin{mmtaskbody}Double-click on the sequence match to show up annotation dialog and edit the annotation.\end{mmtaskbody}
+
+\mmtask{To delete sequence match:}
+\begin{mmtaskbody}Right-click on any sequence match and select \mmmenu{Delete Match}, or press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete Match}.\end{mmtaskbody}
+
+\mmtask{To delete all sequence matches:}
+\begin{mmtaskbody}Right-click on any sequence match or the sequence title and select \mmmenu{Delete All Matches}, or press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete All Matches}.\end{mmtaskbody}
+
+\mmtask{To highlight sequence match in spectrum viewer:}
+\begin{mmtaskbody}Click on the sequence match and spectrum moves to the m/z value. Small red arrow shows up on m/ z axis of the spectrum.\end{mmtaskbody}
+
+\mmtask{To show or hide sequence match labels in spectrum viewer:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Notations \mmto Show/Hide Notations }from the main menu and click on the sequence root. You can specify the information to show using \mmmenu{View \mmto Notations }menu.\end{mmtaskbody}
+
+\mmtask{To show isotopic pattern of sequence match:}
+\begin{mmtaskbody}Right-click on the sequence match and select \mmmenu{Show Isotopic Pattern}. \mmname{Mass Calculator} panel shows up with the peptide formula and corresponding peak charge. See \mmname{Mass Calculator} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To send sequence match formula to Envelope Fit:}
+\begin{mmtaskbody}Right-click on the annotation and select \mmmenu{Send to Envelope Fit}. \mmname{Envelope Fit} panel shows up with the peptide formula and corresponding peak charge. See \mmname{Envelope Fit} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To re-calibrate data using sequence matches:}
+\begin{mmtaskbody}Right-click on any single match or sequence title and select \mmmenu{Calibrate by Matches}. All the matches will be send to \mmname{Calibration} panel. See \mmname{Calibration} chapter for more information.\end{mmtaskbody}
+
+\section{Spectrum Viewer}
+
+Since most time in data interpretation is spent manipulating spectra (e.i. moving, scaling, zooming etc.), Attention was paid to make these functions as easy and user friendly as possible. Everything is accessible by mouse, keyboard or combination of both. Position bars always indicate your current position, zoom and relative intensity within the context of shown data. Vertical flipping, spectrum offset and gel view can
+
+% ---- page 26 ----
+be used to effectively compare your samples with a standard or blank spectrum. In addition, \mmname{Spectrum } \mmname{Viewer} offers some other useful features such as peak labeling tools and distance, charge or peak area measurements.
+
+\mmfigure{0.89}{figures/p026-1}
+\mmcaption{Spectrum Viewer panel.}
+
+\subsection*{Spectrum Manipulations}
+
+\mmtask{To zoom spectrum range:}
+\begin{mmtaskbody}Select the m/z range with right or middle mouse button pressed.\end{mmtaskbody}
+
+\mmtask{To zoom continuously from cursor position:}
+\begin{mmtaskbody}Move the mouse cursor to desired m/z position and scroll the mouse wheel while holding \mmmenu{Alt} or \mmmenu{Ctrl} key.\end{mmtaskbody}
+
+\mmtask{To zoom from center of current view:}
+\begin{mmtaskbody}Use \mmmenu{Left} and \mmmenu{Right} arrows keys on your keyboard while holding \mmmenu{Alt} key.\end{mmtaskbody}
+
+\mmtask{To zoom from beginning of current view:}
+\begin{mmtaskbody}Drag the m/z axis horizontally with right mouse button pressed.\end{mmtaskbody}
+
+\mmtask{To move spectrum horizontally:}
+\begin{mmtaskbody}Scroll the mouse wheel or drag the m/z axis horizontally with left mouse button pressed. If you prefer using keyboard, use \mmmenu{Left}, \mmmenu{Right}, \mmmenu{PageUp}, \mmmenu{PageDown}, \mmmenu{Home} and \mmmenu{End} keys.\end{mmtaskbody}
+
+\mmtask{To scale intensity axis:}
+\begin{mmtaskbody}Scroll the mouse wheel while holding \mmmenu{Shift} key or the cursor placed within the y-axis area or drag the intensity axis vertically with right mouse button pressed.\end{mmtaskbody}
+
+\mmtask{To scale intensity axis automatically to fit current spectrum range:}
+\begin{mmtaskbody}Press \mmicon{i5821726308} button from the bottom toolbar, or choose \mmmenu{View \mmto Autoscale Intensity} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show full mass range:}
+\begin{mmtaskbody}Double-click on the m/z axis.\end{mmtaskbody}
+
+% ---- page 27 ----
+\mmtask{To show full intensity range:}
+\begin{mmtaskbody}Double-click on the intensity axis.\end{mmtaskbody}
+
+\mmtask{To show full spectrum:}
+\begin{mmtaskbody}Double-click anywhere in the spectrum.\end{mmtaskbody}
+
+\mmtask{To show specified mass range:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Set Mass Range} from the main menu. Specify the range and press \mmmenu{OK} button.\end{mmtaskbody}
+
+\subsection*{View Options}
+
+There are different view options available for \mmname{Spectrum Viewer}. Those commonly used are available directly from the bottom toolbar, others can be accessed via the application main menu \mmmenu{View}.
+
+\mmfigure{0.68}{figures/p027-1}
+\mmcaption{Bottom toolbar with the most common Spectrum Viewer options.}
+
+\mmtask{To show or hide gridlines:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Spectrum Canvas \mmto Show/Hide Gridlines} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide legend:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Spectrum Canvas \mmto Show/Hide Legend} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide position and intensity bar:}
+\begin{mmtaskbody}Press \mmicon{i433d9a7982} button from the bottom toolbar, or choose \mmmenu{View \mmto Spectrum Canvas \mmto Show/Hide } \mmmenu{Position Bars} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide gel view:}
+\begin{mmtaskbody}Press \mmicon{ia126f17afe} button from the bottom toolbar, or choose \mmmenu{View \mmto Spectrum Canvas \mmto Show/Hide Gel } \mmmenu{View} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide gel view legend:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Spectrum Canvas \mmto Show/Hide Gel View Legend }from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide cursor tracker:}
+\begin{mmtaskbody}Press \mmicon{i1d53fa2f36} button from the bottom toolbar, or choose \mmmenu{View \mmto Spectrum Canvas \mmto Show/Hide Cursor } \mmmenu{Tracker} from the main menu.\end{mmtaskbody}
+
+\mmtask{To enable or disable data points:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Spectrum Canvas \mmto Show/Hide Data Points} from the main menu. Data points are typically visible on detailed zoom only.\end{mmtaskbody}
+
+\mmtask{To show or hide labels:}
+\begin{mmtaskbody}Press \mmicon{i373c09d571} button from the bottom toolbar, or choose \mmmenu{View \mmto Labels \mmto Show/Hide Labels} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide labels ticks:}
+\begin{mmtaskbody}Press \mmicon{i1810f2152d} button from the bottom toolbar, or choose \mmmenu{View \mmto Labels \mmto Show/Hide Label Ticks} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide charge in labels:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Labels \mmto Show/Hide Label Charge} from the main menu.\end{mmtaskbody}
+
+% ---- page 28 ----
+\mmtask{To show or hide solid background for labels:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Labels \mmto Show/Hide Label Background} from the main menu.\end{mmtaskbody}
+
+\mmtask{To change labels orientation:}
+\begin{mmtaskbody}Press \mmicon{id7ddd687eb} button from the bottom toolbar, or choose \mmmenu{View \mmto Labels \mmto Horizontal/Vertical Labels} from the main menu.\end{mmtaskbody}
+
+\mmtask{To allow overlapping labels:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Labels \mmto Allow Overlapping }from the main menu.\end{mmtaskbody}
+
+\mmtask{To show labels in all documents:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Labels \mmto Labels in All Documents} from the main menu. Only labels from the selected document will be shown if this feature is disabled.\end{mmtaskbody}
+
+\mmtask{To show or hide notations:}
+\begin{mmtaskbody}Press \mmicon{i1285c31a6f} button from the bottom toolbar, or choose \mmmenu{View \mmto Notations \mmto Show/Hide Notations } from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide notation marks:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Notations \mmto Notation Marks} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide notation labels:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Notations \mmto Notation Labels} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show or hide notation m/z:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Notations \mmto Notation M/Z} from the main menu.\end{mmtaskbody}
+
+\mmtask{To enable intensity autoscale:}
+\begin{mmtaskbody}Press \mmicon{i5821726308} button from the bottom toolbar, or choose \mmmenu{View \mmto Autoscale Intensity} from the main menu.\end{mmtaskbody}
+
+\mmtask{To enable intensity normalization:}
+\begin{mmtaskbody}Press \mmicon{i8e74ef63c5} button from the bottom toolbar, choose \mmmenu{View \mmto Normalize Intensity} from the main menu.\end{mmtaskbody}
+
+\mmtask{To flip spectrum vertically:}
+\begin{mmtaskbody}Right-click on the document title in \mmname{Documents Panel} and choose \mmmenu{Flip Spectrum}.\end{mmtaskbody}
+
+\mmtask{To offset spectrum intensity:}
+\begin{mmtaskbody}Right-click on the document title in \mmname{Documents Panel} and choose \mmmenu{Offset Spectrum}, or choose\mmmenu{ View } $\rightarrow$\mmmenu{ Offset Spectrum} from the main menu to show up offset dialog. Set \mmname{Intensity offset} and press \mmmenu{Offset} button. You can choose \mmname{Offset spectrum }tool from the bottom toolbar as well.\end{mmtaskbody}
+
+\mmtask{To clear spectrum offset:}
+\begin{mmtaskbody}Right-click on the document title and choose \mmmenu{Clear Offset}. Choose \mmmenu{View \mmto Clear Offsets }from the main menu to clear offset for all documents.\end{mmtaskbody}
+
+% ---- page 29 ----
+\mmfigure{0.38}{figures/p029-1}
+\mmcaption{Canvas Properties dialog.}
+
+\mmtask{To set m/z precision (number of digits):}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Canvas Properties} from the main menu to show up \mmname{Canvas Properties} dialog and move the \mmname{m/z precision} slider. This settings is used for all occurrences of mass throughout the application.\end{mmtaskbody}
+
+\mmtask{To set intensity precision (number of digits):}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Canvas Properties} from the main menu to show up \mmname{Canvas Properties} dialog and move the \mmname{Intensity precision} slider. This settings is used for all occurrences of intensity throughout the application.\end{mmtaskbody}
+
+\mmtask{To set gel height:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Canvas Properties} from the main menu to show up \mmname{Canvas Properties} dialog and move the \mmname{Gel height} slider.\end{mmtaskbody}
+
+\mmtask{To set position and intensity bars height:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Canvas Properties} from the main menu to show up \mmname{Canvas Properties} dialog and move the \mmname{Bars height} slider.\end{mmtaskbody}
+
+\mmtask{To set axis and legend font size:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Canvas Properties} from the main menu to show up \mmname{Canvas Properties} dialog and move the \mmname{Canvas font size} slider.\end{mmtaskbody}
+
+\mmtask{To set label font size:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Canvas Properties} from the main menu to show up \mmname{Canvas Properties} dialog and move the \mmname{Label font size} slider.\end{mmtaskbody}
+
+\mmtask{To set max length of notation label:}
+\begin{mmtaskbody}Choose \mmmenu{View \mmto Canvas Properties} from the main menu to show up \mmname{Canvas Properties} dialog and move the \mmname{Notation label size} slider. Longer notations will be cropped and with “...” tailing.\end{mmtaskbody}
+
+\subsection*{Spectrum Tools}
+
+There are several mouse tools available for \mmname{Spectrum Viewer} such as \mmname{Spectrum Ruler, Label Peak, Label } \mmname{Point, Label Envelope, Delete Labels }and \mmname{Offset Spectrum}. All the tools parameters are specified in \mmname{Baseline Correction, Peak Picking }and \mmname{Deisotoping }panels.
+
+% ---- page 30 ----
+\mmfigure{0.48}{figures/p030-1}
+\mmcaption{Bottom toolbar with Spectrum tools.}
+
+\mmtask{To measure distance in spectrum:}
+\begin{mmtaskbody}Press \mmicon{i2464a75343} button from the bottom toolbar and drag mouse in the spectrum with left mouse button pressed. Several values can be shown in the bottom toolbar according to the \mmmenu{View} menu settings.\end{mmtaskbody}
+
+\mmtask{To label peak:}
+\begin{mmtaskbody}Press \mmicon{i066393cd73} button from the bottom toolbar and select desired peak in the spectrum. Only the most intense peak in the selection will be labeled. See \mmname{Data Processing} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To label point:}
+\begin{mmtaskbody}Press \mmicon{ia89131a5ea} button from the bottom toolbar and click at desired point in the spectrum. A cursor cross mark tracks the spectrum line until you release the mouse button. See \mmname{Data Processing} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To label isotopes or envelope centroid:}
+\begin{mmtaskbody}Press \mmicon{i5dcc72e6c2} button from the bottom toolbar and position the mouse cursor at first isotope of a cluster. Scroll the mouse wheel while holding \mmmenu{Shift} button to set charge or \mmmenu{Shift+Ctrl} (\mmmenu{Shift+Alt} on Mac OS X) to set isotopes involved in calculations. Positions of involved isotopes are marked by black circles in \mmname{Spectrum Viewer.} Depending on the value specified in \mmname{Deisotoping} panel, 1st selected isotope, monoisotopic peak, all isotopes or envelope centroid is labeled after left mouse button click.\end{mmtaskbody}
+
+\mmtask{To delete labels:}
+\begin{mmtaskbody}Press \mmicon{i6f4ec6102f} button from the bottom toolbar and select area where the labels should be deleted. Only those peaks/labels where its m/z and intensity values fall into the selected area will be deleted.\end{mmtaskbody}
+
+\mmtask{To automatically set labeled peak as monoisotopic:}
+\begin{mmtaskbody}From the main menu choose \mmmenu{Processing \mmto Deisotoping} and check the \mmname{Set labels as monoisotopes} checkbox.\end{mmtaskbody}
+
+\mmtask{To measure charge state and neutral mass in spectrum:}
+\begin{mmtaskbody}Press \mmicon{i2464a75343} button from the bottom toolbar and drag mouse in the spectrum with left mouse button pressed. Drag between two adjacent isotopes or drag between adjacent protein peaks. Corresponding charge state and neutral mass will be shown in the bottom toolbar if enabled in the \mmmenu{View} menu.\end{mmtaskbody}
+
+\mmtask{To measure peak area in spectrum:}
+\begin{mmtaskbody}Press \mmicon{i2464a75343} button from the bottom toolbar and drag mouse in the spectrum with left mouse button pressed to define area edges. Corresponding area is shown in the bottom toolbar if enabled in the \mmmenu{View} menu. Current baseline settings is used to determine bottom edge. Open \mmname{Baseline Correction } panel to adjust the baseline.\end{mmtaskbody}
+
+\mmtask{To enable or disable cursor info/spectrum ruler values:}
+\begin{mmtaskbody}Check the values in the main menu \mmmenu{View \mmto Spectrum Ruler} or right-click in the bottom toolbar and select items to show.\end{mmtaskbody}
+
+\mmtask{To offset spectrum intensity:}
+\begin{mmtaskbody}Press \mmicon{i7c811e9144} button from the bottom toolbar and drag mouse in the spectrum with left mouse button pressed. Distance shows in the bottom toolbar and next to the cursor if \mmname{Cursor Tracker} is enabled. Current spectrum will be shifted after releasing the mouse button. Choose \mmmenu{View \mmto Offset Spectrum} from the main menu to set spectrum offset manually.\end{mmtaskbody}
+
+\begin{mmtip}See \mmname{Senko M. et al. 1995 JASMS} for more information about monoisotopic peak determination.\end{mmtip}
+
+% ---- page 31 ----
+\begin{mmtip}It is sometimes little bit tricky to use \mmname{Label Envelope} tool, especially for high-resolution data. Try to use wider zoom range to see whole envelope and set the charge state and number of isotopes involved. Then zoom to the first isotope and click onto its center. All the isotopes should be labeled correctly. If not, try to use \mmname{Isotope mass shift} correction in \mmname{Deisotoping} panel.\end{mmtip}
+
+\begin{mmnote}Please note that for Spectrum Ruler tool the calculated charge is shown as float number, however, its rounded value is used for calculation of corresponding neutral mass.\end{mmnote}
+
+\begin{mmnote}Please note that spectrum offset is just a visualization tool and no real data are changed.\end{mmnote}
+
+\begin{mmnote}Please note that spectrum offset cannot be applied when normalized view is turned on.\end{mmnote}
+
+\section{Peaklist Panel}
+
+\mmname{Peaklist Panel} provides a table of all labeled peaks in selected document. For each peak, various parameters can be shown, according to current settings. In addition, new peaks can be manually added, edited or removed or any user annotation can be specified.
+
+\mmfigure{0.59}{figures/p031-1}
+\mmcaption{Peaklist Panel with peak editor enabled.}
+
+\begin{itemize}
+\item \mmname{m/z} - peak’s m/z
+
+\item \mmname{a.i.} - peak’s native intensity (no baseline correction)
+
+\item \mmname{base} - peak’s baseline intensity
+
+\item \mmname{int.} - peak’s corrected intensity (baseline subtracted)
+
+\item \mmname{r. int.} - peak’s relative intensity (in \% of the most intense peak)
+
+\item \mmname{s/n} - peak’s signal-to-noise ratio
+
+\item \mmname{z} - peak’s charge
+
+\end{itemize}
+% ---- page 32 ----
+\begin{itemize}
+\item \mmname{mass} - peak’s recalculated neutral mass
+
+\item \mmname{fwhm} - peak’s full width at half maximum
+
+\item \mmname{resol.} - peak’s resolution
+
+\item \mmname{group} - peak’s group name
+
+\end{itemize}
+\mmtask{To set visible columns:}
+\begin{mmtaskbody}Right-click on the peak list header and choose column to show / hide or choose \mmmenu{View \mmto Peak List } \mmmenu{Columns} from the main menu.\end{mmtaskbody}
+
+\mmtask{To manually add new peak:}
+\begin{mmtaskbody}Press \mmicon{i44699408b4} button from the bottom toolbar to show and clear peak editor, fill-up the peak parameters and press \mmmenu{Add} button.\end{mmtaskbody}
+
+\mmtask{To edit peak parameters:}
+\begin{mmtaskbody}Press \mmicon{i57e33175b0} button from the bottom toolbar to show peak editor and click on the peak. Edit peak parameters and press \mmmenu{Update} button.\end{mmtaskbody}
+
+\mmtask{To duplicate peak with different parameters:}
+\begin{mmtaskbody}Press \mmicon{i57e33175b0} button from the bottom toolbar to show peak editor and click on the peak. Change peak parameters and press \mmmenu{Add} button.\end{mmtaskbody}
+
+\mmtask{To delete peaks:}
+\begin{mmtaskbody}Select the peaks you want to delete and press \mmmenu{Command+Backspace} or \mmmenu{Delete}, or press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete Selected}. You can use \mmname{Delete Labels} tool in \mmname{Spectrum } \mmname{Viewer} as well.\end{mmtaskbody}
+
+\mmtask{To delete peaks by threshold:}
+\begin{mmtaskbody}Press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete by Threshold} to show up threshold dialog. Set \mmname{Minimal value} and \mmname{Threshold type} and press \mmmenu{Delete} button. Another way is to sort peak list by specific value, selecting and deleting unwanted peaks.\end{mmtaskbody}
+
+\mmtask{To delete all peaks:}
+\begin{mmtaskbody}Press \mmicon{i092feb0e2f} button from the bottom toolbar and choose \mmmenu{Delete All}.\end{mmtaskbody}
+
+\mmtask{To annotate peak:}
+\begin{mmtaskbody}Double-click the peak or press \mmicon{ie405e31759} button in the bottom toolbar to show up annotation dialog and type your annotation.\end{mmtaskbody}
+
+\mmtask{To highlight peak in spectrum viewer:}
+\begin{mmtaskbody}Click on the peak and spectrum moves to the m/z value. Small red arrow shows up on m/z axis of the spectrum. Current zoom range remains the same.\end{mmtaskbody}
+
+\mmtask{To copy selected peaks into clipboard:}
+\begin{mmtaskbody}Select the peaks you’d like to copy and press \mmmenu{Command+C} (\mmmenu{Ctrl+C} on MS Windows and Linux).\end{mmtaskbody}
+
+\mmtask{To export peak list:}
+\begin{mmtaskbody}Press \mmicon{iabc313fdef} button from the main toolbar, or choose \mmmenu{File \mmto Export} from the main menu to show up \mmname{Export} dialog, and select \mmname{Export Peak List} \mmicon{i4c3ea6ce79} tool. See \mmname{Export} chapter for more information.\end{mmtaskbody}
+
+% ---- page 33 ----

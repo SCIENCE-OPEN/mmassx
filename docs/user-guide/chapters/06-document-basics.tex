@@ -1,0 +1,146 @@
+\chapter{Document Basics}
+
+\section{Supported Formats}
+
+\mmname{mMass} supports several mass spectrometry formats. Popular XML-based formats like \mmname{mzData} (\mmlink{http://} \mmlink{www.psidev.info}), \mmname{mzXML} (\mmlink{http://tools.proteomecenter.org}) and \mmname{mzML} (\mmlink{http://www.psidev.info}), which are open source and well documented, are fully supported. The \mmname{MGF (Mascot Generic Format) }data format is supported in its standard form\mmname{. }Mass spectra and peak list data can also be imported from an \mmname{ASCII} file consisting of \mmname{m/z} and \mmname{intensity} columns separated by a \mmname{tab}, \mmname{space}, \mmname{comma} or \mmname{semicolon}.
+
+Most of the native vendors’ software also support copying \mmname{m/z} and \mmname{intensity} values directly into system clipboard from which they can be easily pasted into mMass as a new document.
+
+Since it is often impossible to obtain the manufacturer's description of their native file formats, they are not currently supported. However, if you have a \mmname{Bruker’s CompassXport} tool installed on your computer it is automatically used to convert and open raw data from all \mmname{Bruker’s} instruments. This tool is available for free at \mmlink{www.bdal.de}, unfortunately, for MS Windows platform only. In \mmname{mMass’s} preferences you can specify whether \mmname{mzData},\mmname{ mzXML} or \mmname{mzML} format will be used for conversion and whether profile spectrum or peak list only will be extracted.
+
+\mmname{mMass} is so-called a \mmname{“single spectrum editor”} therefore experiments such as LC-MS runs cannot be fully analyzed by \mmname{mMass}. However, it is possible to open any selected scan from such runs to analyze it separately. Sure, it does not make sense for lots of LC-MS experiments but it can be useful in many cases.
+
+\section{Open Document}
+
+\mmtask{To open document:}
+\begin{mmtaskbody}Drag the document file into \mmname{mMass’s} main window or choose \mmmenu{File \mmto Open} from the main menu.\end{mmtaskbody}
+
+\mmtask{To open selected scan from LC-MS run:}
+\begin{mmtaskbody}Drag the document file into \mmname{mMass’s} main window or choose \mmmenu{File \mmto Open} from the main menu. If document contains more scans, \mmname{Select Scan} dialog shows up. Select scan(s) you’d like to open and press \mmmenu{Open} button. \mmname{Total ion chromatogram }and \mmname{base peak chromatogram }is available if corresponding parameters are found in the data.\end{mmtaskbody}
+
+\mmtask{To open spectrum from Bruker’s instruments:}
+\begin{mmtaskbody}Drag the spectrum folder into \mmname{mMass’s} main window or choose \mmmenu{File \mmto Open} from the main menu and locate the \mmname{analysis.baf}, \mmname{analysis.yep} or \mmname{fid} file. You need to have \mmname{CompassXport} tool installed. This function is currently available for MS Windows platform only.\end{mmtaskbody}
+
+\mmtask{To import spectrum from clipboard:}
+\begin{mmtaskbody}Be sure to copy only \mmname{m/z} and \mmname{intensity} columns into clipboard. Than choose \mmmenu{File \mmto New from } \mmmenu{Clipboard} from the main menu. If \mmname{mMass} detects some problem while reading your data a small text dialog appears to let you correct the errors. Typically, this happens when you copy your data with column headers.\end{mmtaskbody}
+
+\begin{mmtip}For \mmname{ASCII XY} and some \mmname{mzXML} documents \mmname{mMass} is unable to determine whether the document contains spectrum points or just centroides of peaks and chooses spectrum as default. If this decision isn’t correct you can swap the data between line spectrum and peak list by choosing \mmmenu{Processing }$\rightarrow$ \mmmenu{Swap Data} from the main menu.\end{mmtip}
+
+\begin{mmnote}mMass allows for file association using server-client approach listening on port 65456. If you encounter any conflict using this particular port, change the “serverPort” value in config.xml file. On Mac OS X, all configuration files can be found under “\textasciitilde{}/Library/Application Support/mMass/”. On MS Windows and Linux systems, all configuration files can be found under “configs” folder,\end{mmnote}
+
+% ---- page 34 ----
+\begin{mmnote}located directly under the mMass’s main folder. This feature is not necessary on Mac OS X and the server is disabled by default, however, file association still works correctly.\end{mmnote}
+
+\begin{mmnote}Please note that CompassXport tool does not allow non-ascii characters in a document path.\end{mmnote}
+
+\mmfigure{0.81}{figures/p034-1}
+\mmcaption{Select Scan dialog.}
+
+\section{Blank Document}
+
+One of the unique features of \mmname{mMass} is the ability to make a blank document and manually create peak list. This feature is particularly useful in those cases where raw spectrum is unavailable and user only has a spectrum image or printed list of labelled peaks. Such is often the situation in laboratories that do not have their own instruments and have to send their samples to other laboratories. This feature gives such laboratories the chance to analyze MS data themselves. Once the peak list is prepared, all interpretation tools can be used. (See \mmname{Peaklist Panel} chapter for more information about peak list editing.) Blank documents can also be used for protein digest or peptide fragmentation simulations or to make a personal database of sequences which can be easily imported into any document.
+
+\mmtask{To open blank document:}
+\begin{mmtaskbody}Press \mmicon{i44699408b4} button from the bottom toolbar and select \mmmenu{New Document} or choose \mmmenu{File \mmto New} from the main menu.\end{mmtaskbody}
+
+\section{Save Document}
+
+To retain all the information related to analysis such as protein sequence or user’s annotations \mmname{mMass} has its own document format to store the data (\mmname{mSD} format). This format is XML-based to be easily processed by other software.
+
+\mmtask{To save document:}
+\begin{mmtaskbody}Select the document in \mmname{Documents Panel} and choose \mmmenu{File \mmto Save} from the main menu.\end{mmtaskbody}
+
+% ---- page 35 ----
+\section{Export}
+
+\mmfigure{1.0}{figures/p035-1}
+\mmcaption{Export tools.}
+
+\mmtask{To export spectrum image:}
+\begin{mmtaskbody}Press \mmicon{iabc313fdef} button from the main toolbar or choose \mmmenu{File \mmto Export} from the main menu to show up \mmname{Export} dialog, and select \mmname{Export Spectrum Image} \mmicon{i473e2632bf} tool. Specify export parameters and press \mmmenu{Export} button.\end{mmtaskbody}
+
+\mmtask{To export spectrum points:}
+\begin{mmtaskbody}Press \mmicon{iabc313fdef} button from the main toolbar or choose \mmmenu{File \mmto Export} from the main menu to show up \mmname{Export} dialog, and select \mmname{Export Spectrum Data} \mmicon{iec2dd4e747} tool. Specify export parameters and press \mmmenu{Export} button.\end{mmtaskbody}
+
+\mmtask{To export peak list:}
+\begin{mmtaskbody}Press \mmicon{iabc313fdef} button from the main toolbar or choose \mmmenu{File \mmto Export} from the main menu to show up \mmname{Export} dialog and select \mmname{Export Peak List} \mmicon{i4c3ea6ce79} tool. Specify export parameters and press \mmmenu{Export} button.\end{mmtaskbody}
+
+\mmtask{To export spectrum image to vector format:}
+\begin{mmtaskbody}On Mac OS X and Linux platform you can use native support for PDF creation to export spectrum into vector format. From the main menu choose \mmmenu{File \mmto Print} and select PDF. On MS Windows you need to have some PDF convertor installed first. To be able to specify the image size you have to define appropriate paper.\end{mmtaskbody}
+
+\begin{mmtip}To export spectrum images for screen presentation only, use 72 dpi. To export images for printing or publications use higher resolution and set the font and line scaling according to image size.\end{mmtip}
+
+\section{Print Spectrum}
+
+\mmtask{To print spectrum:}
+\begin{mmtaskbody}Choose \mmmenu{File \mmto Print Spectrum} from the main menu and current \mmname{Spectrum Viewer} contents will be printed.\end{mmtaskbody}
+
+\begin{mmtip}Please note that whole spectrum canvas is redrawn internally to fill paper size. While \mmname{m/z} range is retained, \mmname{intensity} range can be slightly different if \mmname{Autoscale Intensity} option is enabled. To be sure the intensity range is the same as in the \mmname{Spectrum Viewer} just disable \mmname{Autoscale Intensity} option when printing.\end{mmtip}
+
+% ---- page 36 ----
+\section{Document Info}
+
+\mmname{Document Info} panel provides some information about selected document and place to write your own description of the sample, analysis and results. It is generally good idea to fill up this information if you want to share the analysis with other people.
+
+\subsection*{Document Summary}
+
+In the \mmname{Document Summary} part of \mmname{Document Info} panel you can specify document \mmname{Title}, \mmname{Operator’s} name, \mmname{Contact} and \mmname{Institution}, used \mmname{Instrument} and measurement \mmname{Date}. You can save current values as a preset to use it later again.
+
+\mmfigure{0.5}{figures/p036-1}
+\mmcaption{Document Summary.}
+
+\mmtask{To show document summary:}
+\begin{mmtaskbody}Press \mmicon{ia9f9901bdd} button from the main toolbar or choose \mmmenu{File \mmto Document Info} from the main menu to show up \mmname{Document Info} panel. Then press \mmicon{i8e83a1e45a} button from the panel toolbar.\end{mmtaskbody}
+
+\mmtask{To save current values as presets:}
+\begin{mmtaskbody}Write the information you’d like to save as presets. Press \mmicon{i040510cf81} button from the panel toolbar and choose \mmmenu{Save as Presets}. In the dialog write presets name and press \mmmenu{Save} button.\end{mmtaskbody}
+
+\mmtask{To use saved presets:}
+\begin{mmtaskbody}Press \mmicon{i040510cf81} button from the panel toolbar and choose any of your presets from the pup-up menu.\end{mmtaskbody}
+
+\mmtask{To delete saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to delete and press \mmmenu{Delete} button.\end{mmtaskbody}
+
+\mmtask{To rename saved presets:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Presets} from the main menu to show up \mmname{Presets Library }editor. Choose the presets you’d like to rename, type the new name and press \mmmenu{Rename} button.\end{mmtaskbody}
+
+\subsection*{Spectrum Info}
+
+In the \mmname{Spectrum Info} part of \mmname{Document Info} panel you can specify \mmname{Scan ID, Retention time, MS level} \mmname{Precursor m/z, Precursor charge} and \mmname{Polarity}. In addition, number of spectrum points and total number of peaks in peak list are shown.
+
+% ---- page 37 ----
+\mmfigure{0.41}{figures/p037-1}
+\mmcaption{Spectrum Info.}
+
+\mmtask{To show spectrum info:}
+\begin{mmtaskbody}Press \mmicon{ia9f9901bdd} button from the main toolbar or choose \mmmenu{File \mmto Document Info} from the main menu to show up \mmname{Document Info} panel. Then press \mmicon{if238cd5bd5} button from the panel toolbar.\end{mmtaskbody}
+
+\subsection*{Analysis Notes}
+
+\mmname{Analysis Notes} provides a place to type you personal notes about sample preparation, sample analysis and interpretation results. These information will be also shown in analysis report. See \mmname{Analysis Report} chapter for more information.
+
+\mmfigure{0.52}{figures/p037-2}
+\mmcaption{Analysis Notes.}
+
+\mmtask{To show analysis notes:}
+\begin{mmtaskbody}Press \mmicon{ia9f9901bdd} button from the main toolbar or choose \mmmenu{File \mmto Document Info} from the main menu to show up \mmname{Document Info} panel. Then press \mmicon{ia9f9901bdd} button from the panel toolbar.\end{mmtaskbody}
+
+\section{Analysis Report}
+
+Analysis report can be generated from selected document and all available information such as document info, current \mmname{Spectrum Viewer} content, user’s notes and annotations, sequence, modifications and matches will be included. This report is generated in \mmname{HTML} format and automatically shows up in your web browser.
+
+% ---- page 38 ----
+\mmfigure{0.62}{figures/p038-1}
+\mmcaption{Analysis report.}
+
+\mmtask{To make analysis report:}
+\begin{mmtaskbody}Press \mmicon{ie170d5391c} button from the main toolbar or choose \mmmenu{File \mmto Analysis Report} from the main menu. Report shows up in your web browser.\end{mmtaskbody}
+
+\mmtask{To sort data in report tables:}
+\begin{mmtaskbody}Click on appropriate column header in the report. Please note that this feature needs to have \mmname{JavaScript} enabled in your web browser.\end{mmtaskbody}
+
+\begin{mmtip}It is generally good practice to write your analysis notes and results into document using \mmname{Document } \mmname{Info} tool prior to report generation. See \mmname{Document Info }chapter for more information.\end{mmtip}
+
+\begin{mmtip}On Mac OS X and Linux platform you can use native support for PDF creation to make PDF report. When the report shows up in your web browser choose \mmmenu{File \mmto Print} and select PDF. On MS Windows you need to have some PDF convertor installed first.\end{mmtip}
+
+% ---- page 39 ----

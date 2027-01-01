@@ -1,0 +1,60 @@
+\chapter{Calibration}
+
+In order to re-calibrate you data \mmname{mMass} enables two principal approaches - standard calibration and statistical calibration. In the case of standard calibration any reference list must be selected first and reference values must be assigned to measured peaks. Reference values are assigned automatically using \mmname{Tolerance} value. You can use either \mmname{Linear} or \mmname{Quadratic} fitting to calculate calibration constants. In general, linear fitting is much safer if you want to re-calibrate an m/z range outside of your assigned references. Always see a calibration plot before recalculating your data.
+
+Statistical calibration, sometimes called “self-calibration” is a special method for peptide mass spectra only. It does not need any external reference points since it is based on the fact that monoisotopic masses of peptides are distributed in a very regular way. Decimal fraction of the peptide mass can be calculated with sufficient accuracy just by multiplying their integral part by factor \mmname{1.00048}. For this method, every peak above 700 m/z limit is recalculated and used as reference mass.
+
+It is sometimes good to use other known peaks as internal calibration standards. Once you have the theoretical masses defined within your annotations or sequence matches, you can use them to re-calibrate your data.
+
+\mmfigure{0.76}{figures/p048-1}
+\mmcaption{Calibration tool.}
+
+\mmfigure{0.73}{figures/p048-2}
+\mmcaption{Calibration Error Plot.}
+
+\mmtask{To show calibration tool:}
+\begin{mmtaskbody}Press \mmicon{i97485a6d4e} button from the main toolbar or choose \mmmenu{Processing \mmto Calibration} from the main menu.\end{mmtaskbody}
+
+\mmtask{To show error plot:}
+\begin{mmtaskbody}Press \mmicon{i7f869d9aa9} button from the panel toolbar.\end{mmtaskbody}
+
+% ---- page 49 ----
+\mmtask{To assign reference masses:}
+\begin{mmtaskbody}Specify \mmname{Tolerance} value and \mmname{Units} and press \mmmenu{Assign} button.\end{mmtaskbody}
+
+\mmtask{To exclude assigned reference from calculation:}
+\begin{mmtaskbody}Double-click on the reference in the list. Corresponding line turns grey and italic.\end{mmtaskbody}
+
+\mmtask{To highlight reference mass in spectrum viewer:}
+\begin{mmtaskbody}Click on the reference in the list and spectrum moves to theoretical m/z value. Small red arrow shows up on m/z axis of the spectrum. Current zoom range remains the same.\end{mmtaskbody}
+
+\mmtask{To use statistical calibration:}
+\begin{mmtaskbody}Check \mmname{Statistical only} checkbox. Reference masses and calibration constants are automatically calculated from the current peak list.\end{mmtaskbody}
+
+\mmtask{To define new reference list:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Reference Masses} from the main menu to show up \mmname{Reference Masses Library } editor. See \mmname{Libraries} chapter for more information.\end{mmtaskbody}
+
+\mmtask{To re-calibrate data by user annotations:}
+\begin{mmtaskbody}Right-click on any single annotation or the annotations root in \mmname{Documents Panel} and select \mmmenu{Calibrate } \mmmenu{by Annotations}. All the user annotations will be send to \mmname{Calibration} panel. Please note that only those annotations with specified theoretical m/z value can be used.\end{mmtaskbody}
+
+\mmtask{To re-calibrate data by sequence matches:}
+\begin{mmtaskbody}Right-click on any single match or sequence title in \mmname{Documents Panel} and select \mmmenu{Calibrate by } \mmmenu{Matches}. All the matches will be send to \mmname{Calibration} panel.\end{mmtaskbody}
+
+\mmtask{To apply same calibration to multiple documents:}
+\begin{mmtaskbody}Once the calibration is calculated you can apply it to multiple documents. Simply select another document in \mmname{Documents Panel }and press \mmmenu{Apply Recent} button.\end{mmtaskbody}
+
+\begin{mmtip}Always check \mmname{Error plot} to see whether the calibration is correct.\end{mmtip}
+
+\begin{mmtip}In general, use \mmname{Linear} fitting if assigned references do not cover entire m/z range you’d like to calibrate.\end{mmtip}
+
+\begin{mmtip}Single-point calibration can be used for linear fitting.\end{mmtip}
+
+\begin{mmtip}User annotations and sequence matches are re-calibrated as well.\end{mmtip}
+
+\begin{mmnote}Please note that at least 3 reference mass points are needed for quadratic fitting.\end{mmnote}
+
+\begin{mmnote}Please note that the calibration is calculated using absolute m/z errors. Therefore shown calibration curve cannot be liner if you have “ppm” units selected, even if linear model is used.\end{mmnote}
+
+\begin{mmnote}Please note that statistical calibration can be used for peptides only! Any non-peptide contamination or modification could have disturbing effect to the calibration and should be discarded from calculations.\end{mmnote}
+
+% ---- page 50 ----

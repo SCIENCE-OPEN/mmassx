@@ -1,0 +1,37 @@
+name: Build User's Guide
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "docs/user-guide/**"
+      - ".github/workflows/build-user-guide.yml"
+  pull_request:
+    paths:
+      - "docs/user-guide/**"
+      - ".github/workflows/build-user-guide.yml"
+  workflow_dispatch:
+
+jobs:
+  build-user-guide:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended tex-gyre make
+
+      - name: Build
+        run: make -C docs/user-guide
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: user-guide-run-${{ github.run_number }}-commit-${{ github.sha }}
+          path: docs/user-guide/user-guide.pdf
+          if-no-files-found: error
