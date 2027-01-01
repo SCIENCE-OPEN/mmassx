@@ -1,0 +1,62 @@
+#!/usr/bin/make -f
+
+PACKAGE = mmassx
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+PKGDIR = debian/$(PACKAGE)
+
+%:
+	dh $@ --with python3 --buildsystem=none
+
+# pyproject.toml would install the top-level packages gui and
+# mspy into dist-packages, which is no place for a module named "gui".
+# So the program goes into its own directory, /usr/lib/mmassx, as before,
+# and dh does not auto-detect a build system (buildsystem=none above).
+# mspy/calculations is a mandatory C extension and does need building.
+override_dh_auto_build:
+	cd mspy && python3 setup.py build_ext --inplace
+	rm -rf mspy/build
+
+# The pytest suite, on a virtual display so the spectrum canvas drawing tests
+# run too. HOME is the debhelper one, which mMassX fills with its default
+# ~/.mmass libraries.
+override_dh_auto_test:
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+	xvfb-run -a python3 -m pytest -q -p no:cacheprovider tests
+endif
+
+override_dh_installchangelogs:
+	dh_installchangelogs changelog.md
+
+override_dh_auto_clean:
+	rm -rf debian/mmassx mspy/build mspy/*.so
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +
+
+override_dh_auto_install:
+	dh_installdirs usr/lib/$(PACKAGE) usr/bin usr/share/applications usr/share/icons/hicolor/16x16/apps usr/share/icons/hicolor/32x32/apps usr/share/icons/hicolor/48x48/apps usr/share/icons/hicolor/128x128/apps usr/share/icons/hicolor/256x256/apps
+	cp -a mmass.py precompute_ions_cache.py mspy gui configs $(PKGDIR)/usr/lib/$(PACKAGE)/
+	# configs/compounds.xml is HMDB data under CC BY-NC (see
+	# debian/copyright); ship an empty library instead
+	install -m 644 debian/compounds.xml $(PKGDIR)/usr/lib/$(PACKAGE)/configs/compounds.xml
+	# Help > User's Guide opens the PDF next to the configs folder
+	install -m 644 "User Guide.pdf" "$(PKGDIR)/usr/lib/$(PACKAGE)/User Guide.pdf"
+	# Windows-only prebuilt extension and build inputs, not needed at runtime
+	rm -f $(PKGDIR)/usr/lib/$(PACKAGE)/mspy/calculations.pyd $(PKGDIR)/usr/lib/$(PACKAGE)/mspy/calculations.c $(PKGDIR)/usr/lib/$(PACKAGE)/mspy/setup.py
+	# the program uses the images embedded in gui/images_lib_*.py; the PNGs
+	# are their sources (the icons are installed separately below)
+	rm -rf $(PKGDIR)/usr/lib/$(PACKAGE)/gui/images
+	# The git repository carries the executable bit on plain data and
+	# .py files (they're imported, never run directly); strip it so
+	# these ship as regular files. mspy/calculations*.so is the one
+	# file that legitimately needs to stay executable/arch-specific,
+	# which is exactly why this whole tree lives under /usr/lib, not
+	# /usr/share (lintian: arch-dependent-file-in-usr-share).
+	find $(PKGDIR)/usr/lib/$(PACKAGE) -type f -not -name "calculations*.so" -exec chmod 644 {} +
+	install -m 755 debian/mmassx.wrapper $(PKGDIR)/usr/bin/mmassx
+	install -m 755 debian/mmassx-precompute-ions.wrapper $(PKGDIR)/usr/bin/mmassx-precompute-ions
+	install -m 644 linux/mmassx.desktop $(PKGDIR)/usr/share/applications/mmassx.desktop
+	install -m 644 gui/images/gtk/icon_16.png $(PKGDIR)/usr/share/icons/hicolor/16x16/apps/mmassx.png
+	install -m 644 gui/images/gtk/icon_32.png $(PKGDIR)/usr/share/icons/hicolor/32x32/apps/mmassx.png
+	install -m 644 gui/images/gtk/icon_48.png $(PKGDIR)/usr/share/icons/hicolor/48x48/apps/mmassx.png
+	install -m 644 gui/images/gtk/icon_128.png $(PKGDIR)/usr/share/icons/hicolor/128x128/apps/mmassx.png
+	install -m 644 gui/images/gtk/icon_256.png $(PKGDIR)/usr/share/icons/hicolor/256x256/apps/mmassx.png

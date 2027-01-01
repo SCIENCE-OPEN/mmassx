@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<mMassCompounds version="1.0">
+  <!-- Empty in the Debian and Ubuntu packages. The library in configs/ is
+       data from the Human Metabolome Database (HMDB), licensed CC BY-NC 4.0,
+       which Debian's main archive cannot carry. Import a library with
+       Libraries > Compounds. -->
+</mMassCompounds>

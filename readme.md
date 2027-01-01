@@ -7,6 +7,7 @@
 ![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FSCIENCE-OPEN%2Fmmassx&label=Visitors&icon=suit-heart-fill&color=%23e35d6a)
 [![Build Windows executable](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-windows-executable.yml/badge.svg)](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-windows-executable.yml)
 [![Build Linux AppImage](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-appimage.yml/badge.svg)](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-appimage.yml)
+[![Build Debian and Ubuntu packages](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-deb.yml/badge.svg)](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-deb.yml)
 
 This work continues [gyellen fork](https://github.com/gyellen/mMass), which is based on [xxao original v5.5.0](https://github.com/xxao/mMass).
 
@@ -28,6 +29,7 @@ This work continues [gyellen fork](https://github.com/gyellen/mMass), which is b
 
 - Windows: nothing, download the .exe (see Installation)
 - Linux (x86_64): nothing, download the AppImage (see Installation); needs a distribution from about 2022 or newer (glibc 2.35, e.g. Ubuntu 22.04)
+- Debian 13, Ubuntu 24.04 and 26.04 (x86_64): nothing, the .deb package brings in what it needs (see Installation)
 - from source, any OS:
   - python 3.9 or newer
   - numpy
@@ -53,6 +55,14 @@ or
 ```
 $ chmod +x mMassX-*-x86_64.AppImage
 $ ./mMassX-*-x86_64.AppImage
+```
+
+or
+
+- (Debian 13, Ubuntu 24.04 and 26.04) download the .deb package for your system from the [releases](https://github.com/SCIENCE-OPEN/mmassx/releases) page (from the next release on) or the latest one (may be unstable) from the [action](https://github.com/SCIENCE-OPEN/mmassx/actions/workflows/build-deb.yml) artifacts, then install it with apt; it starts with an empty compound library, see [debian/README.md](debian/README.md):
+
+```
+$ sudo apt install ./mmassx_*_amd64.deb
 ```
 
 or
