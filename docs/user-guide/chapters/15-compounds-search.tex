@@ -39,7 +39,7 @@ Using \mmname{Compounds Search} tool you can search for any user-specified compo
 \begin{mmtaskbody}Right-click into the list and select view option from pop-up menu.\end{mmtaskbody}
 
 \mmtask{To define a new list of compounds:}
-\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Compounds} from the main menu to show up \mmname{Compounds Library }editor. See \mmname{Libraries} chapter for more information.\end{mmtaskbody}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Compounds} from the main menu to show up \mmname{Compounds Library }editor. See \mmname{Libraries} chapter for more information, also about downloading ready-made libraries.\end{mmtaskbody}
 
 \mmtask{To match compounds to peak list:}
 \begin{mmtaskbody}Generate theoretical compounds and press \mmmenu{Match} button in the panel toolbar to show up \mmname{Match } \mmname{Compounds} panel.\end{mmtaskbody}
@@ -98,7 +98,9 @@ Using \mmname{Compounds Search} tool you can search for any user-specified compo
 
 \subsection*{Ion Cache}
 
-Generating the ions of a large compound list with many adducts takes time. \mmname{mMassX} therefore stores generated ions in a cache, in the \mmname{“.mmass/cache/ions”} folder of your home folder, and reuses them the next time the same combination is used. The cache can be switched off by setting \mmcode{saveCache} to 0 in the \mmcode{compoundsSearch} section of \mmname{“config.xml”}.
+Generating the ions of a large compound list with many adducts takes time. \mmname{mMassX} therefore stores generated ions in a cache, in the \mmname{“.mmass/cache/ions”} folder of your home folder, and reuses them the next time the same combination is used. The cache can be switched off by setting \mmcode{saveCache} to 0 in the \mmcode{compoundsSearch} section of \mmname{“config.xml”}. Ions that are already in the folder are still used, so delete the folder as well.
+
+\begin{mmnote}Radical ions (\mmname{M*}) are not kept in the cache. They are missing when the same compounds are generated again; switch the cache off and delete the folder to get them every time.\end{mmnote}
 
 The ions of all combinations can also be computed in advance, from the \mmname{mMassX} main folder:
 

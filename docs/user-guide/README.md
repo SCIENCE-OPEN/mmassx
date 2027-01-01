@@ -15,6 +15,7 @@ Needs pdfLaTeX with the TeX Gyre fonts (on Debian and Ubuntu:
 
     make                 # version from changelog.md
     make VERSION=6.1.0   # or set it by hand
+    make STATUS=         # a final edition, without "beta" on the title page
 
 This writes `user-guide.pdf`.
 

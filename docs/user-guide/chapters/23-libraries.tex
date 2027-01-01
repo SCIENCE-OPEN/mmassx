@@ -55,6 +55,110 @@ All \mmname{mMass’s} libraries and configuration files are located within a si
 
 \begin{mmnote}Please note that the compound name must be unique for each compound.\end{mmnote}
 
+\section{Downloading Compound Libraries}
+
+\begin{mmnote}This window is new and not part of \mmname{mMassX} 6.0.1. It is planned for the next release. With 6.0.1 you can use the same libraries by importing them by hand, see below.\end{mmnote}
+
+A compound library is a list of known substances with their names and molecular formulas. \mmname{Compounds Search} calculates the ions of every compound from its formula and compares them with your peak list. The library therefore decides what can be found: a compound that is not in the library is never suggested.
+
+\mmname{mMassX} comes with the HMDB v5 groups, which contain human metabolites. More libraries, for lipids, natural products, drugs and contaminants, can be downloaded from within the program. They are published by the \mmname{mMassX} project on Hugging Face (\mmlink{https://huggingface.co/SCIENCE-OPEN}) and have been checked so that \mmname{mMassX} can read every entry.
+
+\mmfigure{0.6}{figures/libraries-window.png}
+\mmcaption{Download Compound Libraries window.}
+
+\begin{itemize}
+\item \mmname{Library}, \mmname{compounds}, \mmname{size} - name of the library, number of compounds and size of the download.
+
+\item \mmname{License} - terms under which the library may be used.
+
+\item \mmname{Status} - whether the library is available, installed, switched off, or has an update.
+
+\item \mmname{Details} - description, version, source, groups of compounds, and how the library differs from its source.
+
+\item \mmname{Version} - version to download, if there is more than one.
+
+\end{itemize}
+\mmtask{To download a library:}
+\begin{mmtaskbody}Choose \mmmenu{Libraries \mmto Download Compound Libraries} from the main menu. Select a library and press \mmmenu{Download} button. Read the license and press \mmmenu{Accept and Download} button. Nothing is downloaded before you accept.\end{mmtaskbody}
+
+\mmfigure{0.62}{figures/libraries-license.png}
+\mmcaption{License of a library, shown before the download.}
+
+\mmtask{To search in a downloaded library:}
+\begin{mmtaskbody}Open \mmname{Compounds Search} and select one of the library's groups from the \mmname{Compounds} list. Your own groups and those that come with \mmname{mMassX} are listed first, the downloaded ones after them. Then generate and match as usual, see \mmname{Compounds Search} chapter.\end{mmtaskbody}
+
+\mmfigure{0.94}{figures/libraries-search.png}
+\mmcaption{Compounds Search in the downloaded group Fungi mycotoxins (simulated spectrum, matched compounds only).}
+
+\mmtask{To hide a library without deleting it:}
+\begin{mmtaskbody}Select the library and press \mmmenu{Switch Off} button. Its groups disappear from \mmname{Compounds Search} until you press \mmmenu{Switch On} button.\end{mmtaskbody}
+
+\mmtask{To update a library:}
+\begin{mmtaskbody}Select a library with the status \mmname{update available} and press \mmmenu{Download} button. The new version replaces the old one. If the download fails or is stopped, the installed version stays as it was.\end{mmtaskbody}
+
+\mmtask{To remove a library:}
+\begin{mmtaskbody}Select the library and press \mmmenu{Remove} button. You can download it again later.\end{mmtaskbody}
+
+\mmtask{To see where the data come from:}
+\begin{mmtaskbody}Select the library and press \mmmenu{Source Website} button to open the website of the original database.\end{mmtaskbody}
+
+\begin{mmtip}An internet connection is needed for the download only. Installed libraries can be searched without it.\end{mmtip}
+
+\begin{mmtip}Downloaded libraries are kept in the \mmname{“libraries”} folder inside the configuration folder, apart from your own compounds. They are not shown in \mmname{Compounds Library} editor and do not change it.\end{mmtip}
+
+\subsection*{Available Libraries}
+
+The libraries published on January 1, 2027:
+
+{\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{24mm}>{\raggedright\arraybackslash}p{72mm}r@{\hspace{12pt}}l@{}}
+\textbf{Library} & \textbf{Compounds} & \textbf{Number} & \textbf{License} \\
+\hline
+HMDB & Human metabolites: quantified, detected, expected and predicted & 217,879 & CC BY-NC 4.0 \\
+LOTUS & Natural products from all kinds of organisms, grouped by biosynthetic pathway & 148,245 & CC BY 4.0 \\
+ChEBI & Small molecules of biological interest & 143,621 & CC BY 4.0 \\
+PubChemLite & Drugs, food compounds, agrochemicals and environmental contaminants & 71,506 & CC BY 4.0 \\
+LIPID MAPS & Curated lipid structures, grouped by lipid category & 49,883 & CC BY 4.0 \\
+Fungi & Metabolites of mushrooms, molds and yeasts, with a separate list of mycotoxins & 26,179 & CC BY 4.0 \\
+KEGG & Compounds of metabolic pathways & 16,863 & KEGG terms \\
+SwissLipids & Lipid sum compositions, such as PC(34:1) & 10,334 & CC BY 4.0 \\
+\hline
+\end{tabular}\par}
+
+\begin{mmnote}HMDB may be used for non-commercial purposes only, and KEGG has its own terms: \url{https://www.kegg.jp/kegg/legal.html}. Please read the license before you use a library in your work.\end{mmnote}
+
+\subsection*{Choosing a Library}
+
+Start with the smallest library that fits your sample. A large library gives more matches, but most of the additional ones are coincidences: many different compounds have nearly the same mass, and many share the same formula.
+
+\begin{itemize}
+\item \textbf{Human samples, such as blood or urine:} HMDB, starting with the quantified and detected compounds.
+\item \textbf{Lipids:} SwissLipids, if the mass is all you have, since it lists sum compositions. LIPID MAPS, if you want the names of individual structures.
+\item \textbf{Plants and microorganisms:} LOTUS, one pathway group at a time. \textbf{Fungi and mycotoxins:} Fungi.
+\item \textbf{Food, water and environmental samples:} PubChemLite.
+\item \textbf{Anything else:} ChEBI or KEGG.
+\end{itemize}
+
+\begin{mmnote}A match means that the mass fits, not that the compound has been identified. Compounds with the same formula cannot be told apart by mass. Confirm important results in another way, for example by isotopic pattern, fragmentation or a reference substance.\end{mmnote}
+
+\subsection*{Cations}
+
+Some compounds, such as choline, carry a permanent positive charge. They are observed as they are, without an added proton. Several libraries keep them in groups of their own, marked \mmname{(use M*)}.
+
+\mmtask{To search for cations:}
+\begin{mmtaskbody}Select a group marked \mmname{(use M*)}, check \mmname{M*} checkbox and press \mmmenu{Generate} button. Use the rows with \mmname{M*} in the \mmname{Adduct} column, for example choline at m/z 104.107, and ignore the [M+H]+ rows of these groups.\end{mmtaskbody}
+
+\begin{mmnote}At present the M* rows are missing if the same compounds have been generated before, because the ion cache does not keep them. To get them every time, close \mmname{mMassX}, set \mmname{saveCache} to 0 in the \mmname{compoundsSearch} section of \mmname{“config.xml”}, and delete the \mmname{“.mmass/cache/ions”} folder in your home folder.\end{mmnote}
+
+\subsection*{Importing a Library by Hand}
+
+This also works with \mmname{mMassX} 6.0.1.
+
+\mmtask{To import a library from Hugging Face:}
+\begin{mmtaskbody}Open \mmlink{https://huggingface.co/SCIENCE-OPEN}, select a compound library, open \mmname{Files and versions} and download the file or files ending with \mmname{“\_processed.xml”}. In \mmname{mMassX}, choose \mmmenu{Libraries \mmto Compounds} from the main menu, press \mmmenu{Import} button, open the file, select the groups you want and press \mmmenu{Import} button.\end{mmtaskbody}
+
+\begin{mmnote}The files of HMDB and KEGG contain a single group called \mmname{ProcessedGroup}. Rename it right after the import, before you import the next file; otherwise \mmname{mMassX} asks whether the next one should replace it.\end{mmnote}
+
 \section{Modifications}
 
 \mmfigure{0.94}{figures/p080-1}
