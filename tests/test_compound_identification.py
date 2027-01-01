@@ -1,5 +1,6 @@
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -206,6 +207,53 @@ def test_invalid_isotope_substitutions_are_cached(tmp_path, monkeypatch):
 
     assert loaded is not None
     assert {ion.isotope for ion in loaded} == {None, "(13)C1"}
+
+
+def generate(compound_name, formula, monkeypatch):
+    """Press Generate for one compound, without opening the window."""
+    monkeypatch.setattr(compounds_panel.compound_libraries, "getCompounds",
+                        lambda group: {compound_name: mspy.obj_compound.compound(formula)})
+    tool = MagicMock(processing=None, matchPanel=None, currentTool="compounds")
+    tool.compounds_choice.GetSelection.return_value = 1
+    tool.runGenerateIons = lambda compounds: panelCompoundsSearch.runGenerateIons(tool, compounds)
+    monkeypatch.setattr(compounds_panel.wx, "BeginBusyCursor", lambda: None)
+    monkeypatch.setattr(compounds_panel.wx, "EndBusyCursor", lambda: None)
+    panelCompoundsSearch.onGenerate(tool)
+    return [(ion.adduct, ion.z, round(ion.mz, 4)) for ion in tool.currentCompounds]
+
+
+@pytest.mark.parametrize("max_charge", [1, 2, -1])
+def test_radical_ions_are_there_when_the_rest_comes_from_the_cache(tmp_path, monkeypatch, max_charge):
+    monkeypatch.setattr(compounds_panel, "ION_CACHE_DIR", tmp_path)
+    config.compoundsSearch.update(
+        maxCharge=max_charge, radicals=1, adducts=[], isotopes=[], massType=0, saveCache=1,
+    )
+
+    first = generate("choline", "C5H14NO", monkeypatch)
+    assert list(tmp_path.rglob("*.joblib"))
+    monkeypatch.setattr(panelCompoundsSearch, "runGenerateIons",
+                        lambda *args: pytest.fail("not loaded from the cache"))
+    second = generate("choline", "C5H14NO", monkeypatch)
+
+    assert sorted(second) == sorted(first)
+    assert len([ion for ion in second if ion[0] == "M*"]) == abs(max_charge)
+    if max_charge == 1:
+        assert ("M*", 1, 104.107) in second
+
+    config.compoundsSearch["radicals"] = 0
+    assert "M*" not in [ion[0] for ion in generate("choline", "C5H14NO", monkeypatch)]
+
+
+def test_save_cache_setting_is_read_and_kept(tmp_path):
+    path = tmp_path / "config.xml"
+    assert config.compoundsSearch["saveCache"] == 1
+
+    config.compoundsSearch["saveCache"] = 0
+    config.saveConfig(str(path))
+    config.compoundsSearch["saveCache"] = 1
+    config.loadConfig(str(path))
+
+    assert config.compoundsSearch["saveCache"] == 0
 
 
 def test_zero_maximum_charge_is_rejected():
