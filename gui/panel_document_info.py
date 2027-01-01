@@ -355,7 +355,7 @@ class panelDocumentInfo(wx.MiniFrame):
         
         # get presets
         item = self.presets_popup.FindItemById(evt.GetId())
-        presets = libs.presets['operator'][item.GetText()]
+        presets = libs.presets['operator'][item.GetItemLabel()]
         
         # set data
         self.operator_value.SetValue(presets['operator'])
