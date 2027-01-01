@@ -1,5 +1,21 @@
 # Compound datasets
 
+## Downloaded libraries
+
+`Libraries > Download Compound Libraries...` lists the libraries published on Hugging Face (`LIBRARIES` in `gui/compound_libraries.py`), shows the license of each before it is downloaded, and switches installed ones on and off. They are kept in the `libraries` folder of the user's configuration folder, apart from `compounds.xml`, and their groups appear in Compounds Search.
+
+Each library is a dataset with one or more files ending with `_processed.xml`, in the mMass format. What the window shows about it comes from:
+
+- `metadata.json`, if there is one: `id`, `title`, `description`, `version`, `license`, `license_url`, `attribution`, `source`, `changes`, number of `compounds`, `groups` with their sizes, and `files` with the size in `bytes` and the `sha256` of each
+- otherwise what `compound-libraries-builder` writes: `README.md`, `validation_report.json`, and the sizes and checksums Hugging Face lists. A license that `README.md` does not state is taken from `LICENSES` in `gui/compound_libraries.py`
+- `LICENSE`, if there is one: the full text, shown before the download. Otherwise the window links to the license
+
+A group called `ProcessedGroup` is shown under the name of its library and file, such as `HMDB detected`. Libraries in the list that are not published yet are left out of the window.
+
+Tags of the dataset are offered as older versions. To try libraries that are not published yet, set `MMASSX_LIBRARIES_SERVER` to a server with the same paths.
+
+## HMDB and KEGG
+
 How the HMDB and KEGG compounds were downloaded and converted for the compound library, with the scripts in `datasets/`. The HMDB v5 groups in `configs/compounds.xml` were made this way.
 
 

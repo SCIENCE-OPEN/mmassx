@@ -231,6 +231,7 @@ HK_toolsEnvelopeFit = '\tShift+Ctrl+V'
 
 # library
 ID_libraryCompounds = wx.NewId()
+ID_libraryDownload = wx.NewId()
 ID_libraryModifications = wx.NewId()
 ID_libraryMonomers = wx.NewId()
 ID_libraryEnzymes = wx.NewId()

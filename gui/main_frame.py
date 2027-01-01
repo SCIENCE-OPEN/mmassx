@@ -68,6 +68,7 @@ from .panel_spectrum import panelSpectrum, dlgViewRange, dlgSpectrumOffset
 from .panel_spectrum_generator import panelSpectrumGenerator
 
 from .dlg_compounds_editor import dlgCompoundsEditor
+from .dlg_compound_libraries import dlgCompoundLibraries
 from .dlg_enzymes_editor import dlgEnzymesEditor
 from .dlg_mascot_editor import dlgMascotEditor
 from .dlg_modifications_editor import dlgModificationsEditor
@@ -533,6 +534,7 @@ class mainFrame(wx.Frame):
         # libraries
         libraries = wx.Menu()
         libraries.Append(ID_libraryCompounds, "Compounds...", "")
+        libraries.Append(ID_libraryDownload, "Download Compound Libraries...", "")
         libraries.Append(ID_libraryModifications, "Modifications...", "")
         libraries.Append(ID_libraryMonomers, "Monomers...", "")
         libraries.Append(ID_libraryEnzymes, "Enzymes...", "")
@@ -542,6 +544,7 @@ class mainFrame(wx.Frame):
         libraries.Append(ID_libraryPresets, "Presets...", "")
         
         self.Bind(wx.EVT_MENU, self.onLibraryEdit, id=ID_libraryCompounds)
+        self.Bind(wx.EVT_MENU, self.onLibraryDownload, id=ID_libraryDownload)
         self.Bind(wx.EVT_MENU, self.onLibraryEdit, id=ID_libraryModifications)
         self.Bind(wx.EVT_MENU, self.onLibraryEdit, id=ID_libraryMonomers)
         self.Bind(wx.EVT_MENU, self.onLibraryEdit, id=ID_libraryEnzymes)
@@ -3186,6 +3189,19 @@ class mainFrame(wx.Frame):
     
     
     # LIBRARIES
+    
+    def onLibraryDownload(self, evt=None):
+        """Download, switch on and off, or remove compound libraries."""
+        
+        # the search panel lists the groups when it opens
+        if self.compoundsSearchPanel:
+            self.compoundsSearchPanel.Close()
+        
+        dlg = dlgCompoundLibraries(self)
+        dlg.ShowModal()
+        dlg.Destroy()
+    # ----
+    
     
     def onLibraryEdit(self, evt):
         """Edit library."""

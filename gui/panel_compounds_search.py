@@ -27,6 +27,7 @@ from . import mwx
 from . import images
 from . import config
 from . import libs
+from . import compound_libraries
 import mspy
 from . import doc
 
@@ -282,7 +283,7 @@ class panelCompoundsSearch(wx.MiniFrame):
         self.tool_label = wx.StaticText(panel, -1, "Compounds:")
         self.tool_label.SetFont(wx.SMALL_FONT)
         
-        choices = sorted(libs.compounds.keys())
+        choices = compound_libraries.getGroupNames()
         choices.insert(0,'Compounds lists')
         self.compounds_choice = wx.Choice(panel, -1, choices=choices, size=(250, mwx.SMALL_CHOICE_HEIGHT))
         self.compounds_choice.Select(0)
@@ -1022,8 +1023,14 @@ class panelCompoundsSearch(wx.MiniFrame):
         # get compounds from selected group or formula
         if self.currentTool == 'compounds':
             group = self.compounds_choice.GetStringSelection()
-            if group and group in libs.compounds:
-                compounds = libs.compounds[group]
+            if group and self.compounds_choice.GetSelection() > 0:
+                wx.BeginBusyCursor()
+                try:
+                    compounds = compound_libraries.getCompounds(group)
+                except compound_libraries.LibraryError:
+                    wx.Bell()
+                finally:
+                    wx.EndBusyCursor()
         else:
             formula = self.formula_value.GetValue()
             if formula:
