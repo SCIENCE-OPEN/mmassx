@@ -403,6 +403,7 @@ compoundsSearch={
     'radicals': 0,
     'adducts':  [],
     'isotopes': [],
+    'saveCache': 1,
 }
 
 peakDifferences={
@@ -1173,6 +1174,7 @@ def saveConfig(path=os.path.join(confdir, 'config.xml')):
     buff += '    <param name="radicals" value="%d" type="int" />\n' % (bool(compoundsSearch['radicals']))
     buff += '    <param name="adducts" value="%s" type="str" />\n' % (';'.join(compoundsSearch['adducts']))
     buff += '    <param name="isotopes" value="%s" type="str" />\n' % (';'.join(compoundsSearch['isotopes']))
+    buff += '    <param name="saveCache" value="%d" type="int" />\n' % (bool(compoundsSearch['saveCache']))
     buff += '  </compoundsSearch>\n\n'
     
     # peak differences

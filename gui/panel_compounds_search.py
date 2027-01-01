@@ -194,6 +194,15 @@ def load_compound_ions(name: str, adducts, charges, isotopes, mass_type, express
     return ions
 
 
+def get_radical_ions(name, compound, charges, mass_type):
+    """Calculate the M* ions of a compound, one for each charge. They are quick
+    to calculate and are not kept in the ion cache."""
+    return [CurrentCompound(name=name,
+                            mz=compound.mz(charge, agentFormula='e', agentCharge=-1)[mass_type],
+                            z=charge, adduct='M*', formula=compound.expression)
+            for charge in charges]
+
+
 # $$
 class CurrentCompound():
     # 0 name, 1 m/z, 2 z, 3 adduct, 4 formula, 5 error, 6 matches, 7 measured m/z
@@ -1073,6 +1082,8 @@ class panelCompoundsSearch(wx.MiniFrame):
             ions = load_compound_ions(name, adducts, charges, isotopes, massType, expression)
 
             if ions is not None:
+                if config.compoundsSearch['radicals']:
+                    self.currentCompounds.extend(get_radical_ions(name, compounds[name], charges, massType))
                 self.currentCompounds.extend(ions)
             else:
                 to_compute[name] = compounds[name]
@@ -1443,9 +1454,8 @@ class panelCompoundsSearch(wx.MiniFrame):
                     mspy.mod_stopper.CHECK_FORCE_QUIT()
 
                     if config.compoundsSearch['radicals']:
-                        mz = compound.mz(z * polarity, agentFormula='e', agentCharge=-1)[config.compoundsSearch['massType']]
-                        radical_ion = CurrentCompound(name=name, mz=mz, z=z * polarity, adduct='M*', formula=compound.expression)
-                        self.currentCompounds.append(radical_ion)
+                        self.currentCompounds.extend(
+                            get_radical_ions(name, compound, [z * polarity], config.compoundsSearch['massType']))
 
                     for adduct in adducts:
                         mspy.mod_stopper.CHECK_FORCE_QUIT()
