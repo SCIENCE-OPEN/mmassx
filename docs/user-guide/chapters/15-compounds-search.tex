@@ -98,9 +98,9 @@ Using \mmname{Compounds Search} tool you can search for any user-specified compo
 
 \subsection*{Ion Cache}
 
-Generating the ions of a large compound list with many adducts takes time. \mmname{mMassX} therefore stores generated ions in a cache, in the \mmname{“.mmass/cache/ions”} folder of your home folder, and reuses them the next time the same combination is used. The cache can be switched off by setting \mmcode{saveCache} to 0 in the \mmcode{compoundsSearch} section of \mmname{“config.xml”}. Ions that are already in the folder are still used, so delete the folder as well.
+Generating the ions of a large compound list with many adducts takes time. \mmname{mMassX} therefore stores generated ions in a cache, in the \mmname{“.mmass/cache/ions”} folder of your home folder, and reuses them the next time the same combination is used. The folder can be deleted at any time; the ions are then computed again.
 
-\begin{mmnote}Radical ions (\mmname{M*}) are not kept in the cache. They are missing when the same compounds are generated again; switch the cache off and delete the folder to get them every time.\end{mmnote}
+\begin{mmnote}Radical ions (\mmname{M*}) are not kept in the cache, so they are missing when the same compounds are generated again. Delete the folder and press \mmname{Generate} again to get them.\end{mmnote}
 
 The ions of all combinations can also be computed in advance, from the \mmname{mMassX} main folder:
 

@@ -120,7 +120,10 @@
 \RequirePackage{pifont}
 
 % figures: a screenshot (with its callouts) and its caption, centred
-\newcommand{\mmfigure}[2]{\par\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}\par}
-\newcommand{\mmcaption}[1]{\par\vspace{-8pt}\begin{center}{\sffamily\itshape\small #1}\end{center}\par}
+% the caption stays on the page of its figure
+\makeatletter
+\newcommand{\mmfigure}[2]{\par{\@endparpenalty=10000\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}}\par\nobreak}
+\newcommand{\mmcaption}[1]{\par\nobreak\vspace{-8pt}\nobreak{\@beginparpenalty=10000\begin{center}{\sffamily\itshape\small #1}\end{center}}\par}
+\makeatother
 
 \endinput
