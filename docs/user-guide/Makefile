@@ -12,7 +12,10 @@ RELEASED_DMY := $(shell sed -n 's/^\#\#\# v[0-9][0-9.]* *(\(.*\)).*/\1/p' $(CHAN
 RELEASED ?= $(shell d='$(RELEASED_DMY)'; LC_ALL=C date -d "$$(echo $$d | awk -F. '{print $$3"-"$$2"-"$$1}')" '+%B %-d, %Y' 2>/dev/null || echo $$d)
 COMMIT   ?= $(shell git rev-parse --short HEAD 2>/dev/null)
 
-TEXDEFS = \def\mmguideversion{$(VERSION)}\def\mmguidereleased{$(RELEASED)}\def\mmguidecommit{$(COMMIT)}
+# Set to nothing for a final edition: make STATUS=
+STATUS   ?= beta
+
+TEXDEFS = \def\mmguideversion{$(VERSION)}\def\mmguidereleased{$(RELEASED)}\def\mmguidecommit{$(COMMIT)}\def\mmguidestatus{$(STATUS)}
 
 all: $(NAME).pdf
 
