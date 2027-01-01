@@ -300,12 +300,12 @@ class panelProcessing(wx.MiniFrame):
         
         # make elements
         baselinePrecision_label = wx.StaticText(panel, -1, "Precision:")
-        self.baselinePrecision_slider = wx.Slider(panel, -1, config.processing['baseline']['precision'], 1, 100, size=(150, -1), style=mwx.SLIDER_STYLE)
+        self.baselinePrecision_slider = wx.Slider(panel, -1, round(config.processing['baseline']['precision']), 1, 100, size=(150, -1), style=mwx.SLIDER_STYLE)
         self.baselinePrecision_slider.SetTickFreq(10)
         self.baselinePrecision_slider.Bind(wx.EVT_SCROLL, self.onBaselineChanged)
         
         baselineOffset_label = wx.StaticText(panel, -1, "Relative offset:")
-        self.baselineOffset_slider = wx.Slider(panel, -1, config.processing['baseline']['offset']*100, 0, 100, size=(150, -1), style=mwx.SLIDER_STYLE)
+        self.baselineOffset_slider = wx.Slider(panel, -1, round(config.processing['baseline']['offset']*100), 0, 100, size=(150, -1), style=mwx.SLIDER_STYLE)
         self.baselineOffset_slider.SetTickFreq(10)
         self.baselineOffset_slider.Bind(wx.EVT_SCROLL, self.onBaselineChanged)
         
@@ -393,7 +393,7 @@ class panelProcessing(wx.MiniFrame):
         peakpickingRelIntThresholdUnits_label = wx.StaticText(panel, -1, "%")
         
         peakpickingHeight_label = wx.StaticText(panel, -1, "Picking height:")
-        self.peakpickingHeight_slider = wx.Slider(panel, -1, config.processing['peakpicking']['pickingHeight']*100, 1, 100, size=(150, -1), style=mwx.SLIDER_STYLE)
+        self.peakpickingHeight_slider = wx.Slider(panel, -1, round(config.processing['peakpicking']['pickingHeight']*100), 1, 100, size=(150, -1), style=mwx.SLIDER_STYLE)
         self.peakpickingHeight_slider.SetTickFreq(10)
         self.peakpickingHeight_slider.Bind(wx.EVT_SCROLL, self.onPeakpickingChanged)
         
@@ -859,15 +859,15 @@ class panelProcessing(wx.MiniFrame):
         
         # get presets
         item = self.presets_popup.FindItemById(evt.GetId())
-        presets = libs.presets['processing'][item.GetText()]
+        presets = libs.presets['processing'][item.GetItemLabel()]
         
         # set crop
         self.cropLowMass_value.SetValue(str(presets['crop']['lowMass']))
         self.cropHighMass_value.SetValue(str(presets['crop']['highMass']))
         
         # set baseline
-        self.baselinePrecision_slider.SetValue(presets['baseline']['precision'])
-        self.baselineOffset_slider.SetValue(presets['baseline']['offset']*100)
+        self.baselinePrecision_slider.SetValue(round(presets['baseline']['precision']))
+        self.baselineOffset_slider.SetValue(round(presets['baseline']['offset']*100))
         
         # set smoothing
         if presets['smoothing']['method'] == 'MA':
@@ -884,7 +884,7 @@ class panelProcessing(wx.MiniFrame):
         self.peakpickingSNThreshold_value.SetValue(str(presets['peakpicking']['snThreshold']))
         self.peakpickingAbsIntThreshold_value.SetValue(str(presets['peakpicking']['absIntThreshold']))
         self.peakpickingRelIntThreshold_value.SetValue(str(presets['peakpicking']['relIntThreshold']*100))
-        self.peakpickingHeight_slider.SetValue(presets['peakpicking']['pickingHeight']*100)
+        self.peakpickingHeight_slider.SetValue(round(presets['peakpicking']['pickingHeight']*100))
         self.peakpickingBaseline_check.SetValue(bool(presets['peakpicking']['baseline']))
         self.peakpickingSmoothing_check.SetValue(bool(presets['peakpicking']['smoothing']))
         self.peakpickingDeisotoping_check.SetValue(bool(presets['peakpicking']['deisotoping']))
@@ -1281,7 +1281,7 @@ class panelProcessing(wx.MiniFrame):
             config.processing['crop']['highMass'] = float(self.cropHighMass_value.GetValue())
             
             # baseline
-            config.processing['baseline']['precision'] = float(self.baselinePrecision_slider.GetValue())
+            config.processing['baseline']['precision'] = int(self.baselinePrecision_slider.GetValue())
             config.processing['baseline']['offset'] = float(self.baselineOffset_slider.GetValue())/100.
             
             # smoothing
